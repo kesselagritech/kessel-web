@@ -415,7 +415,7 @@ export default function Candidater({ type }: { type: TypeCandidature }) {
                 <textarea rows={2} maxLength={600} className={champCls} value={f.speculations_maitrisees ?? ""} onChange={(e) => maj({ speculations_maitrisees: e.target.value })} />
               </Champ>
             ) : (
-              <Champ label="Cultures et élevages qui vous intéressent" requis aide="Les seniors s'en servent pour choisir leurs juniors.">
+              <Champ label="Cultures et élevages qui vous intéressent" requis aide="Kessel s'en sert pour vous proposer les missions qui vous correspondent.">
                 {speculationsProposees.length
                   ? <Puces multiple options={speculationsProposees} valeur={speculations} onChange={(v) => setSpeculations(v as string[])} />
                   : <p className="text-sm text-ink-light">Choisissez d&apos;abord votre spécialité principale.</p>}

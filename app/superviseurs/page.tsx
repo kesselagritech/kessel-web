@@ -67,8 +67,9 @@ export default function SuperviseursPage() {
               <GraduationCap className="text-amber mb-4" size={32} />
               <h2 className="text-2xl font-bold text-forest-dark mb-3" style={{ fontFamily: "var(--serif)" }}>Superviseur junior</h2>
               <p className="text-ink-mid text-sm mb-4">
-                Vous sortez de formation agricole et voulez apprendre sur le terrain. Une fois validé, vous entrez dans le vivier
-                des juniors, où les seniors choisissent les techniciens qui travailleront à leurs côtés.
+                Vous sortez de formation agricole et voulez apprendre sur le terrain. Une fois validé, vous entrez dans
+                l&apos;annuaire interne des juniors de Kessel. Quand un Superviseur senior a besoin d&apos;un junior pour une
+                mission, c&apos;est Kessel qui vous met en relation.
               </p>
               <ul className="text-sm text-ink-mid space-y-1.5 mb-6">
                 <li>• Un diplôme agricole et sa copie</li>

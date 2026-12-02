@@ -174,7 +174,7 @@ export default function MaCandidature() {
         <Carte>
           <TitreSection sous={`Vous avez jusqu'au ${formatDate(cand.finalisation_limite)} pour finaliser.`}>Félicitations, vous êtes admis</TitreSection>
           <p className="text-sm text-ink-mid mb-4">
-            Dernière étape avant votre entrée {cand.type === "senior" ? "au catalogue" : "dans le vivier des juniors"} : lire et accepter le contrat,
+            Dernière étape avant votre entrée {cand.type === "senior" ? "au catalogue" : "dans l'annuaire des juniors"} : lire et accepter le contrat,
             puis envoyer les pièces demandées. Passé ce délai, la candidature expire.
           </p>
           <Link href="/superviseurs/ma-candidature/finalisation" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-forest text-white text-sm font-semibold">
@@ -185,13 +185,13 @@ export default function MaCandidature() {
 
       {cand.statut === "finalisation_envoyee" && (
         <Encart titre="Pièces reçues">
-          <p>Kessel contrôle vos pièces puis {cand.type === "senior" ? "crée votre profil dans l'application" : "vous inscrit dans le vivier des juniors"}.</p>
+          <p>Kessel contrôle vos pièces puis {cand.type === "senior" ? "crée votre profil dans l'application" : "vous inscrit dans l'annuaire interne des juniors"}.</p>
         </Encart>
       )}
 
       {cand.statut === "validee" && (
         <Carte>
-          <TitreSection>{cand.type === "senior" ? "Bienvenue dans le catalogue Kessel" : "Bienvenue dans le vivier des juniors"}</TitreSection>
+          <TitreSection>{cand.type === "senior" ? "Bienvenue dans le catalogue Kessel" : "Bienvenue parmi les Superviseurs juniors Kessel"}</TitreSection>
           {cand.type === "senior" ? (
             <div className="space-y-4">
               <p className="text-sm text-ink-mid flex items-start gap-2"><Smartphone size={18} className="text-forest shrink-0" />
@@ -211,7 +211,7 @@ export default function MaCandidature() {
               <Link href="/application" className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-amber">Télécharger l&apos;application <ArrowRight size={15} /></Link>
             </div>
           ) : (
-            <p className="text-sm text-ink-mid">Les seniors consultent le vivier pour choisir leurs juniors. Kessel vous prévient dès qu&apos;un senior vous retient.</p>
+            <p className="text-sm text-ink-mid">Quand un Superviseur senior a besoin d&apos;un junior pour une mission qui vous correspond, Kessel vous contacte pour la mise en relation.</p>
           )}
         </Carte>
       )}

@@ -29,10 +29,10 @@ const ENG_SENIOR = [
 ];
 const ENG_JUNIOR = [
   `J'ai 18 ans révolus et j'ai lu en entier le contrat-cadre KSSL-REC-03 version ${CONTRAT_VERSION}.`,
-  "Je respecte personnellement ses articles 6 (qualité), 7 (argent du promoteur), 8 (conflits d'intérêts), 9 (non-contournement, y compris 12 mois après la fin de mon rattachement), 12 (confidentialité) et 13 (données).",
-  "Je n'interviens que sur les missions du senior qui me retiendra ; je n'accepte pas seul de CDCF, n'émets pas de CDCT et n'encaisse aucune somme d'un promoteur.",
-  "Kessel n'est ni mon employeur ni mon payeur ; ma rémunération et mes conditions de travail relèvent de mon senior.",
-  "J'autorise Kessel à vérifier mon identité, à traiter mes données pour ma validation et le suivi des missions, et à présenter mon nom, ma ville et mes spécialités aux seniors.",
+  "Je respecte personnellement ses articles 6 (qualité), 7 (argent du promoteur), 8 (conflits d'intérêts), 9 (non-contournement, y compris 12 mois après ma dernière mission), 12 (confidentialité) et 13 (données).",
+  "Je n'interviens que sur les missions pour lesquelles Kessel me met en relation avec un Superviseur senior ; je n'accepte pas seul de CDCF, n'émets pas de CDCT et n'encaisse aucune somme d'un promoteur.",
+  "Kessel n'est ni mon employeur ni mon payeur ; ma rémunération et mes conditions de travail sur une mission relèvent du Superviseur senior avec qui Kessel me met en relation.",
+  "J'autorise Kessel à vérifier mon identité, à traiter mes données pour ma validation et le suivi des missions, et à présenter mon nom, ma ville et mes spécialités aux Superviseurs seniors, par son seul intermédiaire.",
   "J'accepte que cette acceptation en ligne vaille signature (article 19).",
 ];
 
@@ -153,7 +153,7 @@ export default function Finalisation() {
             aide="Vérifier que vous êtes bien la personne qui a candidaté et que vos paiements arrivent sur un compte à votre nom." />
           <Pieces candidatureId={cand.id} userId={uid} type="photo_profil" maximum={2} pieces={pieces} onChange={rafraichir} accept="image/jpeg,image/png,image/webp"
             titre="Photo de profil (si vous voulez la remplacer)"
-            aide={senior ? "C'est elle que les promoteurs verront dans l'annuaire de l'application." : "C'est elle que les seniors verront dans le vivier."} />
+            aide={senior ? "C'est elle que les promoteurs verront dans l'annuaire de l'application." : "Elle figure sur votre fiche dans l'annuaire interne de Kessel."} />
           {senior && (
             <>
               <Champ label="Manierez-vous de l'argent pour le compte de promoteurs ?" requis
@@ -182,7 +182,7 @@ export default function Finalisation() {
       {erreur && <Encart ton="alerte">{erreur}</Encart>}
 
       <Carte className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <p className="text-sm text-ink-mid">3. Une fois envoyé, Kessel contrôle vos pièces puis {senior ? "crée votre profil dans l'application" : "vous inscrit dans le vivier des juniors"}.</p>
+        <p className="text-sm text-ink-mid">3. Une fois envoyé, Kessel contrôle vos pièces puis {senior ? "crée votre profil dans l'application" : "vous inscrit dans l'annuaire interne des juniors"}.</p>
         <Bouton variante="ambre" onClick={envoyer} chargement={envoi} disabled={!accepte}><Send size={16} /> Valider l&apos;envoi</Bouton>
       </Carte>
     </div>
