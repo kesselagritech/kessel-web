@@ -32,6 +32,7 @@ export default function Footer() {
               <li><Link href="/application" className="text-white/60 hover:text-amber transition-colors">Application mobile</Link></li>
               <li><Link href="/bibliotheque" className="text-white/60 hover:text-amber transition-colors">Bibliothèque</Link></li>
               <li><Link href="/comparateur" className="text-white/60 hover:text-amber transition-colors">Comparateur de projets</Link></li>
+              <li><Link href="/superviseurs" className="text-white/60 hover:text-amber transition-colors">Devenir Superviseur</Link></li>
             </ul>
           </div>
 

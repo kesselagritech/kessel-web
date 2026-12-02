@@ -17,7 +17,7 @@ import { authHref } from "@/lib/authHref";
 // ─── Icônes (tracé Lucide, inline : aucune dépendance de version) ────────────
 type IconName =
   | "home" | "book" | "video" | "mic" | "chart" | "phone" | "users" | "mail"
-  | "user" | "menu" | "x" | "logout" | "login" | "receipt";
+  | "user" | "menu" | "x" | "logout" | "login" | "receipt" | "usercheck";
 
 const PATHS: Record<IconName, ReactNode> = {
   home: (<><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></>),
@@ -34,6 +34,7 @@ const PATHS: Record<IconName, ReactNode> = {
   logout: (<><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></>),
   login: (<><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" /></>),
   receipt: (<><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2z" /><line x1="8" y1="9" x2="16" y2="9" /><line x1="8" y1="13" x2="14" y2="13" /></>),
+  usercheck: (<><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><polyline points="16 11 18 13 22 9" /></>),
 };
 
 function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
@@ -56,6 +57,7 @@ const TABS: Tab[] = [
   { key: "comparateur", href: "/comparateur", label: "Comparateur", icon: "chart" },
   { key: "app", href: "/application", label: "Application", icon: "phone" },
   { key: "collab", href: "/collaborateurs", label: "Espace collaborateur", icon: "users" },
+  { key: "superviseurs", href: "/superviseurs", label: "Devenir Superviseur", icon: "usercheck" },
   { key: "contact", href: "/contact", label: "Contact", icon: "mail" },
 ];
 

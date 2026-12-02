@@ -22,6 +22,8 @@ const routes = [
   "/zones",
   "/faq",
   "/contact",
+  "/superviseurs",
+  "/superviseurs/contrat",
   "/cgu",
   "/cgu/en",
   "/cgv",
