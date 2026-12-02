@@ -22,7 +22,7 @@ const ENG_SENIOR = [
   "Je suis un prestataire indépendant ; Kessel n'est pas mon employeur (article 4).",
   "Je n'avance jamais d'argent au promoteur et n'encaisse rien hors du circuit convenu ; je justifie chaque dépense (article 7).",
   "Je ne traite pas hors de l'application avec un client présenté par Kessel, pendant le contrat et 12 mois après ; un contournement entraîne mon retrait et une indemnité (article 9).",
-  "Je réponds du travail de mes juniors (article 10).",
+  "Je réponds du travail des juniors qui interviennent sur mes missions, et je ne fais intervenir un junior connu grâce à Kessel que par sa mise en relation (articles 9.5 et 10).",
   "Je garde confidentielles les informations des promoteurs et les documents internes de Kessel (article 12).",
   "J'accepte le suivi du catalogue : relecture de mes 3 premiers CDCT, indicateurs, dossiers tests, mesures graduées avec droit de réponse (article 15).",
   "J'accepte que cette acceptation en ligne vaille signature (article 19).",
@@ -31,8 +31,8 @@ const ENG_JUNIOR = [
   `J'ai 18 ans révolus et j'ai lu en entier le contrat-cadre KSSL-REC-03 version ${CONTRAT_VERSION}.`,
   "Je respecte personnellement ses articles 6 (qualité), 7 (argent du promoteur), 8 (conflits d'intérêts), 9 (non-contournement, y compris 12 mois après ma dernière mission), 12 (confidentialité) et 13 (données).",
   "Je n'interviens que sur les missions pour lesquelles Kessel me met en relation avec un Superviseur senior ; je n'accepte pas seul de CDCF, n'émets pas de CDCT et n'encaisse aucune somme d'un promoteur.",
-  "Kessel n'est ni mon employeur ni mon payeur ; ma rémunération et mes conditions de travail sur une mission relèvent du Superviseur senior avec qui Kessel me met en relation.",
-  "J'autorise Kessel à vérifier mon identité, à traiter mes données pour ma validation et le suivi des missions, et à présenter mon nom, ma ville et mes spécialités aux Superviseurs seniors, par son seul intermédiaire.",
+  "Kessel n'est ni mon employeur ni mon payeur ; sur une mission, je suis rémunéré par le Superviseur senior, au tarif convenu lors de la mise en relation (article 10.4).",
+  "J'autorise Kessel à vérifier mon identité, à traiter mes données pour ma validation et le suivi des missions, à présenter mon nom, ma ville et mes spécialités aux Superviseurs seniors par son seul intermédiaire, et à transmettre ma photo et mon téléphone au senior de chaque mission (annexe 2).",
   "J'accepte que cette acceptation en ligne vaille signature (article 19).",
 ];
 
