@@ -36,8 +36,18 @@ const ENGAGEMENTS = [
   "Ma candidature ne crée aucun contrat et ne me donne aucun droit à être admis.",
 ];
 
+// Niveau du diplôme : sert au calcul automatique de la note de formation (protocole KSSL-REC-04)
+const NIVEAUX_DIPLOME = [
+  { v: "doctorat", l: "Doctorat" },
+  { v: "master", l: "Master ou Ingénieur agronome" },
+  { v: "licence", l: "Licence ou Ingénieur des travaux" },
+  { v: "bts", l: "BTS, DTS, HND ou DUT" },
+  { v: "bt", l: "BT, Bac agricole" },
+  { v: "autre", l: "Autre (CAP, attestation…)" },
+];
 const D_CHAMPS = [
-  { cle: "diplome", label: "Diplôme", placeholder: "BTS, Licence, DTS…" },
+  { cle: "niveau", label: "Niveau", choix: NIVEAUX_DIPLOME },
+  { cle: "diplome", label: "Intitulé exact du diplôme", placeholder: "BTS Production végétale…" },
   { cle: "etablissement", label: "Établissement" },
   { cle: "annee", label: "Année" },
   { cle: "filiere", label: "Filière ou option" },
@@ -49,7 +59,8 @@ const E_CHAMPS = [
   { cle: "poste", label: "Poste" },
   { cle: "production", label: "Végétal ou animal" },
   { cle: "speculations", label: "Cultures ou élevages" },
-  { cle: "taille", label: "Taille (ha ou têtes)" },
+  { cle: "taille", label: "Taille (ha ou têtes)", placeholder: "Ex. : 5 ha, ou 200 têtes" },
+  { cle: "lien_specialite", label: "En lien avec votre spécialité principale ?", choix: [{ v: "oui", l: "Oui" }, { v: "non", l: "Non" }] },
   { cle: "missions", label: "Missions principales", large: true },
 ];
 const R_CHAMPS = [
@@ -173,7 +184,7 @@ export default function Candidater({ type }: { type: TypeCandidature }) {
       "speculations_maitrisees", "honoraires_mois", "echelonnement", "liens_declares", "motivation"]) {
       if (typeof patch[k] === "string") patch[k] = (patch[k] as string).trim() || null;
     }
-    patch.diplomes = lignesRemplies((f.diplomes ?? []) as Diplome[], ["diplome", "etablissement", "annee"]);
+    patch.diplomes = lignesRemplies((f.diplomes ?? []) as Diplome[], ["niveau", "diplome", "etablissement", "annee"]);
     patch.experiences = lignesRemplies((f.experiences ?? []) as Experience[], ["periode", "employeur", "poste"]);
     patch.realisations = lignesRemplies((f.realisations ?? []) as Realisation[], ["projet", "resultat", "confirme_nom", "confirme_tel"]);
     patch.references_pro = lignesRemplies((f.references_pro ?? []) as Reference[], ["nom", "telephone"]);

@@ -6,7 +6,10 @@
 import { Plus, Trash2 } from "lucide-react";
 import { champCls } from "./ui";
 
-export type ChampListe = { cle: string; label: string; placeholder?: string; large?: boolean; type?: "text" | "tel" };
+export type ChampListe = {
+  cle: string; label: string; placeholder?: string; large?: boolean; type?: "text" | "tel";
+  choix?: { v: string; l: string }[];   // liste déroulante (barème de notation : niveau du diplôme, lien avec la spécialité)
+};
 
 export default function ListeEditable<T extends Record<string, string>>({
   valeur, onChange, champs, minimum = 0, maximum = 10, libelle,
@@ -36,7 +39,12 @@ export default function ListeEditable<T extends Record<string, string>>({
             {champs.map((c) => (
               <div key={c.cle} className={c.large ? "sm:col-span-2" : ""}>
                 <label className="block text-xs font-medium text-ink-mid mb-1">{c.label}</label>
-                {c.large ? (
+                {c.choix ? (
+                  <select value={ligne[c.cle] ?? ""} onChange={(e) => maj(i, c.cle, e.target.value)} className={champCls}>
+                    <option value="">Choisissez…</option>
+                    {c.choix.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
+                  </select>
+                ) : c.large ? (
                   <textarea rows={2} maxLength={400} value={ligne[c.cle] ?? ""} placeholder={c.placeholder}
                     onChange={(e) => maj(i, c.cle, e.target.value)} className={champCls} />
                 ) : (

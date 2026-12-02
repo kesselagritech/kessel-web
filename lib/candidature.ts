@@ -8,8 +8,8 @@ export type Statut =
   | "brouillon" | "envoyee" | "verification" | "epreuve" | "entretien"
   | "refusee" | "admise" | "finalisation_envoyee" | "validee" | "expiree";
 
-export type Diplome = { diplome: string; etablissement: string; annee: string; filiere: string; mention: string };
-export type Experience = { periode: string; employeur: string; poste: string; production: string; speculations: string; taille: string; missions: string };
+export type Diplome = { niveau: string; diplome: string; etablissement: string; annee: string; filiere: string; mention: string };
+export type Experience = { periode: string; employeur: string; poste: string; production: string; speculations: string; taille: string; lien_specialite: string; missions: string };
 export type Realisation = { projet: string; zone: string; annee: string; speculation: string; taille: string; budget: string; resultat: string; confirme_nom: string; confirme_tel: string };
 export type Reference = { nom: string; fonction: string; lien: string; telephone: string; periode: string; projet: string };
 
