@@ -273,7 +273,7 @@ export default function TermsEnPage() {
       </Section>
 
       <Section title="12. Account deletion">
-        <H3>11.1 App account</H3>
+        <H3>12.1 App account</H3>
         <List
           items={[
             "You can delete it at any time from the app (Settings → Delete my account) or by writing to " + EDITOR.email + ".",
@@ -288,7 +288,7 @@ export default function TermsEnPage() {
             sign-in resets the counter. This rule applies from November 12, 2026.
           </p>
         </Box>
-        <H3>11.2 Website account (library)</H3>
+        <H3>12.2 Website account (library)</H3>
         <P last>
           It is <strong>never deleted for inactivity</strong>. You can request its deletion at {MAIL}. Records of purchases made
           before November 25, 2026 are kept for 10 years, as required by accounting law.

@@ -278,7 +278,7 @@ export default function CGUPage() {
       </Section>
 
       <Section title="12. Suppression des comptes">
-        <H3>11.1 Compte de l&apos;application</H3>
+        <H3>12.1 Compte de l&apos;application</H3>
         <List
           items={[
             "Vous pouvez le supprimer à tout moment depuis l'application (Paramètres → Supprimer mon compte) ou en écrivant à " +
@@ -295,7 +295,7 @@ export default function CGUPage() {
             ses projets. Une seule connexion remet le compteur à zéro. Cette règle s&apos;applique à partir du 12 novembre 2026.
           </p>
         </Box>
-        <H3>11.2 Compte du site (bibliothèque)</H3>
+        <H3>12.2 Compte du site (bibliothèque)</H3>
         <P last>
           Il n&apos;est <strong>jamais supprimé pour inactivité</strong>. Vous pouvez en demander la suppression à {MAIL}. Les
           pièces des achats faits avant le 25 novembre 2026 sont conservées 10 ans, comme l&apos;exige la loi comptable.
