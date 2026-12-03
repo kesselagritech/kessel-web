@@ -1,5 +1,5 @@
 "use client";
-// app/confidentialite/en/page.tsx — Privacy Policy v2.0 (EN) — [legal-v2]
+// app/confidentialite/en/page.tsx — Privacy Policy v2.5 (EN) — [legal-v2] [superviseurs-v1]
 // The French version prevails in case of discrepancy.
 
 import Link from "next/link";
@@ -14,11 +14,11 @@ export default function PrivacyEnPage() {
       accent="Policy."
       meta={
         <>
-          Version 2.4 · Updated November 27, 2026 ·{" "}
+          Version 2.5 · Updated December 3, 2026 ·{" "}
           <Link href="/confidentialite" className="underline hover:text-amber">Version française</Link>
         </>
       }
-      footerNote="Last updated: November 27, 2026 · Version 2.4 · The French version prevails in case of discrepancy."
+      footerNote="Last updated: December 3, 2026 · Version 2.5 · The French version prevails in case of discrepancy."
     >
       <div className="reveal">
         <P last>
@@ -84,7 +84,18 @@ export default function PrivacyEnPage() {
           {MAIL}.
         </P>
 
-        <H3>3.4 What we do not collect</H3>
+        <H3>3.4 Applicants and Supervisors</H3>
+        <Table
+          head={["Category", "Data"]}
+          rows={[
+            ["Application", "Identity, contact details, town, zones and specialities, diplomas, experience, references, attachments, answers to the test or case study, scores, exchanges and decisions"],
+            ["Admitted Supervisor", "Identity document, payment account in the same name, criminal record extract where required (missions in which the Supervisor handles a promoter's money), acceptance of the framework agreement, displayed profile, reviews, activity history, statements and receipts for usage charges"],
+            ["Junior Supervisors", "Listing in an internal directory, not published; only the contact details needed for a mission are given to the senior Supervisor concerned"],
+            ["Internal list", "Name, date and reason for removal of people removed from the catalogue or directory on serious grounds set out in the framework agreement. This list is not published"],
+          ]}
+        />
+
+        <H3>3.5 What we do not collect</H3>
         <List
           variant="cross"
           items={[
@@ -102,7 +113,7 @@ export default function PrivacyEnPage() {
           head={["Purpose", "Legal basis"]}
           rows={[
             ["Create and manage your account, run the app", "Performance of the contract (Terms of Use)"],
-            ["Give access to library documents, know how our readers are spread by country and contact you about your account", "Performance of the contract (Terms of Use)"],
+            ["Give access to library documents, identify you and contact you about your account", "Performance of the contract (Terms of Use)"],
             ["Keep access to documents purchased before November 25, 2026", "Performance of the contract (Terms of Sale)"],
             ["Geotag photos, access the camera, send notifications", "Your consent, which you can withdraw at any time in your phone settings"],
             ["Share a farm with a collaborator", "The promoter's choice (performance of the contract)"],
@@ -110,6 +121,9 @@ export default function PrivacyEnPage() {
             ["Security, fraud prevention (including proof of purchase in the event of a disputed payment), crash diagnosis", "Legitimate interest"],
             ["Keep purchase records", "Legal obligation (accounting)"],
             ["Answer your messages", "Your request"],
+            ["Select Supervisors, keep the catalogue and the internal junior directory, monitor quality, issue statements and receipts for usage charges", "Pre-contractual steps (application), then performance of the framework agreement"],
+            ["Keep the internal list of people removed on serious grounds and prevent their readmission for 5 years", "Legitimate interest: protecting promoters"],
+            ["In a dispute between a promoter and a Supervisor, give the mission data to the parties, and to authorities on a lawful request", "Performance of the contract (Terms of Use, framework agreement); legal obligation for lawful requests"],
           ]}
         />
       </Section>
@@ -130,7 +144,9 @@ export default function PrivacyEnPage() {
       <Section title="6. Who receives your data">
         <P>
           Your data is accessible, each to the extent relevant, to: you; the people you invite to a project (technicians) or to
-          whom you give a farm code; Kessel supervisors for the projects they support; the data controller for running the
+          whom you give a farm code; the Kessel Supervisor to whom you send specifications, for those specifications and the projects
+          they support, and the junior Supervisor assisting them, for the data needed for the mission only; in a dispute, the
+          parties to the mission concerned, for that mission&apos;s data only; the data controller for running the
           service; and authorities where required by law. We also rely on the following technical providers:
         </P>
         <Table
@@ -172,6 +188,11 @@ export default function PrivacyEnPage() {
             ["Suggestions sent from the app", "Kept to improve the service; name and number removed when the account is deleted"],
             ["Crash reports", "90 days at most"],
             ["Contact form messages", "3 years at most after the last exchange"],
+            ["Unsuccessful application", "6 months after the decision"],
+            ["Admitted Supervisor's file", "While listed in the catalogue or directory, then 12 months"],
+            ["Usage charge statements and receipts", "10 years (accounting obligation)"],
+            ["Internal list of removals on serious grounds", "5 years from removal, then erased"],
+            ["Data of a mission under dispute", "Until the end of the proceedings, even beyond the periods above"],
           ]}
         />
       </Section>

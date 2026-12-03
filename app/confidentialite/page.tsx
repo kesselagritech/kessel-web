@@ -1,5 +1,5 @@
 "use client";
-// app/confidentialite/page.tsx — Politique de confidentialité v2.3 — [legal-v2] [nokash-v1]
+// app/confidentialite/page.tsx — Politique de confidentialité v2.5 — [legal-v2] [nokash-v1] [superviseurs-v1]
 
 import Link from "next/link";
 import { LegalShell, Section, H3, P, A, List, Table, Box, EditorBox, EDITOR } from "@/components/legal/LegalShell";
@@ -13,11 +13,11 @@ export default function ConfidentialitePage() {
       accent="confidentialité."
       meta={
         <>
-          Version 2.4 · Mise à jour le 27 novembre 2026 ·{" "}
+          Version 2.5 · Mise à jour le 3 décembre 2026 ·{" "}
           <Link href="/confidentialite/en" className="underline hover:text-amber">English version</Link>
         </>
       }
-      footerNote="Dernière mise à jour : 27 novembre 2026 · Version 2.4"
+      footerNote="Dernière mise à jour : 3 décembre 2026 · Version 2.5"
     >
       <div className="reveal">
         <P last>
@@ -85,7 +85,18 @@ export default function ConfidentialitePage() {
           écrivez-nous à {MAIL}.
         </P>
 
-        <H3>3.4 Ce que nous ne collectons pas</H3>
+        <H3>3.4 Candidats et Superviseurs</H3>
+        <Table
+          head={["Catégorie", "Données"]}
+          rows={[
+            ["Candidature", "Identité, coordonnées, ville, zones et spécialités, diplômes, expérience, références, pièces jointes, réponses au test ou à l'étude de cas, notes, échanges et décisions"],
+            ["Superviseur admis", "Pièce d'identité, compte de paiement au même nom, extrait de casier judiciaire lorsqu'il est exigé (missions où le Superviseur manie de l'argent d'un promoteur), acceptation du contrat-cadre, profil affiché, avis, historique d'activité, relevés et reçus des redevances"],
+            ["Superviseurs juniors", "Inscription à un annuaire interne, non publié ; seules les coordonnées utiles à une mission sont communiquées au Superviseur senior concerné"],
+            ["Liste interne", "Nom, date et motif du retrait des personnes retirées du catalogue ou de l'annuaire pour un motif grave prévu au contrat-cadre. Cette liste n'est pas publiée"],
+          ]}
+        />
+
+        <H3>3.5 Ce que nous ne collectons pas</H3>
         <List
           variant="cross"
           items={[
@@ -103,7 +114,7 @@ export default function ConfidentialitePage() {
           head={["Finalité", "Fondement"]}
           rows={[
             ["Créer et gérer votre compte, faire fonctionner l'application", "Exécution du contrat (CGU)"],
-            ["Donner accès aux documents de la bibliothèque, connaître la répartition de nos lecteurs par pays et vous contacter au sujet de votre compte", "Exécution du contrat (CGU)"],
+            ["Donner accès aux documents de la bibliothèque, vous identifier et vous contacter au sujet de votre compte", "Exécution du contrat (CGU)"],
             ["Maintenir l'accès aux documents achetés avant le 25 novembre 2026", "Exécution du contrat (CGV)"],
             ["Géolocaliser les photos, accéder à la caméra, envoyer des notifications", "Votre consentement, retirable à tout moment dans les réglages du téléphone"],
             ["Partager une exploitation avec un collaborateur", "Choix du promoteur (exécution du contrat)"],
@@ -111,6 +122,9 @@ export default function ConfidentialitePage() {
             ["Sécurité, prévention de la fraude (dont la preuve des achats en cas de paiement contesté), diagnostic des pannes", "Intérêt légitime"],
             ["Conserver les pièces des achats", "Obligation légale (comptabilité)"],
             ["Répondre à vos messages", "Votre demande"],
+            ["Sélectionner les Superviseurs, tenir le catalogue et l'annuaire interne des juniors, suivre la qualité, établir les relevés et reçus des redevances", "Mesures précontractuelles (candidature) puis exécution du contrat-cadre"],
+            ["Tenir la liste interne des personnes retirées pour motif grave et empêcher leur réadmission pendant 5 ans", "Intérêt légitime : protéger les promoteurs"],
+            ["En cas de litige entre un promoteur et un Superviseur, remettre les données de la mission aux parties et aux autorités sur réquisition", "Exécution du contrat (CGU, contrat-cadre) ; obligation légale pour les réquisitions"],
           ]}
         />
       </Section>
@@ -131,8 +145,10 @@ export default function ConfidentialitePage() {
       <Section title="6. Qui reçoit vos données">
         <P>
           Ont accès à vos données, chacun pour ce qui le concerne : vous ; les personnes que vous invitez sur un projet
-          (techniciens) ou à qui vous transmettez un code d&apos;exploitation ; les superviseurs Kessel pour les projets
-          qu&apos;ils accompagnent ; le responsable du traitement pour l&apos;administration du service ; les autorités, lorsque la
+          (techniciens) ou à qui vous transmettez un code d&apos;exploitation ; le Superviseur Kessel à qui vous envoyez un cahier
+          des charges, pour ce cahier des charges et les projets qu&apos;il accompagne, ainsi que le Superviseur junior qui
+          l&apos;assiste, pour les seules données utiles à la mission ; en cas de litige, les parties à la mission concernée,
+          pour les seules données de cette mission ; le responsable du traitement pour l&apos;administration du service ; les autorités, lorsque la
           loi nous y oblige. Nous faisons aussi appel aux prestataires techniques suivants :
         </P>
         <Table
@@ -174,6 +190,11 @@ export default function ConfidentialitePage() {
             ["Suggestions envoyées depuis l'application", "Conservées pour améliorer le service ; nom et numéro retirés à la suppression du compte"],
             ["Rapports de pannes", "90 jours au plus"],
             ["Messages du formulaire de contact", "3 ans au plus après le dernier échange"],
+            ["Candidature non retenue", "6 mois après la décision"],
+            ["Dossier d'un Superviseur admis", "Pendant sa présence au catalogue ou à l'annuaire, puis 12 mois"],
+            ["Relevés et reçus des redevances", "10 ans (obligation comptable)"],
+            ["Liste interne des retraits pour motif grave", "5 ans à compter du retrait, puis effacement"],
+            ["Données d'une mission faisant l'objet d'un litige", "Jusqu'à la fin de la procédure, même au-delà des durées ci-dessus"],
           ]}
         />
       </Section>
