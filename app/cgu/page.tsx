@@ -14,11 +14,11 @@ export default function CGUPage() {
       accent="d'utilisation."
       meta={
         <>
-          Version 2.4 · Publiée le 3 décembre 2026 · En vigueur le 2 janvier 2027 ·{" "}
+          Version 2.4 · Publiée le 3 décembre 2026, mise à jour le 4 décembre 2026 · En vigueur le 5 janvier 2027 ·{" "}
           <Link href="/cgu/en" className="underline hover:text-amber">English version</Link>
         </>
       }
-      footerNote="Dernière mise à jour : 3 décembre 2026 · Version 2.4 (en vigueur le 2 janvier 2027)"
+      footerNote="Dernière mise à jour : 4 décembre 2026 · Version 2.4 (en vigueur le 5 janvier 2027)"
     >
       <div className="reveal">
         <P last>
@@ -32,8 +32,10 @@ export default function CGUPage() {
           <p className="text-ink-mid text-sm">
             Nouvelle section 5 sur l&apos;accompagnement par un Superviseur Kessel : rôle de chacun, honoraires et frais
             d&apos;utilisation de l&apos;application pouvant figurer dans le cahier des charges technique, argent du projet,
-            avis, réclamations et usage des données de mission comme preuve en cas de litige. Cette version entre en vigueur le
-            2 janvier 2027 ; jusqu&apos;à cette date, la version 2.3 du 27 novembre 2026 s&apos;applique.
+            avis, réclamations et usage des données de mission comme preuve en cas de litige. La section 14 change aussi la
+            façon dont vous êtes prévenu des prochains changements : notification dans l&apos;application et message affiché à
+            la connexion sur le site, sans e-mail. Cette version entre en vigueur le 5 janvier 2027 ; jusqu&apos;à cette date,
+            la version 2.3 du 27 novembre 2026 s&apos;applique.
           </p>
         </Box>
       </div>
@@ -311,8 +313,9 @@ export default function CGUPage() {
 
       <Section title="14. Modification des CGU">
         <P last>
-          Tout changement important vous est annoncé au moins 30 jours à l&apos;avance : par notification dans
-          l&apos;application, par e-mail pour les comptes du site, et sur cette page.
+          Tout changement important vous est annoncé au moins 30 jours à l&apos;avance : par une notification dans
+          l&apos;application pour les comptes de l&apos;application, par un message affiché à votre prochaine connexion pour
+          les comptes du site, et sur cette page. Aucun e-mail n&apos;est envoyé pour ces annonces.
         </P>
       </Section>
 

@@ -15,11 +15,11 @@ export default function TermsEnPage() {
       accent="Use."
       meta={
         <>
-          Version 2.4 · Published December 3, 2026 · In force January 2, 2027 ·{" "}
+          Version 2.4 · Published December 3, 2026, updated December 4, 2026 · In force January 5, 2027 ·{" "}
           <Link href="/cgu" className="underline hover:text-amber">Version française</Link>
         </>
       }
-      footerNote="Last updated: December 3, 2026 · Version 2.4 (in force January 2, 2027) · The French version prevails in case of discrepancy."
+      footerNote="Last updated: December 4, 2026 · Version 2.4 (in force January 5, 2027) · The French version prevails in case of discrepancy."
     >
       <div className="reveal">
         <P last>
@@ -33,7 +33,9 @@ export default function TermsEnPage() {
           <p className="text-ink-mid text-sm">
             New section 5 on support by a Kessel Supervisor: each party&apos;s role, fees and app usage charges that may appear
             in the technical specifications, project money, reviews, complaints and use of mission data as evidence in a
-            dispute. This version comes into force on January 2, 2027; until then, version 2.3 of November 27, 2026 applies.
+            dispute. Section 14 also changes how you are told about future changes: in-app notification and a message shown
+            at sign-in on the website, with no email. This version comes into force on January 5, 2027; until then, version
+            2.3 of November 27, 2026 applies.
           </p>
         </Box>
       </div>
@@ -304,8 +306,9 @@ export default function TermsEnPage() {
 
       <Section title="14. Changes to these Terms">
         <P last>
-          Any significant change is announced at least 30 days in advance: by in-app notification, by email for website
-          accounts, and on this page.
+          Any significant change is announced at least 30 days in advance: by in-app notification for app accounts, by a
+          message shown at your next sign-in for website accounts, and on this page. No email is sent for these
+          announcements.
         </P>
       </Section>
 
