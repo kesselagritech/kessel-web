@@ -2,13 +2,15 @@
 
 // components/candidature/MaCandidature.tsx — [candidatures-superviseurs v1]
 // Fil de traitement vu par le candidat, et action à mener à l'étape en cours.
+// [candidatures-messages v1] Le texte de chaque étape vient de la base (candidature_messages_types,
+// recopié dans candidature_evenements au changement d'étape) : même texte que l'e-mail, modifiable sans code.
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Circle, XCircle, Clock, KeyRound, Smartphone, ArrowRight } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import {
-  ETAPES_FIL, LIBELLE_MOTIF, LIBELLE_STATUT, chargerMaCandidature, formatDate,
+  ETAPES_FIL, LIBELLE_STATUT, chargerMaCandidature, formatDate,
   type Candidature, type Statut,
 } from "@/lib/candidature";
 import { Carte, Chargement, Encart, TitreSection } from "./ui";
@@ -73,8 +75,8 @@ export default function MaCandidature() {
   const dateDe = (s: Statut) => evts.filter((e) => e.statut === s).at(-1)?.created_at;
   const finale = cand.statut === "refusee" || cand.statut === "expiree";
   const rang = ORDRE.indexOf(cand.statut);
-  const dernierMessage = [...evts].reverse().find((e) => e.message)?.message;
-  const recandidature = cand.decided_at ? new Date(new Date(cand.decided_at).setMonth(new Date(cand.decided_at).getMonth() + 6)) : null;
+  // Message de l'étape en cours uniquement (jamais celui d'une étape précédente).
+  const messageEtape = [...evts].reverse().find((e) => e.statut === cand.statut)?.message?.trim() || null;
 
   return (
     <div className="space-y-6">
@@ -109,19 +111,17 @@ export default function MaCandidature() {
         </ol>
       </Carte>
 
-      {dernierMessage && !finale && <Encart titre="Message de Kessel">{dernierMessage}</Encart>}
-
-      {/* Action selon l'étape */}
-      {(cand.statut === "envoyee" || cand.statut === "verification") && (
-        <Encart titre="Que se passe-t-il ?">
-          <p>Kessel vérifie vos diplômes, vos références et une de vos réalisations. Comptez 7 jours.</p>
-          <p>Vous serez prévenu ici et sur WhatsApp quand votre {cand.type === "senior" ? "étude de cas" : "test"} sera ouvert.</p>
+      {messageEtape && (
+        <Encart ton={finale ? "alerte" : undefined} titre="Message de Kessel">
+          {messageEtape.split(/\n{2,}/).map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)}
         </Encart>
       )}
 
+      {/* Action selon l'étape */}
+
       {cand.statut === "epreuve" && cand.type === "junior" && testFini && (
         <Encart titre="Test rendu">
-          <p>Vos réponses sont enregistrées. Kessel vous propose ensuite un court entretien.</p>
+          <p>Vos réponses sont enregistrées. Kessel examine vos résultats et vous informe de la suite ici et par e-mail.</p>
         </Encart>
       )}
 
@@ -151,49 +151,19 @@ export default function MaCandidature() {
         </Carte>
       )}
 
-      {cand.statut === "entretien" && (
-        <Encart titre="Entretien">
-          <p>Kessel vous contacte pour fixer la date de votre entretien.</p>
-        </Encart>
-      )}
-
-      {cand.statut === "refusee" && (
-        <Carte>
-          <TitreSection>Votre candidature n&apos;a pas été retenue</TitreSection>
-          <p className="text-sm text-ink-mid mb-2"><strong>Motif : </strong>{LIBELLE_MOTIF[cand.motif_refus_code ?? "autre"]}</p>
-          {cand.motif_refus_texte && <p className="text-sm text-ink-mid mb-2">{cand.motif_refus_texte}</p>}
-          {recandidature && (
-            <p className="text-sm text-ink-light mt-4">
-              Vous pourrez présenter une nouvelle candidature à partir du {formatDate(recandidature.toISOString())}. Votre dossier actuel sera détruit 6 mois après la décision.
-            </p>
-          )}
-        </Carte>
-      )}
-
       {cand.statut === "admise" && (
         <Carte>
           <TitreSection sous={`Vous avez jusqu'au ${formatDate(cand.finalisation_limite)} pour finaliser.`}>Félicitations, vous êtes admis</TitreSection>
-          <p className="text-sm text-ink-mid mb-4">
-            Dernière étape avant votre entrée {cand.type === "senior" ? "au catalogue" : "dans l'annuaire des juniors"} : lire et accepter le contrat,
-            puis envoyer les pièces demandées. Passé ce délai, la candidature expire.
-          </p>
           <Link href="/superviseurs/ma-candidature/finalisation" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-forest text-white text-sm font-semibold">
             Finaliser ma candidature <ArrowRight size={16} />
           </Link>
         </Carte>
       )}
 
-      {cand.statut === "finalisation_envoyee" && (
-        <Encart titre="Pièces reçues">
-          <p>Kessel contrôle vos pièces puis {cand.type === "senior" ? "crée votre profil dans l'application" : "vous inscrit dans l'annuaire interne des juniors"}.</p>
-        </Encart>
-      )}
-
-      {cand.statut === "validee" && (
+      {cand.statut === "validee" && cand.type === "senior" && (
         <Carte>
-          <TitreSection>{cand.type === "senior" ? "Bienvenue dans le catalogue Kessel" : "Bienvenue parmi les Superviseurs juniors Kessel"}</TitreSection>
-          {cand.type === "senior" ? (
-            <div className="space-y-4">
+          <TitreSection>Bienvenue dans le catalogue Kessel</TitreSection>
+          <div className="space-y-4">
               <p className="text-sm text-ink-mid flex items-start gap-2"><Smartphone size={18} className="text-forest shrink-0" />
                 Connectez-vous à l&apos;application Kessel avec votre numéro {cand.telephone} et le code PIN ci-dessous.</p>
               {!pinLu ? (
@@ -209,17 +179,8 @@ export default function MaCandidature() {
                 <Encart>Votre code PIN a déjà été affiché. Si vous l&apos;avez perdu, écrivez-nous sur WhatsApp au +237 659 374 501.</Encart>
               )}
               <Link href="/application" className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-amber">Télécharger l&apos;application <ArrowRight size={15} /></Link>
-            </div>
-          ) : (
-            <p className="text-sm text-ink-mid">Quand un Superviseur senior a besoin d&apos;un junior pour une mission qui vous correspond, Kessel vous contacte pour la mise en relation.</p>
-          )}
+          </div>
         </Carte>
-      )}
-
-      {cand.statut === "expiree" && (
-        <Encart ton="alerte" titre="Candidature expirée">
-          <p>Le délai d&apos;un mois pour finaliser est dépassé. Vous pouvez présenter une nouvelle candidature.</p>
-        </Encart>
       )}
     </div>
   );
