@@ -1,7 +1,7 @@
 "use client";
 
 // components/candidature/Finalisation.tsx — [candidatures-superviseurs v1]
-// Après admission : acceptation du contrat en ligne, pièces (CNI, casier si besoin), Mobile Money.
+// Après admission : acceptation du contrat en ligne (avec déclaration sur l'honneur, art. 3.4), pièces (CNI, casier facultatif pour les seniors, art. 3.4 bis), Mobile Money.
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -19,6 +19,7 @@ import Pieces from "./Pieces";
 
 const ENG_SENIOR = [
   `J'ai lu en entier le contrat-cadre KSSL-REC-03 version ${CONTRAT_VERSION} et ses annexes, et je l'accepte.`,
+  "Je déclare sur l'honneur n'avoir jamais été condamné pour vol, abus de confiance, escroquerie, détournement de fonds ou faux et usage de faux. Je sais qu'une fausse déclaration entraîne mon retrait immédiat du catalogue (article 3.4).",
   "Je suis un prestataire indépendant ; Kessel n'est pas mon employeur (article 4).",
   "Je n'avance jamais d'argent au promoteur et n'encaisse rien hors du circuit convenu ; je justifie chaque dépense (article 7).",
   "Je ne traite pas hors de l'application avec un client présenté par Kessel, pendant le contrat et 12 mois après ; un contournement entraîne mon retrait et une indemnité (article 9).",
@@ -29,6 +30,7 @@ const ENG_SENIOR = [
 ];
 const ENG_JUNIOR = [
   `J'ai 18 ans révolus et j'ai lu en entier le contrat-cadre KSSL-REC-03 version ${CONTRAT_VERSION}.`,
+  "Je déclare sur l'honneur n'avoir jamais été condamné pour vol, abus de confiance, escroquerie, détournement de fonds ou faux et usage de faux. Je sais qu'une fausse déclaration entraîne mon retrait immédiat du catalogue (article 3.4).",
   "Je respecte personnellement ses articles 6 (qualité), 7 (argent du promoteur), 8 (conflits d'intérêts), 9 (non-contournement, y compris 12 mois après ma dernière mission), 12 (confidentialité) et 13 (données).",
   "Je n'interviens que sur les missions pour lesquelles Kessel me met en relation avec un Superviseur senior ; je n'accepte pas seul de CDCF, n'émets pas de CDCT et n'encaisse aucune somme d'un promoteur.",
   "Kessel n'est ni mon employeur ni mon payeur ; sur une mission, je suis rémunéré par le Superviseur senior, au tarif convenu lors de la mise en relation (article 10.4).",
@@ -161,11 +163,9 @@ export default function Finalisation() {
                 <Puces options={[{ v: "oui", l: "Oui" }, { v: "non", l: "Non" }]} valeur={argent === null ? null : argent ? "oui" : "non"}
                   onChange={(v) => setArgent(v === "oui")} />
               </Champ>
-              {argent && (
-                <Pieces candidatureId={cand.id} userId={uid} type="casier" pieces={pieces} onChange={rafraichir}
-                  titre="Extrait de casier judiciaire, bulletin n° 3, de moins de 3 mois"
-                  aide="Un promoteur vous confie son argent : ce document atteste que vous n'avez pas de condamnation pour vol ou escroquerie." />
-              )}
+              <Pieces candidatureId={cand.id} userId={uid} type="casier" pieces={pieces} onChange={rafraichir}
+                titre="Extrait de casier judiciaire, bulletin n° 3, de moins de 3 mois (facultatif)"
+                aide="Pas obligatoire. Une fois vérifié, votre profil affiche la mention « Casier vérifié » pendant 12 mois : les promoteurs qui vous confient leur argent y sont attentifs (article 3.4 bis)." />
               <Champ label="Numéro Mobile Money pour vos paiements" requis aide="Il doit être enregistré au même nom que votre CNI.">
                 <input type="tel" inputMode="tel" className={champCls} placeholder="6XX XXX XXX" value={momo} onChange={(e) => setMomo(e.target.value)} />
               </Champ>
