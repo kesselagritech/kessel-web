@@ -160,7 +160,7 @@ export default function MaCandidature() {
         </Carte>
       )}
 
-      {cand.statut === "validee" && cand.type === "senior" && (
+      {cand.statut === "validee" && cand.type === "senior" && !cand.compte_supprime_at && (
         <Carte>
           <TitreSection>Bienvenue dans le catalogue Kessel</TitreSection>
           <div className="space-y-4">
