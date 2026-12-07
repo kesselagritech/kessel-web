@@ -83,6 +83,29 @@ const REF_CHAMPS = [
   { cle: "projet", label: "Projet concerné" },
 ];
 
+// ---------- [candidatures-memoire v1] Copie locale du brouillon ----------
+// Sur un petit téléphone, Chrome peut être fermé pendant l'ouverture de la galerie ou de l'appareil photo,
+// puis recharger la page. Cette copie, gardée dans le navigateur, évite de renvoyer le candidat à l'étape 1.
+type CopieLocale = { t: number; base: string; etape: number; f: Brouillon; specialites: string[]; zones: string[]; speculations: string[] };
+const cleCopie = (id: string) => `kessel-candidature-${id}`;
+
+function lireCopieLocale(id: string): CopieLocale | null {
+  try {
+    const brut = window.localStorage.getItem(cleCopie(id));
+    if (!brut) return null;
+    const c = JSON.parse(brut) as CopieLocale;
+    if (typeof c.t !== "number" || typeof c.base !== "string" || typeof c.etape !== "number" || !c.f) return null;
+    if (Date.now() - c.t > 30 * 24 * 3600 * 1000) return null; // copie de plus de 30 jours : ignorée
+    return { ...c, specialites: c.specialites ?? [], zones: c.zones ?? [], speculations: c.speculations ?? [] };
+  } catch { return null; }
+}
+function ecrireCopieLocale(id: string, c: CopieLocale) {
+  try { window.localStorage.setItem(cleCopie(id), JSON.stringify(c)); } catch { /* stockage plein ou bloqué : sans effet */ }
+}
+function effacerCopieLocale(id: string) {
+  try { window.localStorage.removeItem(cleCopie(id)); } catch { /* sans effet */ }
+}
+
 export default function Candidater({ type }: { type: TypeCandidature }) {
   const { user } = useAuth();
   const router = useRouter();
@@ -103,29 +126,57 @@ export default function Candidater({ type }: { type: TypeCandidature }) {
   const [declaration, setDeclaration] = useState(false);
   const [sansFamille, setSansFamille] = useState(false);
   const [autre, setAutre] = useState(false);
+  const [restaure, setRestaure] = useState(false);
+  const [base, setBase] = useState("");
 
   const charger = useCallback(async () => {
     const [c, r] = await Promise.all([chargerMaCandidature(), chargerReferentiels()]);
     setRef(r);
     setCand(c);
     if (c && c.statut === "brouillon") {
-      setF(c);
-      setAutre(!!c.specialite_autre);
       const [s, z, p, pc] = await Promise.all([
         supabase.from("candidature_specialites").select("specialite_id").eq("candidature_id", c.id),
         supabase.from("candidature_zones").select("zone_id").eq("candidature_id", c.id),
         supabase.from("candidature_speculations").select("speculation_id").eq("candidature_id", c.id),
         listerPieces(c.id),
       ]);
-      setSpecialites((s.data ?? []).map((x: { specialite_id: string }) => x.specialite_id));
-      setZones((z.data ?? []).map((x: { zone_id: string }) => x.zone_id));
-      setSpeculations((p.data ?? []).map((x: { speculation_id: string }) => x.speculation_id));
+      let brouillon: Brouillon = c;
+      let spe = (s.data ?? []).map((x: { specialite_id: string }) => x.specialite_id);
+      let zon = (z.data ?? []).map((x: { zone_id: string }) => x.zone_id);
+      let spc = (p.data ?? []).map((x: { speculation_id: string }) => x.speculation_id);
+      // [candidatures-memoire v1] Si le téléphone a rechargé la page (mémoire saturée pendant le choix d'une photo),
+      // on reprend l'étape en cours et les saisies pas encore enregistrées.
+      const local = lireCopieLocale(c.id);
+      if (local) {
+        // Saisies locales reprises seulement si le serveur n'a pas changé depuis (pas d'édition faite ailleurs entre-temps)
+        if (local.base === c.updated_at) {
+          const champs: Brouillon = {};
+          for (const k of CHAMPS_MODIFIABLES) if (k in local.f) (champs as Record<string, unknown>)[k] = (local.f as Record<string, unknown>)[k];
+          brouillon = { ...c, ...champs };
+          spe = local.specialites; zon = local.zones; spc = local.speculations;
+        }
+        setEtape(Math.max(0, Math.min(local.etape, (type === "senior" ? 8 : 6) - 1)));
+      }
+      setF(brouillon);
+      setAutre(!!brouillon.specialite_autre);
+      setSpecialites(spe);
+      setZones(zon);
+      setSpeculations(spc);
       setPieces(pc);
+      setBase(c.updated_at);
+      setRestaure(true);
     }
     setChargement(false);
-  }, []);
+  }, [type]);
 
   useEffect(() => { if (user) charger(); }, [user, charger]);
+
+  // Copie locale tenue à jour à chaque saisie (après le chargement seulement, pour ne pas écraser une copie à restaurer)
+  useEffect(() => {
+    if (!restaure || !cand || cand.statut !== "brouillon") return;
+    const t = window.setTimeout(() => ecrireCopieLocale(cand.id, { t: Date.now(), base, etape, f, specialites, zones, speculations }), 400);
+    return () => window.clearTimeout(t);
+  }, [restaure, cand, base, etape, f, specialites, zones, speculations]);
 
   const maj = (patch: Brouillon) => setF((x) => ({ ...x, ...patch }));
   const rafraichirPieces = async () => { if (cand) setPieces(await listerPieces(cand.id)); };
@@ -190,8 +241,9 @@ export default function Candidater({ type }: { type: TypeCandidature }) {
     patch.references_pro = lignesRemplies((f.references_pro ?? []) as Reference[], ["nom", "telephone"]);
 
     setEnregistrement(true);
-    const u = await supabase.from("candidatures").update(patch).eq("id", cand.id);
+    const u = await supabase.from("candidatures").update(patch).eq("id", cand.id).select("updated_at").maybeSingle();
     if (u.error) { setEnregistrement(false); setErreur(messageErreur(u.error)); return false; }
+    if (u.data?.updated_at) setBase(u.data.updated_at as string);
 
     // listes liées : on remplace l'ensemble
     const id = cand.id;
@@ -228,6 +280,7 @@ export default function Candidater({ type }: { type: TypeCandidature }) {
     if (error) return setErreur(messageErreur(error));
     const res = data as { ok: boolean; manque?: string[] };
     if (!res.ok) return setManques(res.manque ?? []);
+    effacerCopieLocale(cand.id);
     await notifierKessel("envoyee");
     router.push("/superviseurs/ma-candidature");
   }

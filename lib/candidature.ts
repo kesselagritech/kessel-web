@@ -61,6 +61,7 @@ export type Candidature = {
   submitted_at: string | null;
   decided_at: string | null;
   validated_at: string | null;
+  compte_supprime_at?: string | null; // [superviseurs-suppression v1] compte Superviseur supprimé par Kessel
   created_at: string;
   updated_at: string;
 };
@@ -73,7 +74,7 @@ export const COLONNES =
   "speculations_maitrisees,rythmes_suivi,projets_simultanes,activite_actuelle,employeur_interdit,jours_dispo," +
   "delai_reponse,honoraires_descente,honoraires_mois,echelonnement,liens_declares,motivation," +
   "etude_cas_ouverte_at,etude_cas_envoyee_at,motif_refus_code,motif_refus_texte,message_candidat," +
-  "finalisation_limite,maniera_argent,mobile_money,submitted_at,decided_at,validated_at,created_at,updated_at";
+  "finalisation_limite,maniera_argent,mobile_money,submitted_at,decided_at,validated_at,compte_supprime_at,created_at,updated_at";
 
 // Champs que le candidat peut modifier pendant le brouillon (doit refléter le GRANT UPDATE en base)
 export const CHAMPS_MODIFIABLES = [
@@ -222,8 +223,54 @@ export async function listerPieces(candidatureId: string): Promise<Piece[]> {
   return (data as Piece[]) ?? [];
 }
 
-export async function envoyerPiece(candidatureId: string, userId: string, type: TypePiece, fichier: File): Promise<string | null> {
-  if (fichier.size > TAILLE_MAX) return "Fichier trop lourd : 5 Mo au maximum.";
+// [candidatures-memoire v1] Réduit une photo dans le téléphone avant l'envoi :
+// 1600 px au plus sur le grand côté, JPEG qualité 0,82 (≈ 200 à 500 Ko).
+// Les petits téléphones n'envoient plus des photos de 4 à 8 Mo, et le plafond de 5 Mo n'est plus atteint.
+// En cas d'échec (format non décodable, mémoire), on garde le fichier d'origine.
+const COTE_MAX = 1600;
+const SEUIL_COMPRESSION = 600 * 1024;
+
+export async function compresserImage(fichier: File): Promise<File> {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(fichier.type)) return fichier;
+  if (typeof document === "undefined") return fichier;
+  const url = URL.createObjectURL(fichier);
+  try {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+    await img.decode();
+    const { naturalWidth: w, naturalHeight: h } = img;
+    if (!w || !h) return fichier;
+    if (fichier.size <= SEUIL_COMPRESSION && Math.max(w, h) <= COTE_MAX) return fichier;
+    const k = Math.min(1, COTE_MAX / Math.max(w, h));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(w * k);
+    canvas.height = Math.round(h * k);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return fichier;
+    ctx.fillStyle = "#ffffff"; // fond blanc pour les PNG transparents
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    img.src = ""; // libère l'image décodée au plus tôt
+    const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, "image/jpeg", 0.82));
+    canvas.width = 0; canvas.height = 0; // libère la mémoire du canvas
+    if (!blob || blob.size >= fichier.size) return fichier;
+    const nom = fichier.name.replace(/\.[^.]+$/, "") + ".jpg";
+    return new File([blob], nom, { type: "image/jpeg", lastModified: Date.now() });
+  } catch {
+    return fichier;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+export async function envoyerPiece(candidatureId: string, userId: string, type: TypePiece, fichierBrut: File): Promise<string | null> {
+  const fichier = await compresserImage(fichierBrut);
+  if (fichier.size > TAILLE_MAX) {
+    return fichier.type === "application/pdf"
+      ? "PDF trop lourd : 5 Mo au maximum. Réduisez-le (par exemple sur ilovepdf.com) ou envoyez une photo de chaque page."
+      : "Fichier trop lourd : 5 Mo au maximum.";
+  }
   if (!FORMATS_ACCEPTES.includes(fichier.type)) return "Format refusé : PDF, JPG, PNG ou WEBP uniquement.";
   const ext = (fichier.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5);
   const chemin = `${userId}/${candidatureId}/${type}-${Date.now()}.${ext}`;
