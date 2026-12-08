@@ -2,6 +2,8 @@
 
 // components/candidature/EtudeDeCas.tsx — [candidatures-superviseurs v1]
 // Étude de cas des seniors : réponse par un CDCT à 7 rubriques ou par un refus motivé.
+// [etude-relance v1] Après un refus, Kessel peut relancer une fois (48 h) en imposant :
+//   « detailler » → refus détaillé (100 caractères au moins) ; « ajuster » → CDCT rendant le projet viable.
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -11,7 +13,12 @@ import { supabase } from "@/lib/supabase";
 import { chargerMaCandidature, messageErreur, notifierKessel, type Candidature } from "@/lib/candidature";
 import { Bouton, Carte, Champ, Chargement, Encart, Puces, TitreSection, champCls } from "./ui";
 
-type Enonce = { ref: string; titre: string; lecteur: string; categories: string[]; cdcf: string; ouverte_at: string; envoyee_at: string | null };
+type Enonce = {
+  ref: string; titre: string; lecteur: string; categories: string[]; cdcf: string; ouverte_at: string; envoyee_at: string | null;
+  premiere_reponse: { decision?: string; refus?: string } | null;
+  relance_type: "detailler" | "ajuster" | null; relance_message: string | null;
+  relance_at: string | null; relance_envoyee_at: string | null; relance_heures: number | null;
+};
 type Phase = { nom: string; categorie: string; duree: string; budget: string; description: string };
 type Reponse = {
   decision: "cdct" | "refus" | "";
@@ -36,19 +43,26 @@ export default function EtudeDeCas() {
   const [erreur, setErreur] = useState<string | null>(null);
   const [envoi, setEnvoi] = useState(false);
   const [maintenant, setMaintenant] = useState(() => Date.now());
+  // Brouillon local distinct pour la relance (la 1re réponse est déjà envoyée)
+  const cleBrouillon = cand?.etude_cas_relance_at && !cand?.etude_cas_relance_envoyee_at ? "kessel-etude-relance" : "kessel-etude";
 
   useEffect(() => {
     (async () => {
       const c = await chargerMaCandidature();
       setCand(c);
-      if (c?.type === "senior" && c.statut === "epreuve" && c.etude_cas_ouverte_at && !c.etude_cas_envoyee_at) {
+      const relanceOuverte = !!c?.etude_cas_relance_at && !c?.etude_cas_relance_envoyee_at;
+      if (c?.type === "senior" && c.statut === "epreuve" && c.etude_cas_ouverte_at && (!c.etude_cas_envoyee_at || relanceOuverte)) {
         const { data, error } = await supabase.rpc("etude_cas_enonce", { p_candidature: c.id });
         if (error) setErreur(messageErreur(error));
         else setEnonce(data as Enonce);
+        const decisionImposee = relanceOuverte ? (c.etude_cas_relance_type === "ajuster" ? "cdct" : "refus") : null;
         try {
-          const s = localStorage.getItem(`kessel-etude-${c.id}`);
-          if (s) setR({ ...VIDE, ...(JSON.parse(s) as Partial<Reponse>) });
-        } catch { /* brouillon local indisponible */ }
+          const s = localStorage.getItem(`${relanceOuverte ? "kessel-etude-relance" : "kessel-etude"}-${c.id}`);
+          const base = s ? { ...VIDE, ...(JSON.parse(s) as Partial<Reponse>) } : VIDE;
+          setR(decisionImposee ? { ...base, decision: decisionImposee } : base);
+        } catch {
+          if (decisionImposee) setR({ ...VIDE, decision: decisionImposee });
+        }
       }
       setChargement(false);
     })();
@@ -59,7 +73,7 @@ export default function EtudeDeCas() {
   function maj(patch: Partial<Reponse>) {
     setR((x) => {
       const nv = { ...x, ...patch };
-      try { if (cand) localStorage.setItem(`kessel-etude-${cand.id}`, JSON.stringify(nv)); } catch { /* rien */ }
+      try { if (cand) localStorage.setItem(`${cleBrouillon}-${cand.id}`, JSON.stringify(nv)); } catch { /* rien */ }
       return nv;
     });
   }
@@ -70,6 +84,9 @@ export default function EtudeDeCas() {
     budget: r.phases.reduce((s, p) => s + nombre(p.budget), 0),
   }), [r.phases]);
 
+  const relance = !!enonce?.relance_at && !enonce?.relance_envoyee_at;
+  const minRefus = relance ? 100 : 50;
+
   async function envoyer() {
     if (!cand) return;
     setErreur(null);
@@ -79,16 +96,16 @@ export default function EtudeDeCas() {
       if (r.fin <= r.debut) return setErreur("La date de fin doit venir après la date de début.");
       if (!r.phases.some((p) => p.nom.trim() && p.categorie)) return setErreur("Ajoutez au moins une phase avec un nom et une catégorie.");
     } else if (r.decision === "refus") {
-      if (r.refus.trim().length < 50) return setErreur("Motivez votre refus (50 caractères au moins) et dites ce que le client devrait changer.");
+      if (r.refus.trim().length < minRefus) return setErreur(`Motivez votre refus (${minRefus} caractères au moins) et dites ce que le client devrait changer.`);
     } else return setErreur("Choisissez votre réponse : CDCT ou refus motivé.");
 
     const contenu = r.decision === "refus" ? { decision: "refus", refus: r.refus } : { ...r, refus: undefined, totaux };
     setEnvoi(true);
-    const { error } = await supabase.rpc("etude_cas_envoyer", { p_candidature: cand.id, p_reponse: contenu });
+    const { error } = await supabase.rpc(relance ? "etude_cas_relance_envoyer" : "etude_cas_envoyer", { p_candidature: cand.id, p_reponse: contenu });
     setEnvoi(false);
     if (error) return setErreur(messageErreur(error));
-    try { localStorage.removeItem(`kessel-etude-${cand.id}`); } catch { /* rien */ }
-    await notifierKessel("etude_cas");
+    try { localStorage.removeItem(`${cleBrouillon}-${cand.id}`); } catch { /* rien */ }
+    await notifierKessel(relance ? "etude_relance" : "etude_cas");
     router.push("/superviseurs/ma-candidature");
   }
 
@@ -102,13 +119,14 @@ export default function EtudeDeCas() {
     );
   }
 
-  const echeance = new Date(enonce.ouverte_at).getTime() + 72 * 3600 * 1000;
+  const delaiH = relance ? (enonce.relance_heures ?? 48) : 72;
+  const echeance = new Date(relance ? enonce.relance_at! : enonce.ouverte_at).getTime() + delaiH * 3600 * 1000;
   const heures = Math.max(0, Math.floor((echeance - maintenant) / 3600000));
 
   return (
     <div className="space-y-6">
       <div className={`rounded-xl px-5 py-3 flex items-center gap-2 text-sm font-semibold ${heures < 6 ? "bg-brick-light text-brick" : "bg-forest-light text-forest-dark"}`}>
-        <Timer size={16} /> {echeance > maintenant ? `Environ ${heures} h restantes` : "Délai de 72 heures dépassé : votre réponse sera notée comme rendue en retard."}
+        <Timer size={16} /> {echeance > maintenant ? `Environ ${heures} h restantes` : `Délai de ${delaiH} heures dépassé : votre réponse sera notée comme rendue en retard.`}
       </div>
 
       <Carte>
@@ -120,15 +138,34 @@ export default function EtudeDeCas() {
         </p>
       </Carte>
 
-      <Carte>
-        <TitreSection>Votre réponse</TitreSection>
-        <Puces options={[{ v: "cdct", l: "J'accepte, éventuellement modifié : je rédige un CDCT" }, { v: "refus", l: "Je refuse tel quel : refus motivé" }]}
-          valeur={r.decision || null} onChange={(v) => maj({ decision: v as "cdct" | "refus" })} />
-      </Carte>
+      {relance ? (
+        <>
+          <Encart titre={enonce.relance_type === "ajuster" ? "Kessel vous demande d'ajuster le projet" : "Kessel vous demande de détailler votre refus"}>
+            <p>
+              {enonce.relance_type === "ajuster"
+                ? "Imaginez que le client vous donne son accord pour réorganiser le projet selon des attentes réalistes. Rédigez un CDCT avec les ajustements qui rendent le projet viable : budget, revenu, marge, calendrier et phases cohérents entre eux."
+                : "Précisez vos motifs : les chiffres du client que vous contestez (avec le chiffre que vous retenez), les risques techniques, et ce que le client devrait changer précisément pour que vous acceptiez."}
+            </p>
+            {enonce.relance_message && <p className="whitespace-pre-line mt-2">{enonce.relance_message}</p>}
+          </Encart>
+          {enonce.premiere_reponse?.refus && (
+            <Carte>
+              <TitreSection sous="Pour mémoire ; elle n'est plus modifiable.">Votre première réponse (refus)</TitreSection>
+              <p className="whitespace-pre-line text-sm text-ink-mid bg-neutral rounded-xl p-4">{enonce.premiere_reponse.refus}</p>
+            </Carte>
+          )}
+        </>
+      ) : (
+        <Carte>
+          <TitreSection>Votre réponse</TitreSection>
+          <Puces options={[{ v: "cdct", l: "J'accepte, éventuellement modifié : je rédige un CDCT" }, { v: "refus", l: "Je refuse tel quel : refus motivé" }]}
+            valeur={r.decision || null} onChange={(v) => maj({ decision: v as "cdct" | "refus" })} />
+        </Carte>
+      )}
 
       {r.decision === "refus" && (
         <Carte>
-          <Champ label="Pourquoi refusez-vous ce projet, et que devrait changer le client pour que vous l'acceptiez ?" requis>
+          <Champ label={relance ? `Vos motifs détaillés (${minRefus} caractères au moins)` : "Pourquoi refusez-vous ce projet, et que devrait changer le client pour que vous l'acceptiez ?"} requis>
             <textarea rows={8} maxLength={4000} className={champCls} value={r.refus} onChange={(e) => maj({ refus: e.target.value })} />
           </Champ>
         </Carte>

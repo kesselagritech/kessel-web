@@ -136,8 +136,17 @@ export default function MaCandidature() {
 
       {cand.statut === "epreuve" && cand.type === "senior" && (
         <Carte>
-          {cand.etude_cas_envoyee_at ? (
-            <p className="text-sm text-ink-mid">Étude de cas rendue le {formatDate(cand.etude_cas_envoyee_at)}. Kessel vous propose ensuite un entretien.</p>
+          {cand.etude_cas_relance_at && !cand.etude_cas_relance_envoyee_at ? (
+            <>
+              <TitreSection sous={`À rendre avant le ${new Date(new Date(cand.etude_cas_relance_at).getTime() + 48 * 3600 * 1000).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" })}.`}>Kessel vous demande de compléter votre étude de cas</TitreSection>
+              <Link href="/superviseurs/ma-candidature/etude-de-cas" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber text-white text-sm font-semibold">
+                Compléter l&apos;étude de cas <ArrowRight size={16} />
+              </Link>
+            </>
+          ) : cand.etude_cas_relance_envoyee_at ? (
+            <p className="text-sm text-ink-mid">Complément de l&apos;étude de cas envoyé le {formatDate(cand.etude_cas_relance_envoyee_at)}. Kessel vous informe de la suite ici et par e-mail.</p>
+          ) : cand.etude_cas_envoyee_at ? (
+            <p className="text-sm text-ink-mid">Étude de cas rendue le {formatDate(cand.etude_cas_envoyee_at)}. Kessel vous informe de la suite ici et par e-mail.</p>
           ) : cand.etude_cas_ouverte_at ? (
             <>
               <TitreSection sous={`À rendre avant le ${new Date(new Date(cand.etude_cas_ouverte_at).getTime() + 72 * 3600 * 1000).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" })}.`}>Votre étude de cas est ouverte</TitreSection>

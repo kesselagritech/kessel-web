@@ -11,6 +11,7 @@ const SUJETS: Record<string, string> = {
   envoyee: "Nouvelle candidature",
   test: "Test junior rendu",
   etude_cas: "Étude de cas rendue",
+  etude_relance: "Réponse à la relance de l'étude de cas",
   finalisation: "Pièces de finalisation reçues",
 };
 
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
   const db = createServiceClient();
   const { data: c } = await db
     .from("candidatures")
-    .select("id,type,statut,nom_complet,ville,telephone,submitted_at,etude_cas_envoyee_at,updated_at")
+    .select("id,type,statut,nom_complet,ville,telephone,submitted_at,etude_cas_envoyee_at,etude_cas_relance_envoyee_at,updated_at")
     .eq("user_id", user.id)
     .order("created_at", { ascending: false })
     .limit(1)
@@ -35,6 +36,7 @@ export async function POST(request: Request) {
   let moment: string | null = null;
   if (evenement === "envoyee" && c.statut === "envoyee") moment = c.submitted_at;
   if (evenement === "etude_cas") moment = c.etude_cas_envoyee_at;
+  if (evenement === "etude_relance") moment = c.etude_cas_relance_envoyee_at;
   if (evenement === "finalisation" && c.statut === "finalisation_envoyee") moment = c.updated_at;
   if (evenement === "test") {
     const { data: p } = await db.from("qcm_passages").select("finished_at").eq("candidature_id", c.id).maybeSingle();
