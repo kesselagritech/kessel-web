@@ -1,5 +1,5 @@
 "use client";
-// app/confidentialite/page.tsx — Politique de confidentialité v2.5 — [legal-v2] [nokash-v1] [superviseurs-v1]
+// app/confidentialite/page.tsx — Politique de confidentialité v2.6 — [legal-v2] [nokash-v1] [superviseurs-v1] [email-verifie-v1]
 
 import Link from "next/link";
 import { LegalShell, Section, H3, P, A, List, Table, Box, EditorBox, EDITOR } from "@/components/legal/LegalShell";
@@ -13,11 +13,11 @@ export default function ConfidentialitePage() {
       accent="confidentialité."
       meta={
         <>
-          Version 2.5 · Mise à jour le 3 décembre 2026 ·{" "}
+          Version 2.6 · Mise à jour le 8 décembre 2026 ·{" "}
           <Link href="/confidentialite/en" className="underline hover:text-amber">English version</Link>
         </>
       }
-      footerNote="Dernière mise à jour : 3 décembre 2026 · Version 2.5"
+      footerNote="Dernière mise à jour : 8 décembre 2026 · Version 2.6"
     >
       <div className="reveal">
         <P last>
@@ -52,7 +52,8 @@ export default function ConfidentialitePage() {
           head={["Catégorie", "Données"]}
           rows={[
             ["Identité", "Numéro de téléphone, nom, photo de profil (facultative), rôle (promoteur, technicien, superviseur), langue, zone agro-écologique, région, pays de résidence"],
-            ["Connexion", "Code PIN, conservé uniquement sous forme hachée et salée"],
+            ["Adresse e-mail (promoteurs)", "Saisie à l'inscription, ou demandée aux comptes existants, puis confirmée par un code à 6 chiffres envoyé à cette adresse"],
+            ["Connexion", "Mot de passe (promoteurs) ou code PIN (techniciens et superviseurs), conservés uniquement sous forme hachée et salée. Les comptes créés avant la vérification par e-mail conservent une question secrète (réponse hachée et salée) jusqu'à l'enregistrement d'une adresse vérifiée ; elle est alors effacée"],
             ["Données agricoles", "Projets, tâches, dépenses, revenus, récoltes, investissements et équipements, rapports de terrain"],
             ["Photos et localisation", "Photos prises dans l'application et coordonnées GPS au moment de la prise"],
             ["Échanges", "Messages de projet, échanges avec les superviseurs Kessel, cahiers des charges émis, validés ou refusés"],
@@ -114,6 +115,7 @@ export default function ConfidentialitePage() {
           head={["Finalité", "Fondement"]}
           rows={[
             ["Créer et gérer votre compte, faire fonctionner l'application", "Exécution du contrat (CGU)"],
+            ["Vérifier votre adresse e-mail et vous permettre de récupérer votre mot de passe", "Exécution du contrat (CGU)"],
             ["Donner accès aux documents de la bibliothèque, vous identifier et vous contacter au sujet de votre compte", "Exécution du contrat (CGU)"],
             ["Maintenir l'accès aux documents achetés avant le 25 novembre 2026", "Exécution du contrat (CGV)"],
             ["Géolocaliser les photos, accéder à la caméra, envoyer des notifications", "Votre consentement, retirable à tout moment dans les réglages du téléphone"],
@@ -157,7 +159,7 @@ export default function ConfidentialitePage() {
             ["Supabase Inc.", "Base de données, authentification, e-mails de compte, stockage des photos et documents", "États-Unis (Oregon)"],
             ["Vercel Inc.", "Hébergement du site, mesure d'audience agrégée", "États-Unis, réseau mondial"],
             ["NOKASH", "Paiement des achats de la bibliothèque faits avant le 25 novembre 2026, vérification des paiements contestés", "Cameroun"],
-            ["Resend", "Acheminement des messages du formulaire de contact", "États-Unis"],
+            ["Resend", "Acheminement des messages du formulaire de contact et des codes de vérification envoyés par e-mail depuis l'application", "États-Unis"],
             ["Expo (EAS), Google (FCM), Apple (APNs)", "Acheminement des notifications de l'application", "États-Unis"],
             ["Sentry", "Diagnostic des pannes de l'application", "Union européenne"],
           ]}
@@ -185,6 +187,8 @@ export default function ConfidentialitePage() {
             ["Compte du site (bibliothèque)", "Jamais supprimé pour inactivité ; supprimé à votre demande"],
             ["Pièces des achats", "10 ans, même après suppression du compte (obligation comptable)"],
             ["Mesure d'audience du site (adresse IP, pays, appareil)", "180 jours, pour la mesure d'audience et la preuve des achats en cas de paiement contesté"],
+            ["Adresse e-mail du compte de l'application", "Tant que le compte existe ; effacée avec lui"],
+            ["Codes de vérification envoyés par e-mail", "Valables 10 minutes ; effacés sous 24 heures"],
             ["Tentatives de connexion (sécurité)", "30 jours"],
             ["Données de connexion (adresse IP, appareil)", "90 jours au plus après la fin de la session"],
             ["Suggestions envoyées depuis l'application", "Conservées pour améliorer le service ; nom et numéro retirés à la suppression du compte"],
@@ -225,7 +229,7 @@ export default function ConfidentialitePage() {
         <List
           items={[
             "Échanges chiffrés pendant leur transport entre votre appareil et nos serveurs (HTTPS).",
-            "Codes PIN et mots de passe conservés uniquement sous forme hachée et salée.",
+            "Codes PIN, mots de passe et codes de vérification conservés uniquement sous forme hachée et salée.",
             "Règles d'accès en base de données : chaque compte ne voit que les données qui le concernent.",
                         "Données chiffrées au repos chez notre hébergeur de base de données.",
           ]}

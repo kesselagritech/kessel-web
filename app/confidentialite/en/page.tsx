@@ -1,5 +1,5 @@
 "use client";
-// app/confidentialite/en/page.tsx — Privacy Policy v2.5 (EN) — [legal-v2] [superviseurs-v1]
+// app/confidentialite/en/page.tsx — Privacy Policy v2.6 (EN) — [legal-v2] [superviseurs-v1] [email-verifie-v1]
 // The French version prevails in case of discrepancy.
 
 import Link from "next/link";
@@ -14,11 +14,11 @@ export default function PrivacyEnPage() {
       accent="Policy."
       meta={
         <>
-          Version 2.5 · Updated December 3, 2026 ·{" "}
+          Version 2.6 · Updated December 8, 2026 ·{" "}
           <Link href="/confidentialite" className="underline hover:text-amber">Version française</Link>
         </>
       }
-      footerNote="Last updated: December 3, 2026 · Version 2.5 · The French version prevails in case of discrepancy."
+      footerNote="Last updated: December 8, 2026 · Version 2.6 · The French version prevails in case of discrepancy."
     >
       <div className="reveal">
         <P last>
@@ -51,7 +51,8 @@ export default function PrivacyEnPage() {
           head={["Category", "Data"]}
           rows={[
             ["Identity", "Phone number, name, profile photo (optional), role (promoter, technician, supervisor), language, agro-ecological zone, region, country of residence"],
-            ["Sign-in", "PIN code, stored only in hashed and salted form"],
+            ["Email address (promoters)", "Entered at sign-up, or requested from existing accounts, then confirmed with a 6-digit code sent to that address"],
+            ["Sign-in", "Password (promoters) or PIN code (technicians and supervisors), stored only in hashed and salted form. Accounts created before email verification keep a security question (hashed and salted answer) until a verified address is saved; it is then erased"],
             ["Farm data", "Projects, tasks, expenses, revenues, harvests, investments and equipment, field reports"],
             ["Photos and location", "Photos taken in the app and GPS coordinates at the time they are taken"],
             ["Exchanges", "Project messages, exchanges with Kessel supervisors, specifications issued, approved or rejected"],
@@ -113,6 +114,7 @@ export default function PrivacyEnPage() {
           head={["Purpose", "Legal basis"]}
           rows={[
             ["Create and manage your account, run the app", "Performance of the contract (Terms of Use)"],
+            ["Verify your email address and allow you to recover your password", "Performance of the contract (Terms of Use)"],
             ["Give access to library documents, identify you and contact you about your account", "Performance of the contract (Terms of Use)"],
             ["Keep access to documents purchased before November 25, 2026", "Performance of the contract (Terms of Sale)"],
             ["Geotag photos, access the camera, send notifications", "Your consent, which you can withdraw at any time in your phone settings"],
@@ -155,7 +157,7 @@ export default function PrivacyEnPage() {
             ["Supabase Inc.", "Database, authentication, account emails, storage of photos and documents", "United States (Oregon)"],
             ["Vercel Inc.", "Website hosting, aggregated audience measurement", "United States, global network"],
             ["NOKASH", "Payment of library purchases made before November 25, 2026, review of disputed payments", "Cameroon"],
-            ["Resend", "Delivery of contact form messages", "United States"],
+            ["Resend", "Delivery of contact form messages and of verification codes sent by email from the app", "United States"],
             ["Expo (EAS), Google (FCM), Apple (APNs)", "Delivery of app notifications", "United States"],
             ["Sentry", "App crash diagnosis", "European Union"],
           ]}
@@ -183,6 +185,8 @@ export default function PrivacyEnPage() {
             ["Website account (library)", "Never deleted for inactivity; deleted at your request"],
             ["Purchase records", "10 years, even after account deletion (accounting obligation)"],
             ["Website audience measurement (IP address, country, device)", "180 days, for audience measurement and proof of purchase in the event of a disputed payment"],
+            ["App account email address", "As long as the account exists; erased with it"],
+            ["Verification codes sent by email", "Valid for 10 minutes; erased within 24 hours"],
             ["Sign-in attempts (security)", "30 days"],
             ["Sign-in data (IP address, device)", "90 days at most after the session ends"],
             ["Suggestions sent from the app", "Kept to improve the service; name and number removed when the account is deleted"],
@@ -223,7 +227,7 @@ export default function PrivacyEnPage() {
         <List
           items={[
             "Data encrypted in transit between your device and our servers (HTTPS).",
-            "PIN codes and passwords stored only in hashed and salted form.",
+            "PIN codes, passwords and verification codes stored only in hashed and salted form.",
             "Database access rules: each account only sees the data that concerns it.",
                         "Data encrypted at rest by our database host.",
           ]}
