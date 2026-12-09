@@ -587,7 +587,7 @@ export default function SpeculationsPage() {
                     <p className="text-ink-light text-sm">{spec.famille}</p>
                   </div>
                   <span className={"text-xs px-2 py-1 rounded-full font-medium " + (
-                    spec.cat === "vivrier" ? "bg-green-100 text-green-700" :
+                    spec.cat === "vivrier" ? "bg-forest-light text-forest" :
                     spec.cat === "maraicher" ? "bg-orange-100 text-orange-700" :
                     spec.cat === "rente" ? "bg-amber-100 text-amber-700" :
                     spec.cat === "fruitier" ? "bg-pink-100 text-pink-700" :

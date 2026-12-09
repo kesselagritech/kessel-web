@@ -242,7 +242,7 @@ export default function Navbar() {
                   )}
                   <span className="knav-label text-sm font-medium whitespace-nowrap">
                     {tab.label}
-                    {tab.soon && <span className="ml-1.5 text-xs font-semibold text-[#E8B84D]">· bientôt</span>}
+                    {tab.soon && <span className={"ml-1.5 text-xs font-semibold " + (active ? "text-amber-dark" : "text-[#E8B84D]")}>· bientôt</span>}
                   </span>
                 </Link>
               );
