@@ -209,7 +209,7 @@ export default function Navbar() {
           {/* Logo */}
           {/* Logo officiel (kit KA-12, version négatif sur Forest Dark) : 44 px de haut sur téléphone, 52 px au-delà */}
           <Link href="/" aria-label="Kessel Agritech, accueil" className="flex items-center shrink-0 min-w-0">
-            <Image src="/brand/KA_logo_plein_negatif.svg" alt="" width={118} height={52} priority unoptimized className="h-11 md:h-[52px] w-auto shrink-0" />
+            <Image src="/brand/KA_logo_plein_negatif.svg" alt="" width={122} height={40} priority unoptimized className="h-8 md:h-10 w-auto shrink-0" />
           </Link>
 
           {/* Onglets — tablette et ordinateur, groupés à droite */}
