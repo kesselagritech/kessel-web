@@ -10,7 +10,7 @@ export default function Footer() {
           {/* Marque */}
           <div>
             <Link href="/" aria-label="Kessel Agritech, accueil" className="inline-block mb-3 md:mb-4">
-              <Image src="/brand/KA_ecran_logo_site.svg" alt="" width={263} height={48} unoptimized className="h-12 w-auto" />
+              <Image src="/brand/KA_ecran_logo_site.svg" alt="" width={298} height={36} unoptimized className="h-9 w-auto" />
             </Link>
             <p className="text-white/70 text-sm leading-relaxed mb-2 md:mb-4">
               Digitalisation et professionnalisation du secteur agricole africain.
