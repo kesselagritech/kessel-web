@@ -263,11 +263,11 @@ export default function ComparateurPage() {
           </svg>
         </div>
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-          <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">
+          <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">
             Outil gratuit
           </p>
           <h1
-            className="reveal reveal-delay-1 text-4xl md:text-5xl font-bold text-white mb-6"
+            className="reveal reveal-delay-1 text-4xl md:text-5xl font-semibold text-white mb-6"
             style={{ fontFamily: "var(--serif)" }}
           >
             Deux cultures,
@@ -350,7 +350,7 @@ export default function ComparateurPage() {
             <div className="grid grid-cols-2 gap-4 mb-8">
               <div className="text-center py-4 rounded-xl bg-forest-light border-2 border-forest/20">
                 <h2
-                  className="text-xl sm:text-2xl font-bold text-forest-dark"
+                  className="text-xl sm:text-2xl font-semibold text-forest-dark"
                   style={{ fontFamily: "var(--serif)" }}
                 >
                   {cleanTitle(specA!.title)}
@@ -358,7 +358,7 @@ export default function ComparateurPage() {
               </div>
               <div className="text-center py-4 rounded-xl bg-amber-light border-2 border-amber/30">
                 <h2
-                  className="text-xl sm:text-2xl font-bold text-forest-dark"
+                  className="text-xl sm:text-2xl font-semibold text-forest-dark"
                   style={{ fontFamily: "var(--serif)" }}
                 >
                   {cleanTitle(specB!.title)}
@@ -433,7 +433,7 @@ export default function ComparateurPage() {
                         {meta?.intro}
                       </p>
                       <p className="text-sm text-forest-dark leading-relaxed font-medium flex items-start gap-2">
-                        <Lightbulb className="w-4 h-4 text-amber flex-shrink-0 mt-0.5" />
+                        <Lightbulb className="w-4 h-4 text-amber-dark flex-shrink-0 mt-0.5" />
                         {verdict.text}
                       </p>
                     </div>
@@ -444,7 +444,7 @@ export default function ComparateurPage() {
 
             {/* Encart lecture BP complet (insere avant les CTA) */}
             <div className="mt-12 flex items-start gap-3 px-5 py-4 rounded-xl bg-forest-xlight border border-neutral-mid">
-              <BookOpen className="w-5 h-5 text-amber flex-shrink-0 mt-0.5" />
+              <BookOpen className="w-5 h-5 text-amber-dark flex-shrink-0 mt-0.5" />
               <p className="text-sm text-forest-dark leading-relaxed">
                 Ces chiffres offrent une première lecture, mais ils ne se comprennent pleinement qu&apos;à la lumière des business plans complets dont ils sont issus&nbsp;: hypothèses, conditions de réussite et méthode de calcul y sont détaillées.
               </p>
@@ -464,7 +464,7 @@ export default function ComparateurPage() {
               </Link>
               <Link
                 href={`/bibliotheque/${specB!.slug}`}
-                className="flex items-center justify-between gap-2 px-6 py-4 rounded-xl bg-amber hover:bg-amber-dark text-white font-semibold transition-colors"
+                className="flex items-center justify-between gap-2 px-6 py-4 rounded-xl bg-amber-dark hover:bg-forest text-white font-semibold transition-colors"
               >
                 <span>BP {cleanTitle(specB!.title)}</span>
                 <span className="flex items-center gap-2 text-sm opacity-90">
@@ -500,7 +500,7 @@ export default function ComparateurPage() {
         </svg>
         <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
           <h2
-            className="reveal text-3xl md:text-5xl font-bold text-white mb-6"
+            className="reveal text-3xl md:text-5xl font-semibold text-white mb-6"
             style={{ fontFamily: "var(--serif)" }}
           >
             Le comparateur éclaire,
@@ -515,7 +515,7 @@ export default function ComparateurPage() {
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/bibliotheque"
-              className="bg-amber hover:bg-amber-dark text-white font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5"
+              className="bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5"
             >
               Consulter la bibliothèque
             </Link>

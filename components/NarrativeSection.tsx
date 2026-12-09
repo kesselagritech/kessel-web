@@ -71,11 +71,11 @@ export default function NarrativeSection() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
             </div>
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">
+            <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">
               Pour vous
             </p>
             <h2
-              className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-white mb-4 leading-tight"
+              className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-white mb-4 leading-tight"
               style={{ fontFamily: "var(--serif)" }}
             >
               Le promoteur, <em className="text-amber-light">au pilotage.</em>
@@ -98,11 +98,11 @@ export default function NarrativeSection() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
             </div>
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">
+            <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">
               Pour vos techniciens
             </p>
             <h2
-              className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-white mb-4 leading-tight"
+              className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-white mb-4 leading-tight"
               style={{ fontFamily: "var(--serif)" }}
             >
               Le terrain, <em className="text-amber-light">connecté.</em>
@@ -199,11 +199,11 @@ export default function NarrativeSection() {
           className="absolute top-1/2 -translate-y-1/2 left-[6vw] max-w-md transition-opacity duration-300"
           style={{ opacity: opacity1, pointerEvents: opacity1 > 0.5 ? "auto" : "none" }}
         >
-          <p className="text-amber font-semibold text-sm uppercase tracking-wider mb-3">
+          <p className="text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">
             Pour vous
           </p>
           <h2
-            className="text-3xl xl:text-4xl font-bold text-white mb-5 leading-tight"
+            className="text-3xl xl:text-4xl font-semibold text-white mb-5 leading-tight"
             style={{ fontFamily: "var(--serif)" }}
           >
             Le promoteur, <em className="text-amber-light">au pilotage.</em>
@@ -218,11 +218,11 @@ export default function NarrativeSection() {
           className="absolute top-1/2 -translate-y-1/2 right-[6vw] max-w-md transition-opacity duration-300"
           style={{ opacity: opacity2, pointerEvents: opacity2 > 0.5 ? "auto" : "none" }}
         >
-          <p className="text-amber font-semibold text-sm uppercase tracking-wider mb-3">
+          <p className="text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">
             Pour vos techniciens
           </p>
           <h2
-            className="text-3xl xl:text-4xl font-bold text-white mb-5 leading-tight"
+            className="text-3xl xl:text-4xl font-semibold text-white mb-5 leading-tight"
             style={{ fontFamily: "var(--serif)" }}
           >
             Le terrain, <em className="text-amber-light">connecté.</em>

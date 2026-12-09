@@ -231,7 +231,7 @@ function PhoneMockup({ step }: { step: typeof steps[0] }) {
                 </div>
               )}
               {item.type === "button" && (
-                <button className="w-full bg-amber text-white font-semibold py-2.5 rounded-xl text-sm mt-2">{item.label}</button>
+                <button className="w-full bg-amber-400 text-forest-dark font-semibold py-2.5 rounded-xl text-sm mt-2">{item.label}</button>
               )}
               {item.type === "badge" && (
                 <div className="bg-green-500/20 text-green-400 text-xs px-3 py-1.5 rounded-full text-center">{item.label}</div>
@@ -249,7 +249,7 @@ function PhoneMockup({ step }: { step: typeof steps[0] }) {
                 <div>
                   <div className="flex justify-between text-xs mb-1">
                     <span className="text-white/50">{item.label}</span>
-                    <span className="text-amber">{item.value} %</span>
+                    <span className="text-amber-400">{item.value} %</span>
                   </div>
                   <div className="h-2 bg-white/10 rounded-full overflow-hidden">
                     <div className="h-full bg-amber rounded-full" style={{ width: `${item.value}%` }}></div>
@@ -303,7 +303,7 @@ function PhoneMockup({ step }: { step: typeof steps[0] }) {
               )}
               {item.type === "code" && (
                 <div className="bg-amber/20 border-2 border-dashed border-amber/50 rounded-xl py-4 text-center">
-                  <div className="text-amber text-2xl font-mono font-bold tracking-widest">{item.value}</div>
+                  <div className="text-amber-400 text-2xl font-mono font-bold tracking-widest">{item.value}</div>
                 </div>
               )}
               {item.type === "user" && (
@@ -319,10 +319,10 @@ function PhoneMockup({ step }: { step: typeof steps[0] }) {
               {item.type === "report" && (
                 <div className="flex items-center justify-between bg-amber/10 rounded-lg px-3 py-2">
                   <div className="flex items-center gap-2">
-                    <svg className="w-5 h-5 text-amber" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     <span className="text-white text-sm">{item.title}</span>
                   </div>
-                  <span className="bg-amber text-white text-xs px-2 py-0.5 rounded-full">{item.status}</span>
+                  <span className="bg-amber-400 text-forest-dark text-xs px-2 py-0.5 rounded-full">{item.status}</span>
                 </div>
               )}
             </div>
@@ -347,8 +347,8 @@ export default function GuidePage() {
         <div className="absolute inset-0 bg-forest-dark/70" />
         <AgriPatterns />
         <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-          <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Guide d'utilisation</p>
-          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">Guide d'utilisation</p>
+          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             Maîtrisez Kessel<br /><em className="text-amber-light">en 7 étapes.</em>
           </h1>
           <p className="reveal reveal-delay-2 text-lg text-white/70 max-w-2xl mx-auto">
@@ -358,7 +358,7 @@ export default function GuidePage() {
       </section>
 
       {/* ALERTE IMPORTANTE */}
-      <section className="bg-amber py-6">
+      <section className="bg-amber-dark py-6">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center shrink-0">
@@ -380,8 +380,8 @@ export default function GuidePage() {
       <section className="py-20 bg-neutral">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Prérequis indispensables</p>
-            <h2 className="reveal reveal-delay-1 text-2xl md:text-3xl font-bold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
+            <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">Prérequis indispensables</p>
+            <h2 className="reveal reveal-delay-1 text-2xl md:text-3xl font-semibold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
               Ce qu'il vous faut<br /><em>avant d'utiliser Kessel.</em>
             </h2>
             <p className="reveal reveal-delay-2 text-ink-mid mt-4 max-w-2xl mx-auto">
@@ -393,14 +393,14 @@ export default function GuidePage() {
             {prerequis.map((item, i) => (
               <div key={i} className={`reveal reveal-delay-${i + 1} p-6 rounded-2xl ${item.important ? "bg-forest-dark text-white" : "bg-white shadow-sm"}`}>
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${item.important ? "bg-amber" : "bg-amber/20"}`}>
-                  <svg className={`w-6 h-6 ${item.important ? "text-white" : "text-amber"}`} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                  <svg className={`w-6 h-6 ${item.important ? "text-white" : "text-amber-400"}`} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d={item.icon} />
                   </svg>
                 </div>
                 <h3 className={`font-semibold mb-2 ${item.important ? "text-white" : "text-forest-dark"}`}>{item.title}</h3>
                 <p className={`text-sm leading-relaxed ${item.important ? "text-white/70" : "text-ink-light"}`}>{item.desc}</p>
                 {item.important && (
-                  <div className="mt-3 inline-flex items-center gap-1 text-amber text-xs font-semibold">
+                  <div className="mt-3 inline-flex items-center gap-1 text-amber-400 text-xs font-semibold">
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
                     Indispensable
                   </div>
@@ -415,8 +415,8 @@ export default function GuidePage() {
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Conception du projet</p>
-            <h2 className="reveal reveal-delay-1 text-2xl md:text-3xl font-bold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
+            <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">Conception du projet</p>
+            <h2 className="reveal reveal-delay-1 text-2xl md:text-3xl font-semibold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
               Les questions à résoudre<br /><em>avec votre technicien.</em>
             </h2>
           </div>
@@ -438,7 +438,7 @@ export default function GuidePage() {
                   <ul className="space-y-1">
                     {etape.questions.map((q, j) => (
                       <li key={j} className="flex items-start gap-2 text-sm text-ink-mid">
-                        <svg className="w-4 h-4 text-amber shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <svg className="w-4 h-4 text-amber-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                         {q}
                       </li>
                     ))}
@@ -457,7 +457,7 @@ export default function GuidePage() {
                 </svg>
               </div>
               <div>
-                <h4 className="font-bold text-xl mb-2" style={{ fontFamily: "var(--serif)" }}>Le conseil professionnel : un sine qua non</h4>
+                <h4 className="font-semibold text-xl mb-2" style={{ fontFamily: "var(--serif)" }}>Le conseil professionnel : un sine qua non</h4>
                 <p className="text-white/80 leading-relaxed mb-4">
                   Un projet agricole viable nécessite une étude préalable rigoureuse. Le technicien agricole ou l'ingénieur agronome vous aidera à établir :
                 </p>
@@ -469,12 +469,12 @@ export default function GuidePage() {
                     "Le budget réaliste et le seuil de rentabilité"
                   ].map((item, i) => (
                     <li key={i} className="flex items-center gap-2 text-white/90">
-                      <svg className="w-5 h-5 text-amber shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                      <svg className="w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
                       {item}
                     </li>
                   ))}
                 </ul>
-                <p className="text-amber mt-4 text-sm font-medium">
+                <p className="text-amber-400 mt-4 text-sm font-medium">
                   Une fois ces documents en main, vous pourrez créer votre projet dans Kessel avec des données fiables et réalistes.
                 </p>
               </div>
@@ -487,7 +487,7 @@ export default function GuidePage() {
       <section className="py-12 bg-forest-dark text-center">
         <div className="max-w-4xl mx-auto px-6">
           <p className="text-white/50 text-sm uppercase tracking-wider mb-2">Vous avez préparé votre projet ?</p>
-          <h2 className="text-2xl md:text-3xl font-bold text-white" style={{ fontFamily: "var(--serif)" }}>
+          <h2 className="text-2xl md:text-3xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>
             Passons maintenant à<br /><em className="text-amber-light">l'utilisation de Kessel.</em>
           </h2>
         </div>
@@ -518,9 +518,9 @@ export default function GuidePage() {
             <div className="order-2 lg:order-1">
               <div className="reveal">
                 <div className="inline-flex items-center gap-2 bg-amber/10 border border-amber/30 rounded-full px-4 py-1.5 mb-4">
-                  <span className="text-amber font-semibold">Étape {steps[activeStep].id}</span>
+                  <span className="text-amber-dark font-semibold">Étape {steps[activeStep].id}</span>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
+                <h2 className="text-3xl md:text-4xl font-semibold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
                   {steps[activeStep].title}
                 </h2>
                 <p className="text-lg text-ink-mid leading-relaxed mb-8">
@@ -557,8 +557,8 @@ export default function GuidePage() {
       <section className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">En résumé</p>
-            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
+            <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">En résumé</p>
+            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
               Tout ce que vous pouvez faire<br /><em>avec Kessel.</em>
             </h2>
           </div>
@@ -591,14 +591,14 @@ export default function GuidePage() {
         <Image src="/images/cta-aerial.jpg" alt="" fill className="object-cover object-center" quality={85} />
         <div className="absolute inset-0 bg-forest-dark/70" />
         <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
-          <h2 className="reveal text-3xl md:text-4xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <h2 className="reveal text-3xl md:text-4xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             Prêt à commencer ?
           </h2>
           <p className="reveal reveal-delay-1 text-lg text-white/70 mb-10">
             Téléchargez Kessel et commencez à suivre votre projet agricole professionnellement.
           </p>
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/#telecharger" className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
+            <Link href="/#telecharger" className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
               Télécharger l'app
             </Link>
             <a href="https://wa.me/237659374501" className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 rounded-xl transition-colors">

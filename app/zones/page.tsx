@@ -144,8 +144,8 @@ export default function ZonesPage() {
         <div className="absolute inset-0 bg-forest-dark/70" />
         <AgriPatterns />
         <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-          <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Agronomie</p>
-          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">Agronomie</p>
+          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             Les 5 zones agro-écologiques<br /><em className="text-amber-light">du Cameroun.</em>
           </h1>
           <p className="reveal reveal-delay-2 text-lg text-white/70 max-w-3xl mx-auto">
@@ -225,7 +225,7 @@ export default function ZonesPage() {
                   <div className="grid lg:grid-cols-2 gap-10">
                     {/* Colonne gauche — infos */}
                     <div>
-                      <h2 className="text-2xl md:text-3xl font-bold text-forest-dark mb-3" style={{ fontFamily: "var(--serif)" }}>
+                      <h2 className="text-2xl md:text-3xl font-semibold text-forest-dark mb-3" style={{ fontFamily: "var(--serif)" }}>
                         {zones[activeZone].name}
                       </h2>
                       <p className="text-ink-mid mb-6">{zones[activeZone].climat}</p>
@@ -288,7 +288,7 @@ export default function ZonesPage() {
                       <ul className="space-y-3">
                         {zones[activeZone].specificites.map((spec, i) => (
                           <li key={i} className="flex items-start gap-3">
-                            <svg className="w-5 h-5 text-amber shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                            <svg className="w-5 h-5 text-amber-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
                             <span className="text-ink-mid">{spec}</span>
                           </li>
                         ))}
@@ -311,14 +311,14 @@ export default function ZonesPage() {
         />
         <div className="absolute inset-0 bg-forest-dark/70" />
         <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
-          <h2 className="reveal text-3xl md:text-4xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <h2 className="reveal text-3xl md:text-4xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             Des conseils adaptés<br /><em className="text-amber-light">à votre zone.</em>
           </h2>
           <p className="reveal reveal-delay-1 text-lg text-white/70 mb-10">
             Kessel utilise ces données pour vous proposer des itinéraires techniques et des calendriers parfaitement adaptés à votre environnement.
           </p>
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/itk" className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
+            <Link href="/itk" className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
               Voir les ITK
             </Link>
             <Link href="/speculations" className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 rounded-xl transition-colors">

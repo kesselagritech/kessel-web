@@ -33,7 +33,7 @@ export default function ApplicationPage() {
             <span className="w-2 h-2 bg-amber rounded-full animate-pulse" />
             <span className="text-amber-light text-sm font-medium">Application mobile</span>
           </div>
-          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1]" style={{ fontFamily: "var(--serif)" }}>
+          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl lg:text-6xl font-semibold text-white leading-[1.1]" style={{ fontFamily: "var(--serif)" }}>
             Votre exploitation,<br /><em className="text-amber-light">dans votre poche.</em>
           </h1>
         </div>
@@ -73,7 +73,7 @@ export default function ApplicationPage() {
         <div className="absolute inset-0 bg-forest-dark/72" />
 
         <div className="relative z-10 max-w-3xl mx-auto w-full text-center">
-          <h2 className="reveal text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-[1.15] mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <h2 className="reveal text-3xl md:text-4xl lg:text-5xl font-semibold text-white leading-[1.15] mb-6" style={{ fontFamily: "var(--serif)" }}>
             Pilotez votre projet agricole, <em className="text-amber-light">même quand vous n&apos;êtes pas là.</em>
           </h2>
 
@@ -82,7 +82,7 @@ export default function ApplicationPage() {
           </p>
 
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="https://wa.me/237659374501?text=Bonjour%2C%20je%20souhaite%20installer%20l%27application%20Kessel%20Agritech%20sur%20mon%20t%C3%A9l%C3%A9phone%20Android." target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
+            <Link href="https://wa.me/237659374501?text=Bonjour%2C%20je%20souhaite%20installer%20l%27application%20Kessel%20Agritech%20sur%20mon%20t%C3%A9l%C3%A9phone%20Android." target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
@@ -100,15 +100,15 @@ export default function ApplicationPage() {
 
           <div className="reveal reveal-delay-3 grid grid-cols-3 gap-6 mt-10 max-w-sm mx-auto">
             <div className="text-center">
-              <div className="text-3xl font-bold text-white" style={{ fontFamily: "var(--serif)" }}>5</div>
+              <div className="text-3xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>5</div>
               <div className="text-white/50 text-sm">zones</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-white" style={{ fontFamily: "var(--serif)" }}>60+</div>
+              <div className="text-3xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>60+</div>
               <div className="text-white/50 text-sm">cultures</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-white" style={{ fontFamily: "var(--serif)" }}>78</div>
+              <div className="text-3xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>78</div>
               <div className="text-white/50 text-sm">fiches ITK</div>
             </div>
           </div>
@@ -135,8 +135,8 @@ export default function ApplicationPage() {
           </div>
 
           <div className="text-center mb-16">
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Fonctionnalités</p>
-            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
+            <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">Fonctionnalités</p>
+            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
               Tout ce dont vous avez besoin,<br /><em>dans votre poche.</em>
             </h2>
           </div>
@@ -167,8 +167,8 @@ export default function ApplicationPage() {
       {/* TELECHARGEMENT LIBRE */}
       <section className="py-24 bg-forest-light relative">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Accès</p>
-          <h2 className="reveal reveal-delay-1 text-4xl md:text-5xl font-bold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">Accès</p>
+          <h2 className="reveal reveal-delay-1 text-4xl md:text-5xl font-semibold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
             Téléchargement <em>libre.</em>
           </h2>
           <p className="reveal reveal-delay-2 text-lg text-ink-mid max-w-2xl mx-auto mb-12 leading-relaxed">
@@ -208,8 +208,8 @@ export default function ApplicationPage() {
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-12">
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Ressources</p>
-            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
+            <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">Ressources</p>
+            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
               Pour aller <em>plus loin.</em>
             </h2>
           </div>
@@ -229,7 +229,7 @@ export default function ApplicationPage() {
                 className="flex items-center justify-between p-4 bg-forest-light rounded-xl hover:bg-forest-100 transition-colors group"
               >
                 <span className="text-forest-dark font-medium">{link.label}</span>
-                <svg className="w-5 h-5 text-forest-400 group-hover:text-amber group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-forest-400 group-hover:text-amber-dark group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </Link>
@@ -259,7 +259,7 @@ export default function ApplicationPage() {
         </svg>
 
         <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
-          <h2 className="reveal text-3xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <h2 className="reveal text-3xl md:text-5xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             Prêt à reprendre la main<br /><em className="text-amber-light">sur votre exploitation ?</em>
           </h2>
           <p className="reveal reveal-delay-1 text-lg text-white/70 mb-10 max-w-xl mx-auto">
@@ -267,7 +267,7 @@ export default function ApplicationPage() {
           </p>
 
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="https://wa.me/237659374501?text=Bonjour%2C%20je%20souhaite%20installer%20l%27application%20Kessel%20Agritech%20sur%20mon%20t%C3%A9l%C3%A9phone%20Android." target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
+            <Link href="https://wa.me/237659374501?text=Bonjour%2C%20je%20souhaite%20installer%20l%27application%20Kessel%20Agritech%20sur%20mon%20t%C3%A9l%C3%A9phone%20Android." target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />

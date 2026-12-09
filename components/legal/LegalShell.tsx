@@ -27,8 +27,8 @@ export function LegalShell(props: {
       <section className="bg-forest-dark pt-28 pb-16 relative">
         <AgriPatterns />
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Legal</p>
-          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-bold text-white mb-6" style={SERIF}>
+          <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">Legal</p>
+          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-semibold text-white mb-6" style={SERIF}>
             {props.title}
             <br />
             <em className="text-amber-light">{props.accent}</em>
@@ -56,7 +56,7 @@ export function LegalShell(props: {
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="reveal">
-      <h2 className="text-2xl font-bold text-forest-dark mb-4" style={SERIF}>
+      <h2 className="text-2xl font-semibold text-forest-dark mb-4" style={SERIF}>
         {title}
       </h2>
       {children}
@@ -74,7 +74,7 @@ export function P({ children, last = false }: { children: ReactNode; last?: bool
 
 export function A({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} className="text-amber hover:underline">
+    <a href={href} className="text-amber-dark hover:underline">
       {children}
     </a>
   );

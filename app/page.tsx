@@ -45,7 +45,7 @@ export default function HomePage() {
             <span className="text-amber-light text-sm font-medium">Agriculture · Technologie · Afrique</span>
           </div>
 
-          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl lg:text-6xl font-semibold text-white leading-[1.1] mb-6" style={{ fontFamily: "var(--serif)" }}>
             L&apos;agriculture africaine mérite <em className="text-amber-light">des outils à sa hauteur.</em>
           </h1>
 
@@ -54,7 +54,7 @@ export default function HomePage() {
           </p>
 
           <div className="reveal reveal-delay-3 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/bibliotheque" className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
+            <Link href="/bibliotheque" className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
               <BookOpen size={20} />
               Explorer la bibliothèque
             </Link>
@@ -72,8 +72,8 @@ export default function HomePage() {
       <section className="py-24 bg-neutral">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Notre mission</p>
-            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
+            <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">Notre mission</p>
+            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
               Trois engagements pour un secteur<br /><em>qui peut faire tellement plus.</em>
             </h2>
           </div>
@@ -114,8 +114,8 @@ export default function HomePage() {
       <section className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Nos outils</p>
-            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
+            <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">Nos outils</p>
+            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
               Tout ce qu&apos;il faut pour décider,<br /><em>apprendre et agir.</em>
             </h2>
           </div>
@@ -127,7 +127,7 @@ export default function HomePage() {
                 <Scale size={16} className="text-forest" />
                 <span className="text-forest text-sm font-medium">Gratuit</span>
               </div>
-              <h3 className="text-2xl md:text-3xl font-bold text-forest-dark mb-4" style={{ fontFamily: "var(--serif)" }}>
+              <h3 className="text-2xl md:text-3xl font-semibold text-forest-dark mb-4" style={{ fontFamily: "var(--serif)" }}>
                 Comparateur de projets
               </h3>
               <p className="text-ink-light leading-relaxed mb-4">
@@ -157,10 +157,10 @@ export default function HomePage() {
           <div className="reveal grid lg:grid-cols-2 gap-12 items-center mb-20">
             <div className="lg:order-2">
               <div className="inline-flex items-center gap-2 bg-amber-light rounded-full px-4 py-1.5 mb-4">
-                <BookOpen size={16} className="text-amber" />
+                <BookOpen size={16} className="text-amber-dark" />
                 <span className="text-amber-dark text-sm font-medium" style={{ color: "#854F0B" }}>Accès gratuit</span>
               </div>
-              <h3 className="text-2xl md:text-3xl font-bold text-forest-dark mb-4" style={{ fontFamily: "var(--serif)" }}>
+              <h3 className="text-2xl md:text-3xl font-semibold text-forest-dark mb-4" style={{ fontFamily: "var(--serif)" }}>
                 Bibliothèque professionnelle
               </h3>
               <p className="text-ink-light leading-relaxed mb-4">
@@ -169,7 +169,7 @@ export default function HomePage() {
               <p className="text-ink-light leading-relaxed mb-4">
                 Chaque document est conçu comme un outil de compréhension autonome. Les principes agronomiques valent pour toute l&apos;Afrique subsaharienne, du Sahel à la forêt équatoriale ; les chiffres économiques sont calibrés sur le marché camerounais, pris comme référence. Pour des projections adaptées à votre pays et à votre situation, nos équipes proposent des consultations sur devis.
               </p>
-              <Link href="/bibliotheque" className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
+              <Link href="/bibliotheque" className="inline-flex items-center justify-center gap-2 bg-amber-dark hover:bg-forest text-white font-semibold px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
                 <FileText size={20} />
                 Parcourir la bibliothèque
               </Link>
@@ -193,7 +193,7 @@ export default function HomePage() {
                 <Smartphone size={16} className="text-forest" />
                 <span className="text-forest text-sm font-medium">Téléchargement libre</span>
               </div>
-              <h3 className="text-2xl md:text-3xl font-bold text-forest-dark mb-4" style={{ fontFamily: "var(--serif)" }}>
+              <h3 className="text-2xl md:text-3xl font-semibold text-forest-dark mb-4" style={{ fontFamily: "var(--serif)" }}>
                 Application mobile Kessel
               </h3>
               <p className="text-ink-light leading-relaxed mb-4">
@@ -227,8 +227,8 @@ export default function HomePage() {
       <section className="py-24 bg-forest-light">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">En chiffres</p>
-            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
+            <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">En chiffres</p>
+            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
               Pensé pour le terrain <em>africain.</em>
             </h2>
           </div>
@@ -241,7 +241,7 @@ export default function HomePage() {
               { value: "2", label: "langues (FR · EN)" },
             ].map((stat, i) => (
               <div key={i} className="bg-white p-6 rounded-2xl shadow-sm text-center">
-                <div className="text-3xl font-bold text-forest-dark mb-1" style={{ fontFamily: "var(--serif)" }}>{stat.value}</div>
+                <div className="text-3xl font-semibold text-forest-dark mb-1" style={{ fontFamily: "var(--serif)" }}>{stat.value}</div>
                 <div className="text-ink-light text-sm">{stat.label}</div>
               </div>
             ))}
@@ -270,7 +270,7 @@ export default function HomePage() {
         </svg>
 
         <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
-          <h2 className="reveal text-3xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <h2 className="reveal text-3xl md:text-5xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             Prêt à investir<br /><em className="text-amber-light">en connaissance de cause ?</em>
           </h2>
           <p className="reveal reveal-delay-1 text-lg text-white/70 mb-10 max-w-xl mx-auto">
@@ -278,7 +278,7 @@ export default function HomePage() {
           </p>
 
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/bibliotheque" className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
+            <Link href="/bibliotheque" className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
               <BookOpen size={20} />
               Parcourir la bibliothèque
             </Link>
@@ -293,7 +293,7 @@ export default function HomePage() {
               Découvrir l&apos;application mobile
             </Link>
             <span className="hidden sm:block text-white/30">·</span>
-            <a href="https://wa.me/237659374501" target="_blank" rel="noopener noreferrer" className="text-amber-light hover:text-amber font-medium inline-flex items-center gap-2 transition-colors">
+            <a href="https://wa.me/237659374501" target="_blank" rel="noopener noreferrer" className="text-amber-light hover:text-amber-400 font-medium inline-flex items-center gap-2 transition-colors">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6 0-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6 2.6 1 3.1.8 3.7.8.6 0 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.2-.3-.2-.6-.4M12 21.8c-1.7 0-3.3-.4-4.7-1.3l-3.3.9.9-3.2c-1-1.4-1.5-3.1-1.5-4.8C3.4 8.7 7.2 4.9 12 4.9c4.8 0 8.6 3.8 8.6 8.6.1 4.7-3.8 8.3-8.6 8.3M12 3C7.2 3 3 7.2 3 12c0 1.8.5 3.6 1.5 5.1L3 22l5-1.3c1.4.8 3 1.2 4.7 1.2h.3c5 0 9-4.1 9-9.1 0-2.4-1-4.7-2.7-6.4S14.4 3 12 3"/>
               </svg>

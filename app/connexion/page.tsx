@@ -2,6 +2,7 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import { sanitizeRedirect } from "@/lib/authHref";
@@ -123,11 +124,8 @@ function ConnexionContent() {
           <div className="bg-white rounded-2xl shadow-lg p-8">
             {/* Titre */}
             <div className="text-center mb-8">
-              <h1
-                className="text-2xl font-bold"
-                style={{ fontFamily: "var(--serif)", color: "#2D4A35" }}
-              >
-                Kessel<span style={{ color: "#BA7517" }}> Agritech</span>
+              <h1 className="flex justify-center">
+                <Image src="/brand/KA_logo_plein_couleur.svg" alt="Kessel Agritech" width={118} height={52} priority unoptimized className="h-[52px] w-auto" />
               </h1>
               <p className="text-gray-500 mt-2 text-sm">
                 {mode === "login"

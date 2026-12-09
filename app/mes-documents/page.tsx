@@ -76,7 +76,7 @@ function DocCover({ doc }: { doc: MyDoc }) {
       {/* Badge mise à jour depuis l'achat */}
       {doc.updated_since_purchase && (
         <div className="absolute top-4 right-4">
-          <span className="inline-flex items-center gap-1 bg-amber text-white text-xs font-semibold px-2.5 py-1.5 rounded-full shadow-sm">
+          <span className="inline-flex items-center gap-1 bg-amber-400 text-forest-dark text-xs font-semibold px-2.5 py-1.5 rounded-full shadow-sm">
             <RefreshCw size={12} />
             Mis à jour
           </span>
@@ -148,8 +148,8 @@ export default function MesAchatsPage() {
             Retour à la bibliothèque
           </Link>
 
-          <p className="text-amber font-semibold text-sm uppercase tracking-wider mb-3">Espace personnel</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: "var(--serif)" }}>
+          <p className="text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">Espace personnel</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-white mb-4" style={{ fontFamily: "var(--serif)" }}>
             Mes achats
           </h1>
           <p className="text-lg text-white/70 max-w-2xl">
@@ -183,7 +183,7 @@ export default function MesAchatsPage() {
               <div className="w-16 h-16 bg-forest-light rounded-full flex items-center justify-center mx-auto mb-6">
                 <BookOpen size={28} className="text-forest" />
               </div>
-              <h2 className="text-2xl font-bold text-forest-dark mb-3" style={{ fontFamily: "var(--serif)" }}>
+              <h2 className="text-2xl font-semibold text-forest-dark mb-3" style={{ fontFamily: "var(--serif)" }}>
                 Connecte-toi pour voir tes achats
               </h2>
               <p className="text-ink-light mb-6">
@@ -219,7 +219,7 @@ export default function MesAchatsPage() {
               <p className="text-ink-light text-sm mb-8">
                 {docs.length} document{docs.length > 1 ? "s" : ""}
                 {updatedCount > 0 && (
-                  <span className="text-amber font-semibold">
+                  <span className="text-amber-dark font-semibold">
                     {" · "}{updatedCount} mis à jour depuis ton achat
                   </span>
                 )}
@@ -238,7 +238,7 @@ export default function MesAchatsPage() {
 
                       <div className="p-5 flex flex-col flex-1">
                         {/* Titre */}
-                        <h3 className="text-lg font-bold text-forest-dark mb-2 leading-tight" style={{ fontFamily: "var(--serif)" }}>
+                        <h3 className="text-lg font-semibold text-forest-dark mb-2 leading-tight" style={{ fontFamily: "var(--serif)" }}>
                           {doc.title}
                         </h3>
 

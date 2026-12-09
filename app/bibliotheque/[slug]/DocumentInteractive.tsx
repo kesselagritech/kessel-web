@@ -186,7 +186,7 @@ export default function DocumentInteractive({
 
       {preview.locked.length > 0 && (
         <div className="mt-6 bg-white rounded-2xl shadow-sm p-6 md:p-8">
-          <p className="text-amber font-semibold text-xs uppercase tracking-wider mb-4">
+          <p className="text-amber-dark font-semibold text-xs uppercase tracking-wider mb-4">
             La suite du document
           </p>
           <ol className="space-y-2.5">
@@ -222,7 +222,7 @@ export default function DocumentInteractive({
           ) : !user ? (
             /* ── VISITEUR : se connecter pour lire ── */
             <div className="bg-white rounded-2xl shadow-sm p-8 md:p-10 text-center">
-              <h3 className="text-2xl font-bold text-forest-dark mb-3" style={{ fontFamily: "var(--serif)" }}>
+              <h3 className="text-2xl font-semibold text-forest-dark mb-3" style={{ fontFamily: "var(--serif)" }}>
                 Lis ce document en entier
               </h3>
               <p className="text-ink-light text-sm mb-6 max-w-md mx-auto">
@@ -231,7 +231,7 @@ export default function DocumentInteractive({
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link
                   href={authHref(pathname, { mode: "register" })}
-                  className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors"
+                  className="inline-flex items-center justify-center gap-2 bg-amber-dark hover:bg-forest text-white font-semibold px-6 py-3 rounded-xl transition-colors"
                 >
                   Créer mon compte gratuit
                   <ArrowRight size={18} />
@@ -248,7 +248,7 @@ export default function DocumentInteractive({
           ) : !compteComplet ? (
             /* ── CONNECTÉ SANS NUMÉRO : le demander une fois ── */
             <div className="bg-white rounded-2xl shadow-sm p-8 md:p-10">
-              <h3 className="text-xl font-bold text-forest-dark mb-2 text-center" style={{ fontFamily: "var(--serif)" }}>
+              <h3 className="text-xl font-semibold text-forest-dark mb-2 text-center" style={{ fontFamily: "var(--serif)" }}>
                 Encore une étape
               </h3>
               <p className="text-ink-light text-sm mb-6 text-center max-w-md mx-auto">
@@ -285,11 +285,11 @@ export default function DocumentInteractive({
       {/* ─── RESSOURCES LIÉES ──────────────────────────────── */}
       {showRelated && (doc.type !== "guide") && (
         <div className="mt-14 pt-12 border-t border-neutral-mid">
-          <p className="text-amber font-semibold text-xs uppercase tracking-wider mb-2">
+          <p className="text-amber-dark font-semibold text-xs uppercase tracking-wider mb-2">
             Aller plus loin
           </p>
           <h3
-            className="text-2xl font-bold text-forest-dark mb-6"
+            className="text-2xl font-semibold text-forest-dark mb-6"
             style={{ fontFamily: "var(--serif)" }}
           >
             {doc.type === "business_plan"
@@ -325,7 +325,7 @@ export default function DocumentInteractive({
                 {/* Détails */}
                 <div className="p-5 md:p-6 flex-1 flex flex-col">
                   <h4
-                    className="text-lg font-bold text-forest-dark mb-2 leading-tight group-hover:text-forest transition-colors"
+                    className="text-lg font-semibold text-forest-dark mb-2 leading-tight group-hover:text-forest transition-colors"
                     style={{ fontFamily: "var(--serif)" }}
                   >
                     {relatedDoc.title}
@@ -368,11 +368,11 @@ export default function DocumentInteractive({
       {/* ─── SUGGESTIONS GUIDES ───────────────────────────── */}
       {showRelated && doc.type === "guide" && (
         <div className="mt-14 pt-12 border-t border-neutral-mid">
-          <p className="text-amber font-semibold text-xs uppercase tracking-wider mb-2">
+          <p className="text-amber-dark font-semibold text-xs uppercase tracking-wider mb-2">
             Continuer à apprendre
           </p>
           <h3
-            className="text-2xl font-bold text-forest-dark mb-6"
+            className="text-2xl font-semibold text-forest-dark mb-6"
             style={{ fontFamily: "var(--serif)" }}
           >
             D&apos;autres guides à découvrir
@@ -405,7 +405,7 @@ export default function DocumentInteractive({
                   </div>
                   <div className="p-4 flex flex-col flex-1">
                     <h4
-                      className="text-base font-bold text-forest-dark leading-tight mb-2 line-clamp-2 group-hover:text-forest transition-colors"
+                      className="text-base font-semibold text-forest-dark leading-tight mb-2 line-clamp-2 group-hover:text-forest transition-colors"
                       style={{ fontFamily: "var(--serif)" }}
                     >
                       {g.title}

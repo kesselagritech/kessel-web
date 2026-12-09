@@ -15,7 +15,7 @@ export default function PrivacyEnPage() {
       meta={
         <>
           Version 2.6 · Updated December 8, 2026 ·{" "}
-          <Link href="/confidentialite" className="underline hover:text-amber">Version française</Link>
+          <Link href="/confidentialite" className="underline hover:text-amber-400">Version française</Link>
         </>
       }
       footerNote="Last updated: December 8, 2026 · Version 2.6 · The French version prevails in case of discrepancy."

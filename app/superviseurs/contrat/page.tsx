@@ -22,8 +22,8 @@ export default function ContratPage() {
           <Link href="/superviseurs" className="inline-flex items-center gap-2 text-white/75 hover:text-white text-sm mb-6">
             <ArrowLeft size={16} /> Devenir Superviseur
           </Link>
-          <p className="text-amber font-semibold text-sm uppercase tracking-wider mb-3">Superviseurs Kessel</p>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-3" style={{ fontFamily: "var(--serif)" }}>
+          <p className="text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">Superviseurs Kessel</p>
+          <h1 className="text-3xl md:text-4xl font-semibold text-white mb-3" style={{ fontFamily: "var(--serif)" }}>
             Contrat-cadre de collaboration
           </h1>
           <p className="text-white/60 text-sm" style={{ fontFamily: "var(--mono)" }}>

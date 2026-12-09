@@ -823,7 +823,7 @@ function Card({
       <div className="flex items-center gap-2 mb-5">
         <Icon size={18} className="text-forest" />
         <h3
-          className="text-base font-bold text-forest-dark"
+          className="text-base font-semibold text-forest-dark"
           style={{ fontFamily: "var(--serif)" }}
         >
           {title}
@@ -1793,7 +1793,7 @@ function ReportsSection({ reports }: { reports: Report[] }) {
   return (
     <div ref={sectionRef} style={{ scrollMarginTop: 80 }}>
       <h2
-        className="text-xl font-bold text-forest-dark mb-4 flex items-center gap-2"
+        className="text-xl font-semibold text-forest-dark mb-4 flex items-center gap-2"
         style={{ fontFamily: "var(--serif)" }}
       >
         <FileText size={18} className="text-forest" /> Rapports de terrain (
@@ -1903,7 +1903,7 @@ function ProjectView({
             Projet partagé · lecture seule
           </p>
           <h1
-            className="text-3xl md:text-4xl font-bold text-white mb-3 [overflow-wrap:anywhere]"
+            className="text-3xl md:text-4xl font-semibold text-white mb-3 [overflow-wrap:anywhere]"
             style={{ fontFamily: "var(--serif)" }}
           >
             {project.name}
@@ -1960,7 +1960,7 @@ function ProjectView({
           {/* Taches */}
           <div>
             <h2
-              className="text-xl font-bold text-forest-dark mb-4 flex items-center gap-2"
+              className="text-xl font-semibold text-forest-dark mb-4 flex items-center gap-2"
               style={{ fontFamily: "var(--serif)" }}
             >
               <ListChecks size={18} className="text-forest" /> Tâches ({tasks.length})
@@ -2258,7 +2258,7 @@ function Dashboard({
             Suivi d&apos;exploitation · lecture seule
           </p>
           <h1
-            className="text-3xl md:text-4xl font-bold text-white mb-2 [overflow-wrap:anywhere]"
+            className="text-3xl md:text-4xl font-semibold text-white mb-2 [overflow-wrap:anywhere]"
             style={{ fontFamily: "var(--serif)" }}
           >
             {current?.name || "Exploitation"}
@@ -2311,7 +2311,7 @@ function Dashboard({
                   >
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <h3
-                        className="min-w-0 font-bold text-forest-dark leading-tight [overflow-wrap:anywhere]"
+                        className="min-w-0 font-semibold text-forest-dark leading-tight [overflow-wrap:anywhere]"
                         style={{ fontFamily: "var(--serif)" }}
                       >
                         {p.name}
@@ -2513,7 +2513,7 @@ export default function CollaborateursPage() {
                 <KeyRound size={26} className="text-forest" />
               </div>
               <h1
-                className="text-3xl font-bold text-forest-dark mb-3"
+                className="text-3xl font-semibold text-forest-dark mb-3"
                 style={{ fontFamily: "var(--serif)" }}
               >
                 Espace collaborateur
