@@ -1,29 +1,34 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Sans, DM_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Analytics } from "@vercel/analytics/next";
 
-// Polices de la charte (KA-11 / KA-20), servies par le site lui-même : plus rapide,
-// et aucune requête vers Google depuis le navigateur du visiteur.
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
+// Polices de la charte (KA-11 / KA-20), rangées dans app/fonts et servies par le site
+// lui-même. Aucun appel à Google, ni par le visiteur ni pendant la construction sur
+// Vercel (next/font/google faisait échouer la compilation par intermittence).
+// Fichiers latins issus de Fontsource 5.3.1, licence SIL OFL 1.1 (voir app/fonts/OFL-*.txt).
+// Playfair et DM Sans sont des polices « variables » : un seul fichier couvre toutes les graisses.
+// Pas de fichier italique : aucun titre en italique sur le site ; DM Mono (rare) n'est pas préchargée.
+const playfair = localFont({
+  src: [{ path: "./fonts/playfair-display-latin-wght-normal.woff2", weight: "400 900", style: "normal" }],
   variable: "--font-playfair",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const dmSans = localFont({
+  src: [{ path: "./fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", style: "normal" }],
   variable: "--font-dmsans",
   display: "swap",
 });
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const dmMono = localFont({
+  src: [
+    { path: "./fonts/dm-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-dmmono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
