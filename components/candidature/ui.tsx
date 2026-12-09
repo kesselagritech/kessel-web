@@ -23,8 +23,8 @@ export function Gabarit({ surtitre, titre, intro, children }: {
     <>
       <Navbar />
       <HeroRecrutement largeur="max-w-4xl">
-        <p className="text-amber font-semibold text-sm uppercase tracking-wider mb-3">{surtitre}</p>
-        <h1 className="text-3xl md:text-4xl font-bold text-white mb-4" style={{ fontFamily: "var(--serif)" }}>{titre}</h1>
+        <p className="text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">{surtitre}</p>
+        <h1 className="text-3xl md:text-4xl font-semibold text-white mb-4" style={{ fontFamily: "var(--serif)" }}>{titre}</h1>
         {intro && <div className="text-white/80 max-w-2xl">{intro}</div>}
       </HeroRecrutement>
       <section className="py-12 md:py-16 bg-neutral min-h-[50vh]">
@@ -42,7 +42,7 @@ export function Carte({ children, className = "" }: { children: ReactNode; class
 export function TitreSection({ children, sous }: { children: ReactNode; sous?: ReactNode }) {
   return (
     <div className="mb-6">
-      <h2 className="text-xl md:text-2xl font-bold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>{children}</h2>
+      <h2 className="text-xl md:text-2xl font-semibold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>{children}</h2>
       {sous && <p className="text-sm text-ink-light mt-1.5">{sous}</p>}
     </div>
   );
@@ -110,7 +110,7 @@ export function Bouton({ children, onClick, type = "button", variante = "princip
   const v = {
     principal: "bg-forest text-white hover:bg-forest-dark",
     secondaire: "bg-white text-forest border border-forest hover:bg-forest-light",
-    ambre: "bg-amber text-white hover:bg-amber-dark",
+    ambre: "bg-amber-dark text-white hover:bg-forest",
   }[variante];
   return (
     <button

@@ -14,7 +14,7 @@ export default function ConfidentialitePage() {
       meta={
         <>
           Version 2.6 · Mise à jour le 8 décembre 2026 ·{" "}
-          <Link href="/confidentialite/en" className="underline hover:text-amber">English version</Link>
+          <Link href="/confidentialite/en" className="underline hover:text-amber-400">English version</Link>
         </>
       }
       footerNote="Dernière mise à jour : 8 décembre 2026 · Version 2.6"

@@ -15,7 +15,7 @@ export default function TermsOfSaleEnPage() {
       meta={
         <>
           Version 1.3 · Updated November 27, 2026 ·{" "}
-          <Link href="/cgv" className="underline hover:text-amber">Version française</Link>
+          <Link href="/cgv" className="underline hover:text-amber-400">Version française</Link>
         </>
       }
       footerNote="Last updated: November 27, 2026 · Version 1.3 · The French version prevails in case of discrepancy."
@@ -31,8 +31,8 @@ export default function TermsOfSaleEnPage() {
         <P last>
           These Terms of Sale apply to any purchase of a document from the <strong>Kessel library</strong> on
           kesselagritech.com. Clicking &quot;Buy&quot; (or the button of the chosen payment method) means accepting the Terms of Sale in force at that moment. They complement
-          the <Link href="/cgu/en" className="text-amber hover:underline">Terms of Use</Link> and the{" "}
-          <Link href="/confidentialite/en" className="text-amber hover:underline">Privacy Policy</Link>.
+          the <Link href="/cgu/en" className="text-amber-dark hover:underline">Terms of Use</Link> and the{" "}
+          <Link href="/confidentialite/en" className="text-amber-dark hover:underline">Privacy Policy</Link>.
         </P>
       </div>
 
@@ -170,7 +170,7 @@ export default function TermsOfSaleEnPage() {
       <Section title="10. Personal data">
         <P last>
           Purchase-related data is processed under our{" "}
-          <Link href="/confidentialite/en" className="text-amber hover:underline">Privacy Policy</Link>. Purchase records are kept
+          <Link href="/confidentialite/en" className="text-amber-dark hover:underline">Privacy Policy</Link>. Purchase records are kept
           for 10 years, as required by accounting law.
         </P>
       </Section>

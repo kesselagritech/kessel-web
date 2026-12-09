@@ -5,7 +5,7 @@ import Link from "next/link";
 import { LegalShell, Section, H3, P, A, List, Box, EditorBox, EDITOR } from "@/components/legal/LegalShell";
 
 const MAIL = <A href={`mailto:${EDITOR.email}`}>{EDITOR.email}</A>;
-const CGV = <Link href="/cgv" className="text-amber hover:underline">Conditions générales de vente</Link>;
+const CGV = <Link href="/cgv" className="text-amber-dark hover:underline">Conditions générales de vente</Link>;
 
 export default function CGUPage() {
   return (
@@ -15,7 +15,7 @@ export default function CGUPage() {
       meta={
         <>
           Version 2.4 · Publiée le 3 décembre 2026, mise à jour le 4 décembre 2026 · En vigueur le 5 janvier 2027 ·{" "}
-          <Link href="/cgu/en" className="underline hover:text-amber">English version</Link>
+          <Link href="/cgu/en" className="underline hover:text-amber-400">English version</Link>
         </>
       }
       footerNote="Dernière mise à jour : 4 décembre 2026 · Version 2.4 (en vigueur le 5 janvier 2027)"
@@ -208,7 +208,7 @@ export default function CGUPage() {
         <H3>5.10 Les Superviseurs et Kessel</H3>
         <P last>
           Les Superviseurs sont liés à Kessel par un{" "}
-          <Link href="/superviseurs/contrat" className="text-amber hover:underline">contrat-cadre de collaboration</Link>{" "}
+          <Link href="/superviseurs/contrat" className="text-amber-dark hover:underline">contrat-cadre de collaboration</Link>{" "}
           (référence KSSL-REC-03), qui l&apos;emporte sur les présentes CGU dans leurs relations avec Kessel. Les présentes CGU
           s&apos;appliquent à eux pour tout le reste.
         </P>
@@ -274,7 +274,7 @@ export default function CGUPage() {
       <Section title="11. Données personnelles">
         <P last>
           Vos données sont traitées selon notre{" "}
-          <Link href="/confidentialite" className="text-amber hover:underline">Politique de confidentialité</Link>, qui fait partie
+          <Link href="/confidentialite" className="text-amber-dark hover:underline">Politique de confidentialité</Link>, qui fait partie
           des présentes CGU.
         </P>
       </Section>

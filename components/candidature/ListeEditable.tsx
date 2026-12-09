@@ -58,7 +58,7 @@ export default function ListeEditable<T extends Record<string, string>>({
       ))}
       {lignes.length < maximum && (
         <button type="button" onClick={() => onChange([...lignes, vide()])}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-amber">
+          className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-amber-dark">
           <Plus size={16} /> Ajouter {libelle.toLowerCase()}
         </button>
       )}

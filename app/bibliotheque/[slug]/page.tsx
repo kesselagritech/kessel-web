@@ -127,7 +127,7 @@ export default async function DocumentPage({ params }: Props) {
 
           {/* Titre */}
           <h1
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4"
+            className="text-3xl md:text-4xl lg:text-5xl font-semibold text-white leading-tight mb-4"
             style={{ fontFamily: "var(--serif)" }}
           >
             {doc.title}
@@ -184,11 +184,11 @@ export default async function DocumentPage({ params }: Props) {
       {/* ─── CTA CONSULTATION ───────────────────────────────── */}
       <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <p className="text-amber font-semibold text-sm uppercase tracking-wider mb-3">
+          <p className="text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">
             {`Besoin d'un accompagnement sur mesure ?`}
           </p>
           <h2
-            className="text-3xl md:text-4xl font-bold text-forest-dark mb-6"
+            className="text-3xl md:text-4xl font-semibold text-forest-dark mb-6"
             style={{ fontFamily: "var(--serif)" }}
           >
             Ce document est un <em>outil de compréhension.</em>
@@ -201,7 +201,7 @@ export default async function DocumentPage({ params }: Props) {
               href="https://wa.me/237659374501"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 bg-amber-dark hover:bg-forest text-white font-semibold px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6 0-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6 2.6 1 3.1.8 3.7.8.6 0 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.2-.3-.2-.6-.4M12 21.8c-1.7 0-3.3-.4-4.7-1.3l-3.3.9.9-3.2c-1-1.4-1.5-3.1-1.5-4.8C3.4 8.7 7.2 4.9 12 4.9c4.8 0 8.6 3.8 8.6 8.6.1 4.7-3.8 8.3-8.6 8.3M12 3C7.2 3 3 7.2 3 12c0 1.8.5 3.6 1.5 5.1L3 22l5-1.3c1.4.8 3 1.2 4.7 1.2h.3c5 0 9-4.1 9-9.1 0-2.4-1-4.7-2.7-6.4S14.4 3 12 3" />

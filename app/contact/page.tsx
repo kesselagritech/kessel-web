@@ -36,8 +36,8 @@ export default function ContactPage() {
       <section className="bg-forest-dark pt-28 pb-20 relative">
         <AgriPatterns />
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Contact</p>
-          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">Contact</p>
+          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             Parlons de<br /><em className="text-amber-light">votre projet.</em>
           </h1>
           <p className="reveal reveal-delay-2 text-lg text-white/70 max-w-2xl mx-auto">
@@ -52,8 +52,8 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-2 gap-16">
             {/* Infos */}
             <div>
-              <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Coordonnees</p>
-              <h2 className="reveal reveal-delay-1 text-3xl font-bold text-forest-dark mb-8" style={{ fontFamily: "var(--serif)" }}>
+              <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">Coordonnees</p>
+              <h2 className="reveal reveal-delay-1 text-3xl font-semibold text-forest-dark mb-8" style={{ fontFamily: "var(--serif)" }}>
                 Nous sommes<br /><em>a votre ecoute.</em>
               </h2>
 
@@ -66,7 +66,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-forest-dark mb-1">Email</h3>
-                    <a href="mailto:contact@kesselagritech.com" className="text-ink-mid hover:text-amber transition-colors">contact@kesselagritech.com</a>
+                    <a href="mailto:contact@kesselagritech.com" className="text-ink-mid hover:text-amber-dark transition-colors">contact@kesselagritech.com</a>
                   </div>
                 </div>
 
@@ -78,7 +78,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-forest-dark mb-1">WhatsApp</h3>
-                    <a href="https://wa.me/237659374501" className="text-ink-mid hover:text-amber transition-colors">+237 659 374 501</a>
+                    <a href="https://wa.me/237659374501" className="text-ink-mid hover:text-amber-dark transition-colors">+237 659 374 501</a>
                     <p className="text-ink-light text-sm mt-1">Reponse rapide garantie</p>
                   </div>
                 </div>
@@ -153,7 +153,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="w-full bg-amber hover:bg-amber-dark disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-4 rounded-xl transition-all hover:-translate-y-0.5"
+                  className="w-full bg-amber-dark hover:bg-forest disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-4 rounded-xl transition-all hover:-translate-y-0.5"
                 >
                   {isPending ? "Envoi en cours..." : "Envoyer le message"}
                 </button>

@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 import AgriPatterns from "@/components/AgriPatterns";
 
 const L = ({ href, children }: { href: string; children: ReactNode }) => (
-  <Link href={href} className="text-amber hover:underline">
+  <Link href={href} className="text-amber-dark hover:underline">
     {children}
   </Link>
 );
@@ -93,8 +93,8 @@ export default function FAQPage() {
       <section className="bg-forest-dark pt-28 pb-20 relative">
         <AgriPatterns />
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">FAQ</p>
-          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">FAQ</p>
+          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             Questions<br /><em className="text-amber-light">fréquentes.</em>
           </h1>
           <p className="reveal reveal-delay-2 text-lg text-white/70 max-w-2xl mx-auto">
@@ -136,14 +136,14 @@ export default function FAQPage() {
       {/* CTA */}
       <section className="py-24 bg-white">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="reveal text-3xl font-bold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <h2 className="reveal text-3xl font-semibold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
             Vous avez d&apos;autres<br /><em>questions ?</em>
           </h2>
           <p className="reveal reveal-delay-1 text-ink-mid mb-10">
             Écrivez-nous, nous répondons à toutes vos questions.
           </p>
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
+            <Link href="/contact" className="inline-flex items-center justify-center gap-2 bg-amber-dark hover:bg-forest text-white font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
               Nous contacter
             </Link>
             <a href="https://wa.me/237659374501" className="inline-flex items-center justify-center gap-2 border-2 border-forest text-forest hover:bg-forest-light font-semibold px-8 py-4 rounded-xl transition-colors">

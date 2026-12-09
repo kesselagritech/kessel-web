@@ -81,7 +81,7 @@ export default function MaCandidature() {
   return (
     <div className="space-y-6">
       <Carte>
-        <p className="text-xs uppercase tracking-wider text-amber font-semibold mb-1">Candidature {cand.type}</p>
+        <p className="text-xs uppercase tracking-wider text-amber-dark font-semibold mb-1">Candidature {cand.type}</p>
         <TitreSection sous={cand.submitted_at ? `Envoyée le ${formatDate(cand.submitted_at)}` : undefined}>{LIBELLE_STATUT[cand.statut]}</TitreSection>
 
         <ol className="relative border-l-2 border-neutral-mid ml-3 space-y-5">
@@ -92,7 +92,7 @@ export default function MaCandidature() {
             return (
               <li key={e.statut} className="ml-6">
                 <span className="absolute -left-[11px] bg-white">
-                  {faite ? <CheckCircle2 size={20} className="text-forest" /> : enCours ? <Clock size={20} className="text-amber" /> : <Circle size={20} className="text-neutral-mid" />}
+                  {faite ? <CheckCircle2 size={20} className="text-forest" /> : enCours ? <Clock size={20} className="text-amber-dark" /> : <Circle size={20} className="text-neutral-mid" />}
                 </span>
                 <p className={`text-sm font-semibold ${faite || enCours ? "text-forest-dark" : "text-ink-light"}`}>
                   {e.statut === "epreuve" ? (cand.type === "senior" ? "Étude de cas" : "Test en ligne") : e.titre}
@@ -128,7 +128,7 @@ export default function MaCandidature() {
       {cand.statut === "epreuve" && cand.type === "junior" && !testFini && (
         <Carte>
           <TitreSection sous="20 questions, 30 minutes, une seule tentative. Le chronomètre démarre quand vous cliquez.">Votre test est ouvert</TitreSection>
-          <Link href="/superviseurs/ma-candidature/test" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber text-white text-sm font-semibold">
+          <Link href="/superviseurs/ma-candidature/test" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-dark text-white text-sm font-semibold">
             Accéder au test <ArrowRight size={16} />
           </Link>
         </Carte>
@@ -139,7 +139,7 @@ export default function MaCandidature() {
           {cand.etude_cas_relance_at && !cand.etude_cas_relance_envoyee_at ? (
             <>
               <TitreSection sous={`À rendre avant le ${new Date(new Date(cand.etude_cas_relance_at).getTime() + 48 * 3600 * 1000).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" })}.`}>Kessel vous demande de compléter votre étude de cas</TitreSection>
-              <Link href="/superviseurs/ma-candidature/etude-de-cas" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber text-white text-sm font-semibold">
+              <Link href="/superviseurs/ma-candidature/etude-de-cas" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-dark text-white text-sm font-semibold">
                 Compléter l&apos;étude de cas <ArrowRight size={16} />
               </Link>
             </>
@@ -150,7 +150,7 @@ export default function MaCandidature() {
           ) : cand.etude_cas_ouverte_at ? (
             <>
               <TitreSection sous={`À rendre avant le ${new Date(new Date(cand.etude_cas_ouverte_at).getTime() + 72 * 3600 * 1000).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" })}.`}>Votre étude de cas est ouverte</TitreSection>
-              <Link href="/superviseurs/ma-candidature/etude-de-cas" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber text-white text-sm font-semibold">
+              <Link href="/superviseurs/ma-candidature/etude-de-cas" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-dark text-white text-sm font-semibold">
                 Ouvrir l&apos;étude de cas <ArrowRight size={16} />
               </Link>
             </>
@@ -176,7 +176,7 @@ export default function MaCandidature() {
               <p className="text-sm text-ink-mid flex items-start gap-2"><Smartphone size={18} className="text-forest shrink-0" />
                 Connectez-vous à l&apos;application Kessel avec votre numéro {cand.telephone} et le code PIN ci-dessous.</p>
               {!pinLu ? (
-                <button type="button" onClick={revelerPin} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber text-white text-sm font-semibold">
+                <button type="button" onClick={revelerPin} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-dark text-white text-sm font-semibold">
                   <KeyRound size={16} /> Afficher mon code PIN
                 </button>
               ) : pin ? (
@@ -187,7 +187,7 @@ export default function MaCandidature() {
               ) : (
                 <Encart>Votre code PIN a déjà été affiché. Si vous l&apos;avez perdu, écrivez-nous sur WhatsApp au +237 659 374 501.</Encart>
               )}
-              <Link href="/application" className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-amber">Télécharger l&apos;application <ArrowRight size={15} /></Link>
+              <Link href="/application" className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-amber-dark">Télécharger l&apos;application <ArrowRight size={15} /></Link>
           </div>
         </Carte>
       )}

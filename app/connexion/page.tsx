@@ -103,7 +103,7 @@ function ConnexionContent() {
       <>
         <Navbar />
         <main className="min-h-screen flex items-center justify-center pt-24">
-          <p className="text-gray-400 animate-pulse">Chargement...</p>
+          <p className="text-ink-light animate-pulse">Chargement...</p>
         </main>
       </>
     );
@@ -149,7 +149,7 @@ function ConnexionContent() {
                   "flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all " +
                   (mode === "login"
                     ? "bg-white text-gray-900 shadow-sm"
-                    : "text-gray-500")
+                    : "text-ink-light")
                 }
               >
                 Connexion
@@ -165,7 +165,7 @@ function ConnexionContent() {
                   "flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all " +
                   (mode === "register"
                     ? "bg-white text-gray-900 shadow-sm"
-                    : "text-gray-500")
+                    : "text-ink-light")
                 }
               >
                 Inscription
@@ -273,7 +273,7 @@ function ConnexionContent() {
           </div>
 
           {/* [legal-v2] Rappel des conditions applicables */}
-          <p className="text-center text-xs text-gray-400 mt-6">
+          <p className="text-center text-xs text-ink-light mt-6">
             {mode === "register" ? "En créant un compte, tu acceptes les " : "En utilisant ce compte, tu acceptes les "}
             <Link href="/cgu" className="underline hover:text-gray-600">CGU</Link>, les{" "}
             <Link href="/cgv" className="underline hover:text-gray-600">CGV</Link> et la{" "}
@@ -281,7 +281,7 @@ function ConnexionContent() {
           </p>
 
           {/* Note de clarification */}
-          <p className="text-center text-xs text-gray-400 mt-6">
+          <p className="text-center text-xs text-ink-light mt-6">
             Ce compte est réservé au site web kesselagritech.com.
             <br />
             Il est distinct de ton compte dans l&apos;application mobile Kessel.

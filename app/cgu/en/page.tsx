@@ -6,7 +6,7 @@ import Link from "next/link";
 import { LegalShell, Section, H3, P, A, List, Box, EditorBox, EDITOR } from "@/components/legal/LegalShell";
 
 const MAIL = <A href={`mailto:${EDITOR.email}`}>{EDITOR.email}</A>;
-const CGV = <Link href="/cgv/en" className="text-amber hover:underline">Terms of Sale</Link>;
+const CGV = <Link href="/cgv/en" className="text-amber-dark hover:underline">Terms of Sale</Link>;
 
 export default function TermsEnPage() {
   return (
@@ -16,7 +16,7 @@ export default function TermsEnPage() {
       meta={
         <>
           Version 2.4 · Published December 3, 2026, updated December 4, 2026 · In force January 5, 2027 ·{" "}
-          <Link href="/cgu" className="underline hover:text-amber">Version française</Link>
+          <Link href="/cgu" className="underline hover:text-amber-400">Version française</Link>
         </>
       }
       footerNote="Last updated: December 4, 2026 · Version 2.4 (in force January 5, 2027) · The French version prevails in case of discrepancy."
@@ -204,7 +204,7 @@ export default function TermsEnPage() {
         <H3>5.10 Supervisors and Kessel</H3>
         <P last>
           Supervisors are bound to Kessel by a{" "}
-          <Link href="/superviseurs/contrat" className="text-amber hover:underline">framework collaboration agreement</Link>{" "}
+          <Link href="/superviseurs/contrat" className="text-amber-dark hover:underline">framework collaboration agreement</Link>{" "}
           (reference KSSL-REC-03, in French), which prevails over these Terms in their relations with Kessel. These Terms apply
           to them for everything else.
         </P>
@@ -269,7 +269,7 @@ export default function TermsEnPage() {
       <Section title="11. Personal data">
         <P last>
           Your data is processed under our{" "}
-          <Link href="/confidentialite/en" className="text-amber hover:underline">Privacy Policy</Link>, which forms part of these
+          <Link href="/confidentialite/en" className="text-amber-dark hover:underline">Privacy Policy</Link>, which forms part of these
           Terms.
         </P>
       </Section>

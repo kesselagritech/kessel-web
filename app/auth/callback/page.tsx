@@ -79,7 +79,7 @@ function AuthCallbackContent() {
                 <>
                   <div className="text-center mb-8">
                     <h1
-                      className="text-2xl font-bold"
+                      className="text-2xl font-semibold"
                       style={{ fontFamily: "var(--serif)", color: "#2D4A35" }}
                     >
                       Nouveau mot de passe

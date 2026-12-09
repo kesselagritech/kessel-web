@@ -8,6 +8,7 @@
 //                               qui déploie toute la navigation sous la barre.
 // L'onglet de la page en cours reste toujours en surbrillance.
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
@@ -206,14 +207,9 @@ export default function Navbar() {
       <header className="fixed top-0 inset-x-0 z-50 bg-forest-dark shadow-[0_1px_0_rgba(255,255,255,0.08)]">
         <nav aria-label="Navigation principale" className="max-w-7xl mx-auto h-[60px] md:h-[76px] px-4 md:px-6 lg:px-8 flex items-center">
           {/* Logo */}
-          <Link href="/" aria-label="Kessel Agritech, accueil" className="flex items-center gap-2.5 shrink-0 min-w-0">
-            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
-              <polygon points="16,2 28.5,9 28.5,23 16,30 3.5,23 3.5,9" fill="none" stroke="#E8B84D" strokeWidth="2.4" />
-              <text x="16" y="21" textAnchor="middle" fontFamily="Playfair Display, serif" fontWeight="700" fontSize="14" fill="#FFFFFF">K</text>
-            </svg>
-            <span className="font-bold text-lg md:text-[22px] text-white whitespace-nowrap" style={{ fontFamily: "var(--serif)" }}>
-              Kessel<span style={{ color: "#E8B84D" }}> Agritech</span>
-            </span>
+          {/* Logo officiel (kit KA-12, version négatif sur Forest Dark) : 44 px de haut sur téléphone, 52 px au-delà */}
+          <Link href="/" aria-label="Kessel Agritech, accueil" className="flex items-center shrink-0 min-w-0">
+            <Image src="/brand/KA_logo_plein_negatif.svg" alt="" width={118} height={52} priority unoptimized className="h-11 md:h-[52px] w-auto shrink-0" />
           </Link>
 
           {/* Onglets — tablette et ordinateur, groupés à droite */}
@@ -246,7 +242,7 @@ export default function Navbar() {
                   )}
                   <span className="knav-label text-sm font-medium whitespace-nowrap">
                     {tab.label}
-                    {tab.soon && <span className="ml-1.5 text-xs font-semibold text-[#E8B84D]">· bientôt</span>}
+                    {tab.soon && <span className={"ml-1.5 text-xs font-semibold " + (active ? "text-amber-dark" : "text-[#E8B84D]")}>· bientôt</span>}
                   </span>
                 </Link>
               );

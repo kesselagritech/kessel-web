@@ -63,11 +63,11 @@ export function AnnoncesSite() {
         aria-labelledby="annonce-titre"
         className="w-full max-w-md rounded-2xl bg-white shadow-xl border border-neutral-mid p-6"
       >
-        <p className="text-xs font-semibold uppercase tracking-wider text-amber mb-2">
+        <p className="text-xs font-semibold uppercase tracking-wider text-amber-dark mb-2">
           {en ? "Announcement" : "Annonce"}
           {file.length > 1 ? ` · 1/${file.length}` : ""}
         </p>
-        <h2 id="annonce-titre" className="text-xl font-bold text-forest-dark mb-2" style={{ fontFamily: "var(--serif)" }}>
+        <h2 id="annonce-titre" className="text-xl font-semibold text-forest-dark mb-2" style={{ fontFamily: "var(--serif)" }}>
           {titre}
         </h2>
         <p className="text-ink-mid text-sm leading-relaxed mb-5">{corps}</p>

@@ -14,7 +14,7 @@ export default function CGVPage() {
       meta={
         <>
           Version 1.3 · Mise à jour le 27 novembre 2026 ·{" "}
-          <Link href="/cgv/en" className="underline hover:text-amber">English version</Link>
+          <Link href="/cgv/en" className="underline hover:text-amber-400">English version</Link>
         </>
       }
       footerNote="Dernière mise à jour : 27 novembre 2026 · Version 1.3"
@@ -31,8 +31,8 @@ export default function CGVPage() {
           Les présentes Conditions générales de vente (« <strong>CGV</strong> ») s&apos;appliquent à tout achat de document de la{" "}
           <strong>bibliothèque Kessel</strong> sur kesselagritech.com. Cliquer sur « Acheter » (ou sur le bouton du moyen de paiement choisi) vaut acceptation des CGV en vigueur
           à ce moment. Elles complètent les{" "}
-          <Link href="/cgu" className="text-amber hover:underline">Conditions générales d&apos;utilisation</Link> et la{" "}
-          <Link href="/confidentialite" className="text-amber hover:underline">Politique de confidentialité</Link>.
+          <Link href="/cgu" className="text-amber-dark hover:underline">Conditions générales d&apos;utilisation</Link> et la{" "}
+          <Link href="/confidentialite" className="text-amber-dark hover:underline">Politique de confidentialité</Link>.
         </P>
       </div>
 
@@ -173,7 +173,7 @@ export default function CGVPage() {
       <Section title="10. Données personnelles">
         <P last>
           Les données liées aux achats sont traitées selon notre{" "}
-          <Link href="/confidentialite" className="text-amber hover:underline">Politique de confidentialité</Link>. Les pièces des
+          <Link href="/confidentialite" className="text-amber-dark hover:underline">Politique de confidentialité</Link>. Les pièces des
           achats sont conservées 10 ans, comme l&apos;exige la loi comptable.
         </P>
       </Section>

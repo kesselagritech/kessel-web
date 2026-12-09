@@ -130,7 +130,7 @@ export default function EtudeDeCas() {
       </div>
 
       <Carte>
-        <p className="text-xs uppercase tracking-wider text-amber font-semibold mb-1">{enonce.ref} · {enonce.titre}</p>
+        <p className="text-xs uppercase tracking-wider text-amber-dark font-semibold mb-1">{enonce.ref} · {enonce.titre}</p>
         <TitreSection sous={enonce.lecteur}>Le cahier des charges reçu</TitreSection>
         <div className="whitespace-pre-line text-sm text-ink-mid bg-neutral rounded-xl p-4 leading-relaxed">{enonce.cdcf}</div>
         <p className="text-xs text-ink-light mt-3">

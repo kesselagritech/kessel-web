@@ -431,8 +431,8 @@ function SpeculationModal({ spec, onClose }: { spec: typeof speculations[0]; onC
         <div className="bg-forest-dark text-white p-6 rounded-t-2xl">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-amber text-sm font-medium mb-1">{spec.famille}</p>
-              <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--serif)" }}>{spec.name}</h2>
+              <p className="text-amber-400 text-sm font-medium mb-1">{spec.famille}</p>
+              <h2 className="text-2xl font-semibold" style={{ fontFamily: "var(--serif)" }}>{spec.name}</h2>
             </div>
             <button onClick={onClose} className="text-white/70 hover:text-white text-2xl leading-none">&times;</button>
           </div>
@@ -448,11 +448,11 @@ function SpeculationModal({ spec, onClose }: { spec: typeof speculations[0]; onC
           {/* Economie */}
           <div>
             <h3 className="text-lg font-semibold text-forest-dark mb-3 flex items-center gap-2">
-              <svg className="w-5 h-5 text-amber" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <svg className="w-5 h-5 text-amber-dark" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               Economie locale
             </h3>
             <div className="bg-amber-light/30 rounded-xl p-4 space-y-2">
-              <p><span className="font-medium">Prix moyen :</span> <span className="text-amber font-semibold">{spec.economie.prixMoyen}</span></p>
+              <p><span className="font-medium">Prix moyen :</span> <span className="text-amber-dark font-semibold">{spec.economie.prixMoyen}</span></p>
               <p><span className="font-medium">Marches :</span> {spec.economie.marches.join(", ")}</p>
               <p><span className="font-medium">Debouches :</span> {spec.economie.debouches}</p>
               <p><span className="font-medium">Export :</span> {spec.economie.exportation}</p>
@@ -480,7 +480,7 @@ function SpeculationModal({ spec, onClose }: { spec: typeof speculations[0]; onC
             <ul className="space-y-2">
               {spec.specificites.map((s, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="text-amber mt-1">&#10003;</span>
+                  <span className="text-amber-dark mt-1">&#10003;</span>
                   <span className="text-ink-mid">{s}</span>
                 </li>
               ))}
@@ -501,7 +501,7 @@ function SpeculationModal({ spec, onClose }: { spec: typeof speculations[0]; onC
         {/* Footer */}
         <div className="border-t border-neutral-mid p-4 bg-neutral flex justify-between items-center">
           <p className="text-ink-light text-sm">Fiche ITK complete dans l'application</p>
-          <Link href="/#telecharger" className="bg-amber hover:bg-amber-dark text-white font-semibold px-6 py-2 rounded-xl transition-colors">
+          <Link href="/#telecharger" className="bg-amber-dark hover:bg-forest text-white font-semibold px-6 py-2 rounded-xl transition-colors">
             Telecharger Kessel
           </Link>
         </div>
@@ -532,8 +532,8 @@ export default function SpeculationsPage() {
         <div className="absolute inset-0 bg-forest-dark/70" />
         <AgriPatterns />
         <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-          <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Catalogue</p>
-          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">Catalogue</p>
+          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             {speculations.length}+ speculations<br /><em className="text-amber-light">supportees.</em>
           </h1>
           <p className="reveal reveal-delay-2 text-lg text-white/70 max-w-3xl mx-auto">
@@ -587,7 +587,7 @@ export default function SpeculationsPage() {
                     <p className="text-ink-light text-sm">{spec.famille}</p>
                   </div>
                   <span className={"text-xs px-2 py-1 rounded-full font-medium " + (
-                    spec.cat === "vivrier" ? "bg-green-100 text-green-700" :
+                    spec.cat === "vivrier" ? "bg-forest-light text-forest" :
                     spec.cat === "maraicher" ? "bg-orange-100 text-orange-700" :
                     spec.cat === "rente" ? "bg-amber-100 text-amber-700" :
                     spec.cat === "fruitier" ? "bg-pink-100 text-pink-700" :
@@ -603,7 +603,7 @@ export default function SpeculationsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <svg className="w-4 h-4 text-ink-light" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                    <span className="text-amber font-medium">{spec.economie.prixMoyen}</span>
+                    <span className="text-amber-dark font-medium">{spec.economie.prixMoyen}</span>
                   </div>
                 </div>
                 <div className="mt-3 pt-3 border-t border-neutral-mid flex items-center justify-between">
@@ -627,14 +627,14 @@ export default function SpeculationsPage() {
         <Image src="/images/cta-aerial.jpg" alt="" fill className="object-cover object-center" quality={85} />
         <div className="absolute inset-0 bg-forest-dark/70" />
         <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
-          <h2 className="reveal text-3xl md:text-4xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <h2 className="reveal text-3xl md:text-4xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             Votre culture n'est pas<br /><em className="text-amber-light">dans la liste ?</em>
           </h2>
           <p className="reveal reveal-delay-1 text-lg text-white/70 mb-10">
             Nous enrichissons regulierement notre catalogue. Contactez-nous pour suggerer une nouvelle speculation.
           </p>
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/#telecharger" className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
+            <Link href="/#telecharger" className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
               Telecharger l'app
             </Link>
             <a href="https://wa.me/237659374501" className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 rounded-xl transition-colors">

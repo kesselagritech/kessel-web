@@ -38,7 +38,7 @@ export default function MentionsLegalesPage() {
         <P last>
           Jusqu&apos;au 25 novembre 2026, les paiements de la bibliothèque étaient traités par <strong>NOKASH</strong>, au Cameroun ; la bibliothèque est gratuite depuis. La liste complète de nos
           prestataires figure dans la{" "}
-          <Link href="/confidentialite" className="text-amber hover:underline">Politique de confidentialité</Link>.
+          <Link href="/confidentialite" className="text-amber-dark hover:underline">Politique de confidentialité</Link>.
         </P>
       </Section>
 
@@ -54,10 +54,10 @@ export default function MentionsLegalesPage() {
       <Section title="4. Conditions applicables">
         <P last>
           L&apos;utilisation du Service est régie par les{" "}
-          <Link href="/cgu" className="text-amber hover:underline">Conditions générales d&apos;utilisation</Link>, les achats faits
-          avant le 25 novembre 2026 par les <Link href="/cgv" className="text-amber hover:underline">Conditions générales de vente</Link>, et le traitement des
+          <Link href="/cgu" className="text-amber-dark hover:underline">Conditions générales d&apos;utilisation</Link>, les achats faits
+          avant le 25 novembre 2026 par les <Link href="/cgv" className="text-amber-dark hover:underline">Conditions générales de vente</Link>, et le traitement des
           données par la{" "}
-          <Link href="/confidentialite" className="text-amber hover:underline">Politique de confidentialité</Link>.
+          <Link href="/confidentialite" className="text-amber-dark hover:underline">Politique de confidentialité</Link>.
         </P>
       </Section>
 

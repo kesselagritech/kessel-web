@@ -5,7 +5,7 @@ import { FileText, BookOpen, GraduationCap } from "lucide-react";
 export type DocType = "business_plan" | "fiche_technique" | "guide";
 
 export const TYPE_CONFIG: Record<string, { label: string; icon: typeof FileText; accent: string }> = {
-  business_plan:   { label: "Business Plan",   icon: FileText,      accent: "#BA7517" },
+  business_plan:   { label: "Business Plan",   icon: FileText,      accent: "#854F0B" }, // ambre foncé KA-20 (texte sur fond clair)
   fiche_technique: { label: "Fiche Technique", icon: BookOpen,      accent: "#2D4A35" },
   guide:           { label: "Guide Éducatif",  icon: GraduationCap, accent: "#185FA5" },
 };

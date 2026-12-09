@@ -120,7 +120,7 @@ export default function Test() {
 
       {questions.map((q, i) => (
         <Carte key={q.id}>
-          <p className="text-xs font-semibold text-amber mb-2" style={{ fontFamily: "var(--mono)" }}>QUESTION {i + 1}</p>
+          <p className="text-xs font-semibold text-amber-400 mb-2" style={{ fontFamily: "var(--mono)" }}>QUESTION {i + 1}</p>
           <p className="font-medium text-forest-dark mb-4">{q.enonce}</p>
           <div className="space-y-2">
             {q.choix.map((c, j) => (

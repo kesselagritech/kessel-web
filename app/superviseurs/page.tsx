@@ -26,8 +26,8 @@ export default function SuperviseursPage() {
     <>
       <Navbar />
       <HeroRecrutement>
-          <p className="text-amber font-semibold text-sm uppercase tracking-wider mb-3">Recrutement</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <p className="text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">Recrutement</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             Devenir <em className="text-amber-light">Superviseur Kessel</em>
           </h1>
           <p className="text-lg text-white/80 max-w-2xl">
@@ -35,7 +35,7 @@ export default function SuperviseursPage() {
             sur le terrain et rendent compte de chaque dépense dans l&apos;application Kessel.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <a href="#choisir" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber text-white text-sm font-semibold hover:bg-amber-dark">
+            <a href="#choisir" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 text-forest-dark text-sm font-semibold hover:bg-amber-light">
               Candidater <ArrowRight size={16} />
             </a>
             <Link href="/superviseurs/ma-candidature" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white/40 text-white text-sm font-semibold hover:bg-white/10">
@@ -49,7 +49,7 @@ export default function SuperviseursPage() {
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-white rounded-2xl shadow-sm p-7 flex flex-col">
               <UserCheck className="text-forest mb-4" size={32} />
-              <h2 className="text-2xl font-bold text-forest-dark mb-3" style={{ fontFamily: "var(--serif)" }}>Superviseur senior</h2>
+              <h2 className="text-2xl font-semibold text-forest-dark mb-3" style={{ fontFamily: "var(--serif)" }}>Superviseur senior</h2>
               <p className="text-ink-mid text-sm mb-4">
                 Vous avez déjà mené des projets vous-même, avec des résultats chiffrés et des personnes capables de les confirmer.
                 Vous recevez les cahiers des charges des promoteurs et vous les accompagnez.
@@ -64,8 +64,8 @@ export default function SuperviseursPage() {
               </Link>
             </div>
             <div className="bg-white rounded-2xl shadow-sm p-7 flex flex-col">
-              <GraduationCap className="text-amber mb-4" size={32} />
-              <h2 className="text-2xl font-bold text-forest-dark mb-3" style={{ fontFamily: "var(--serif)" }}>Superviseur junior</h2>
+              <GraduationCap className="text-amber-dark mb-4" size={32} />
+              <h2 className="text-2xl font-semibold text-forest-dark mb-3" style={{ fontFamily: "var(--serif)" }}>Superviseur junior</h2>
               <p className="text-ink-mid text-sm mb-4">
                 Vous sortez de formation agricole et voulez apprendre sur le terrain. Une fois validé, vous entrez dans
                 l&apos;annuaire interne des juniors de Kessel. Quand un Superviseur senior a besoin d&apos;un junior pour une
@@ -76,7 +76,7 @@ export default function SuperviseursPage() {
                 <li>• Épreuve : un test en ligne de 20 questions, 30 minutes</li>
                 <li>• Comptez 15 minutes pour le dossier</li>
               </ul>
-              <Link href="/superviseurs/candidater/junior" className="mt-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber text-white text-sm font-semibold hover:bg-amber-dark">
+              <Link href="/superviseurs/candidater/junior" className="mt-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-dark text-white text-sm font-semibold hover:bg-forest">
                 Candidater comme junior <ArrowRight size={16} />
               </Link>
             </div>
@@ -86,23 +86,23 @@ export default function SuperviseursPage() {
             <div className="flex items-start gap-4">
               <FileText className="text-forest shrink-0 mt-1" size={26} />
               <div>
-                <h2 className="text-xl font-bold text-forest-dark mb-2" style={{ fontFamily: "var(--serif)" }}>Lisez le contrat avant de candidater</h2>
+                <h2 className="text-xl font-semibold text-forest-dark mb-2" style={{ fontFamily: "var(--serif)" }}>Lisez le contrat avant de candidater</h2>
                 <p className="text-sm text-ink-mid mb-4">
                   Il fixe les règles communes aux seniors et aux juniors : statut d&apos;indépendant, argent du promoteur,
                   non-contournement, confidentialité, suivi de la qualité. Vous ne l&apos;acceptez qu&apos;une fois retenu.
                 </p>
-                <Link href="/superviseurs/contrat" className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-amber">
+                <Link href="/superviseurs/contrat" className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-amber-dark">
                   Lire le contrat-cadre <ArrowRight size={15} />
                 </Link>
               </div>
             </div>
           </div>
 
-          <h2 className="text-2xl font-bold text-forest-dark mt-14 mb-6" style={{ fontFamily: "var(--serif)" }}>Le parcours</h2>
+          <h2 className="text-2xl font-semibold text-forest-dark mt-14 mb-6" style={{ fontFamily: "var(--serif)" }}>Le parcours</h2>
           <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {ETAPES.map((e, i) => (
               <li key={e.t} className="bg-white rounded-xl p-5 shadow-sm">
-                <span className="text-xs font-semibold text-amber" style={{ fontFamily: "var(--mono)" }}>ÉTAPE {i + 1}</span>
+                <span className="text-xs font-semibold text-amber-dark" style={{ fontFamily: "var(--mono)" }}>ÉTAPE {i + 1}</span>
                 <p className="font-semibold text-forest-dark mt-1">{e.t}</p>
                 <p className="text-sm text-ink-light mt-1">{e.d}</p>
               </li>

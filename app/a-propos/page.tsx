@@ -46,8 +46,8 @@ export default function AProposPage() {
       <section className="bg-forest-dark pt-28 pb-20 relative">
         <AgriPatterns />
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">À propos</p>
-          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">À propos</p>
+          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             Un savoir agricole fiable,<br /><em className="text-amber-light">accessible à tous.</em>
           </h1>
           <p className="reveal reveal-delay-2 text-lg text-white/70 max-w-2xl mx-auto">
@@ -62,8 +62,8 @@ export default function AProposPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Notre histoire</p>
-              <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
+              <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">Notre histoire</p>
+              <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
                 Du terrain<br /><em>au savoir partagé.</em>
               </h2>
               <div className="reveal reveal-delay-2 space-y-4 text-ink-mid leading-relaxed">
@@ -85,7 +85,7 @@ export default function AProposPage() {
             </div>
             <div className="reveal reveal-delay-3 bg-white p-8 rounded-2xl shadow-sm">
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-20 h-20 bg-forest rounded-full flex items-center justify-center text-white text-2xl font-bold" style={{ fontFamily: "var(--serif)" }}>
+                <div className="w-20 h-20 bg-forest rounded-full flex items-center justify-center text-white text-2xl font-semibold" style={{ fontFamily: "var(--serif)" }}>
                   AM
                 </div>
                 <div>
@@ -106,8 +106,8 @@ export default function AProposPage() {
       <section className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Nos valeurs</p>
-            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
+            <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">Nos valeurs</p>
+            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-forest-dark" style={{ fontFamily: "var(--serif)" }}>
               Ce qui nous<br /><em>guide.</em>
             </h2>
           </div>
@@ -136,8 +136,8 @@ export default function AProposPage() {
       <section className="py-24 bg-forest-dark">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Kessel en chiffres</p>
-            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-white" style={{ fontFamily: "var(--serif)" }}>
+            <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">Kessel en chiffres</p>
+            <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>
               Une base solide<br /><em className="text-amber-light">pour grandir.</em>
             </h2>
           </div>
@@ -145,7 +145,7 @@ export default function AProposPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, i) => (
               <div key={i} className={`reveal reveal-delay-${i + 1} text-center`}>
-                <div className="text-5xl font-bold text-white mb-2" style={{ fontFamily: "var(--serif)" }}>{stat.value}</div>
+                <div className="text-5xl font-semibold text-white mb-2" style={{ fontFamily: "var(--serif)" }}>{stat.value}</div>
                 <div className="text-white/60 text-sm">{stat.label}</div>
               </div>
             ))}
@@ -156,14 +156,14 @@ export default function AProposPage() {
       {/* CTA */}
       <section className="py-24 bg-neutral">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="reveal text-3xl md:text-4xl font-bold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <h2 className="reveal text-3xl md:text-4xl font-semibold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
             Rejoignez l&apos;aventure<br /><em>Kessel.</em>
           </h2>
           <p className="reveal reveal-delay-1 text-lg text-ink-mid mb-10">
             Préparez votre projet avec la bibliothèque, puis pilotez-le sur le terrain avec l&apos;application.
           </p>
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/bibliotheque" className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
+            <Link href="/bibliotheque" className="inline-flex items-center justify-center gap-2 bg-amber-dark hover:bg-forest text-white font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
               Explorer la bibliothèque
             </Link>
             <Link href="/application" className="inline-flex items-center justify-center gap-2 border-2 border-forest text-forest hover:bg-forest-light font-semibold px-8 py-4 rounded-xl transition-colors">

@@ -40,8 +40,8 @@ export default function ComingSoon({
           <span className="inline-block mb-5 px-3 py-1 rounded-full bg-amber-light text-amber-dark text-xs font-semibold uppercase tracking-wider">
             Bientôt disponible
           </span>
-          <p className="text-amber font-semibold text-sm uppercase tracking-wider mb-3">{kicker}</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <p className="text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">{kicker}</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             {title}
             <br />
             <em className="text-amber-light">{accent}</em>
@@ -62,7 +62,7 @@ export default function ComingSoon({
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/bibliotheque"
-              className="inline-flex items-center justify-center bg-amber hover:bg-amber-dark text-white font-semibold px-8 py-4 rounded-xl transition-colors"
+              className="inline-flex items-center justify-center bg-amber-dark hover:bg-forest text-white font-semibold px-8 py-4 rounded-xl transition-colors"
             >
               Explorer la bibliothèque
             </Link>

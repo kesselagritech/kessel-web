@@ -126,7 +126,7 @@ function DocCover({ doc, priority = false }: { doc: Document; priority?: boolean
       {/* Badge nouveauté */}
       {isNew(doc) && (
         <div className="absolute top-3 right-3">
-          <span className="inline-flex items-center bg-amber text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm">
+          <span className="inline-flex items-center bg-amber-400 text-forest-dark text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm">
             Nouveau
           </span>
         </div>
@@ -156,7 +156,7 @@ function RecommendedCard({ doc }: { doc: Document }) {
       <DocCover doc={doc} priority />
 
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="text-lg font-bold text-forest-dark mb-2 leading-snug" style={{ fontFamily: "var(--serif)" }}>
+        <h3 className="text-lg font-semibold text-forest-dark mb-2 leading-snug" style={{ fontFamily: "var(--serif)" }}>
           {doc.title}
         </h3>
         {doc.description && (
@@ -165,7 +165,7 @@ function RecommendedCard({ doc }: { doc: Document }) {
           </p>
         )}
         <div className="flex items-center justify-end pt-3 border-t border-neutral-mid mt-auto">
-          <span className="inline-flex items-center gap-1.5 bg-amber hover:bg-amber-dark text-white text-sm font-semibold px-4 py-1.5 rounded-xl transition-colors">
+          <span className="inline-flex items-center gap-1.5 bg-amber-dark hover:bg-forest text-white text-sm font-semibold px-4 py-1.5 rounded-xl transition-colors">
             Découvrir
           </span>
         </div>
@@ -301,8 +301,8 @@ export default function BibliothequePage() {
         </svg>
 
         <div className="max-w-6xl mx-auto px-6 text-center relative z-10">
-          <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Bibliothèque</p>
-          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-bold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">Bibliothèque</p>
+          <h1 className="reveal reveal-delay-1 text-4xl md:text-5xl font-semibold text-white mb-6" style={{ fontFamily: "var(--serif)" }}>
             L&apos;agriculture africaine est une opportunité.<br /><em className="text-amber-light">Encore faut-il la comprendre.</em>
           </h1>
           <p className="reveal reveal-delay-2 text-lg text-white/70 max-w-2xl mx-auto">
@@ -316,10 +316,10 @@ export default function BibliothequePage() {
         <section className="pt-16 pb-4 bg-neutral">
           <div className="max-w-6xl mx-auto px-6">
             <div className="flex items-center gap-2 mb-2">
-              <Star size={18} className="text-amber" fill="currentColor" />
-              <p className="text-amber font-semibold text-sm uppercase tracking-wider">Sélection Kessel</p>
+              <Star size={18} className="text-amber-dark" fill="currentColor" />
+              <p className="text-amber-dark font-semibold text-sm uppercase tracking-wider">Sélection Kessel</p>
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
+            <h2 className="text-2xl md:text-3xl font-semibold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
               Nos recommandations
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -412,7 +412,7 @@ export default function BibliothequePage() {
 
                       <div className="p-4 flex flex-col flex-1">
                         {/* Titre */}
-                        <h3 className="text-[17px] font-bold text-forest-dark mb-1.5 leading-snug" style={{ fontFamily: "var(--serif)" }}>
+                        <h3 className="text-[17px] font-semibold text-forest-dark mb-1.5 leading-snug" style={{ fontFamily: "var(--serif)" }}>
                           {doc.title}
                         </h3>
 
@@ -499,8 +499,8 @@ export default function BibliothequePage() {
       {/* CTA — Consultation */}
       <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <p className="reveal text-amber font-semibold text-sm uppercase tracking-wider mb-3">Besoin d&apos;un accompagnement sur mesure ?</p>
-          <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-bold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
+          <p className="reveal text-amber-dark font-semibold text-sm uppercase tracking-wider mb-3">Besoin d&apos;un accompagnement sur mesure ?</p>
+          <h2 className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-forest-dark mb-6" style={{ fontFamily: "var(--serif)" }}>
             Ces documents sont des <em>outils de compréhension.</em>
           </h2>
           <p className="reveal reveal-delay-2 text-ink-light leading-relaxed mb-8 max-w-xl mx-auto">
@@ -511,7 +511,7 @@ export default function BibliothequePage() {
               href="https://wa.me/237659374501"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-amber hover:bg-amber-dark text-white font-semibold px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 bg-amber-dark hover:bg-forest text-white font-semibold px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6 0-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6 2.6 1 3.1.8 3.7.8.6 0 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.2-.3-.2-.6-.4M12 21.8c-1.7 0-3.3-.4-4.7-1.3l-3.3.9.9-3.2c-1-1.4-1.5-3.1-1.5-4.8C3.4 8.7 7.2 4.9 12 4.9c4.8 0 8.6 3.8 8.6 8.6.1 4.7-3.8 8.3-8.6 8.3M12 3C7.2 3 3 7.2 3 12c0 1.8.5 3.6 1.5 5.1L3 22l5-1.3c1.4.8 3 1.2 4.7 1.2h.3c5 0 9-4.1 9-9.1 0-2.4-1-4.7-2.7-6.4S14.4 3 12 3" />
