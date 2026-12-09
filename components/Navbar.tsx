@@ -207,10 +207,10 @@ export default function Navbar() {
       <header className="fixed top-0 inset-x-0 z-50 bg-forest-dark shadow-[0_1px_0_rgba(255,255,255,0.08)]">
         <nav aria-label="Navigation principale" className="max-w-7xl mx-auto h-[60px] md:h-[76px] px-4 md:px-6 lg:px-8 flex items-center">
           {/* Logo */}
-          {/* Logo officiel, famille écran (kit KA-12 v1.3, sur Forest Dark) : icône seule (32 px) sur téléphone, icône + « Kessel Agritech » sur une ligne, hexagone à la hauteur du nom (30 px) au-delà */}
+          {/* Logo officiel, famille écran (kit KA-12 v1.3, sur Forest Dark) : icône seule (32 px) sur téléphone, icône + « Kessel » / « Agritech » en petit dessous (44 px) au-delà */}
           <Link href="/" aria-label="Kessel Agritech, accueil" className="flex items-center shrink-0 min-w-0">
             <Image src="/brand/KA_ecran_icone.svg" alt="" width={28} height={32} priority unoptimized className="md:hidden h-8 w-auto shrink-0" />
-            <Image src="/brand/KA_ecran_logo_site.svg" alt="" width={248} height={30} priority unoptimized className="hidden md:block h-[30px] w-auto shrink-0" />
+            <Image src="/brand/KA_ecran_logo_site.svg" alt="" width={140} height={44} priority unoptimized className="hidden md:block h-11 w-auto shrink-0" />
           </Link>
 
           {/* Onglets — tablette et ordinateur, groupés à droite */}
