@@ -9,9 +9,12 @@ import { Analytics } from "@vercel/analytics/next";
 // Vercel (next/font/google faisait échouer la compilation par intermittence).
 // Fichiers latins issus de Fontsource 5.3.1, licence SIL OFL 1.1 (voir app/fonts/OFL-*.txt).
 // Playfair et DM Sans sont des polices « variables » : un seul fichier couvre toutes les graisses.
-// Pas de fichier italique : aucun titre en italique sur le site ; DM Mono (rare) n'est pas préchargée.
+// Playfair italique sert aux mots en <em> des titres. DM Mono (rare) n'est pas préchargée.
 const playfair = localFont({
-  src: [{ path: "./fonts/playfair-display-latin-wght-normal.woff2", weight: "400 900", style: "normal" }],
+  src: [
+    { path: "./fonts/playfair-display-latin-wght-normal.woff2", weight: "400 900", style: "normal" },
+    { path: "./fonts/playfair-display-latin-wght-italic.woff2", weight: "400 900", style: "italic" },
+  ],
   variable: "--font-playfair",
   display: "swap",
   adjustFontFallback: "Times New Roman",

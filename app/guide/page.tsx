@@ -486,7 +486,7 @@ export default function GuidePage() {
       {/* SÉPARATEUR */}
       <section className="py-12 bg-forest-dark text-center">
         <div className="max-w-4xl mx-auto px-6">
-          <p className="text-white/50 text-sm uppercase tracking-wider mb-2">Vous avez préparé votre projet ?</p>
+          <p className="text-white/70 text-sm uppercase tracking-wider mb-2">Vous avez préparé votre projet ?</p>
           <h2 className="text-2xl md:text-3xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>
             Passons maintenant à<br /><em className="text-amber-light">l'utilisation de Kessel.</em>
           </h2>

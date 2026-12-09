@@ -101,15 +101,15 @@ export default function ApplicationPage() {
           <div className="reveal reveal-delay-3 grid grid-cols-3 gap-6 mt-10 max-w-sm mx-auto">
             <div className="text-center">
               <div className="text-3xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>5</div>
-              <div className="text-white/50 text-sm">zones</div>
+              <div className="text-white/70 text-sm">zones</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>60+</div>
-              <div className="text-white/50 text-sm">cultures</div>
+              <div className="text-white/70 text-sm">cultures</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>78</div>
-              <div className="text-white/50 text-sm">fiches ITK</div>
+              <div className="text-white/70 text-sm">fiches ITK</div>
             </div>
           </div>
         </div>
