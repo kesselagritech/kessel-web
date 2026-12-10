@@ -33,7 +33,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Mon compte du site est-il le même que celui de l'application ?",
-    a: "Non. Le compte du site (e-mail et mot de passe) sert à la bibliothèque et à l'espace collaborateur. Le compte de l'application utilise votre numéro de téléphone et un code PIN. Ce sont deux comptes distincts.",
+    a: "Non. Le compte du site (e-mail et mot de passe) sert à la bibliothèque et à l'espace collaborateur. Le compte promoteur de l'application se crée avec votre numéro de téléphone : un mot de passe vous est remis à l'inscription, puis vous vérifiez votre adresse e-mail. Ce sont deux comptes distincts.",
   },
   {
     q: "Que devient mon compte si je ne l'utilise plus ?",
@@ -62,8 +62,19 @@ const faqs: { q: string; a: ReactNode }[] = [
     a: "Un itinéraire technique décrit, étape par étape, comment conduire une culture ou un élevage : préparation, mise en place, entretien, protection, récolte. La bibliothèque en propose pour de nombreuses spéculations.",
   },
   {
-    q: "Puis-je inviter mon technicien agricole ?",
-    a: "Oui. Depuis l'application, invitez vos techniciens sur vos projets : ils envoient leurs rapports et observations directement depuis leur téléphone.",
+    q: "Puis-je inviter le superviseur de mon exploitation ?",
+    a: "Oui. Dans l'onglet Équipe de l'application, saisissez son numéro : Kessel crée un code qu'il entre dans l'application (« Je suis superviseur »). Il envoie ensuite ses rapports de visite et ses photos depuis son téléphone, et vous pouvez échanger par messagerie.",
+  },
+  {
+    q: "Qu'est-ce qu'un Superviseur Kessel ?",
+    a: (
+      <>
+        Un professionnel diplômé en agronomie, sélectionné par Kessel et présent dans l&apos;annuaire de l&apos;application.
+        Vous lui envoyez votre cahier des charges (CDCF) ; il vous répond par un cahier des charges technique (CDCT) chiffré.
+        Si vous le validez, le projet est créé et il en assure le suivi. Les Superviseurs sont des professionnels
+        indépendants. Vous êtes vous-même professionnel ? <L href="/superviseurs">Devenir Superviseur Kessel</L>.
+      </>
+    ),
   },
   {
     q: "Mes données sont-elles protégées ?",

@@ -41,8 +41,8 @@ export default function ApplicationPage() {
         {/* Mockup généré */}
         <div className="reveal reveal-delay-2 relative z-10 w-full max-w-6xl mx-auto px-4">
           <Image
-            src="/images/mockup-app.png"
-            alt="Application Kessel — tableau de bord, finances et calendrier"
+            src="/images/mockup-app-2026-12.png"
+            alt="Application Kessel — fiche projet, accueil et annuaire des Superviseurs Kessel"
             width={2400}
             height={1350}
             className="w-full h-auto"
@@ -78,7 +78,7 @@ export default function ApplicationPage() {
           </h2>
 
           <p className="reveal reveal-delay-1 text-lg text-white/75 mb-8 max-w-xl mx-auto leading-relaxed">
-            Kessel relie promoteurs et techniciens dans un seul outil mobile, pour suivre vos finances, vos tâches et le terrain en temps réel — gratuitement.
+            Kessel réunit le promoteur, le superviseur de son exploitation et les Superviseurs Kessel dans un seul outil mobile : finances, tâches, rapports de terrain et engagements écrits — gratuitement.
           </p>
 
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
@@ -104,12 +104,12 @@ export default function ApplicationPage() {
               <div className="text-white/70 text-sm">zones</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>60+</div>
-              <div className="text-white/70 text-sm">cultures</div>
+              <div className="text-3xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>52</div>
+              <div className="text-white/70 text-sm">spéculations</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-semibold text-white" style={{ fontFamily: "var(--serif)" }}>78</div>
-              <div className="text-white/70 text-sm">fiches ITK</div>
+              <div className="text-white/70 text-sm">fiches ITK dans l&apos;app</div>
             </div>
           </div>
         </div>
@@ -143,12 +143,15 @@ export default function ApplicationPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z", title: "Suivi financier", desc: "Revenus, dépenses, marges. Visualisez la rentabilité de chaque projet en temps réel." },
-              { icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4", title: "Gestion des tâches", desc: "Planifiez, assignez et suivez chaque tâche. Vos techniciens les voient en temps réel." },
-              { icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6", title: "Boutique", desc: "Bientôt disponible." },
-              { icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z", title: "Gestion des techniciens", desc: "Invitez vos techniciens, recevez leurs rapports, suivez leurs visites terrain." },
-              { icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z", title: "Itinéraires techniques", desc: "78 fiches ITK détaillées pour guider vos pratiques culturales étape par étape." },
-              { icon: "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064", title: "Adapté au Cameroun", desc: "5 zones agro-écologiques, 60+ spéculations locales, interface en français et anglais." },
+              { icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6", title: "Tableau de bord", desc: "La synthèse de tous vos projets, un encadré « À traiter » pour les urgences (tâches en retard, budget à surveiller) et des notifications." },
+              { icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z", title: "Finances et caisse", desc: "Dépenses avec référence de pièce, revenus, investissements et dépôts dans la caisse d'exploitation. Trésorerie et budget consommé suivis par projet." },
+              { icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z", title: "Tâches et calendrier", desc: "Planifiez et assignez chaque opération, recevez des rappels et consultez la météo de votre zone dans le calendrier." },
+              { icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z", title: "Équipe de terrain", desc: "Invitez le superviseur de votre exploitation par un code. Il envoie ses rapports de visite avec photos géolocalisées, et vous échangez par messagerie." },
+              { icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z", title: "Superviseurs Kessel", desc: "Un annuaire de professionnels diplômés en agronomie. Envoyez votre cahier des charges, recevez une proposition technique chiffrée et validez-la : le projet est créé." },
+              { icon: "M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z", title: "Rapports PDF", desc: "Un rapport par projet ou un rapport de tous vos projets, prêt à partager, avec un indicateur de fiabilité des données saisies." },
+              { icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z", title: "Découverte agronomique", desc: "52 spéculations et 78 fiches ITK classées par zone agro-écologique. À la création d'un projet, Kessel propose un calendrier tiré de la fiche." },
+              { icon: "M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0", title: "Hors connexion", desc: "Saisissez dépenses, tâches et rapports sans réseau : tout se synchronise au retour de la connexion. Interface en français et en anglais." },
+              { icon: "M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z", title: "Code collaborateurs", desc: "Donnez à un associé ou un investisseur un accès en lecture seule à toute votre exploitation, depuis le site kesselagritech.com." },
             ].map((feature, i) => (
               <div key={i} className={`reveal reveal-delay-${(i % 3) + 1} bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow`}>
                 <div className="w-14 h-14 bg-forest-light rounded-xl flex items-center justify-center mb-6">

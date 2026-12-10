@@ -81,7 +81,7 @@ export default function NarrativeSection() {
               Le promoteur, <em className="text-amber-light">au pilotage.</em>
             </h2>
             <p className="reveal reveal-delay-2 text-white/80 leading-relaxed">
-              Que vous soyez à Yaoundé, Douala ou en déplacement, Kessel vous donne une vue claire de vos finances, vos tâches et l&apos;avancement réel de votre exploitation — sans avoir besoin de vous y rendre chaque jour.
+              Que vous soyez à Yaoundé, à Douala ou à l&apos;étranger, Kessel vous donne une vue claire de vos finances, de vos tâches et de l&apos;avancement réel de votre exploitation — et signale d&apos;emblée ce qui demande votre attention.
             </p>
           </div>
 
@@ -90,7 +90,7 @@ export default function NarrativeSection() {
             <div className="reveal relative aspect-[16/10] rounded-2xl overflow-hidden mb-8 shadow-2xl ring-1 ring-white/10">
               <Image
                 src="/images/narrative-technicien.jpg"
-                alt="Technicien agricole sur le terrain avec smartphone"
+                alt="Superviseur agricole sur le terrain avec smartphone"
                 fill
                 sizes="(max-width: 768px) 100vw, 700px"
                 className="object-cover"
@@ -99,7 +99,7 @@ export default function NarrativeSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
             </div>
             <p className="reveal text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">
-              Pour vos techniciens
+              Pour votre superviseur
             </p>
             <h2
               className="reveal reveal-delay-1 text-3xl md:text-4xl font-semibold text-white mb-4 leading-tight"
@@ -108,7 +108,7 @@ export default function NarrativeSection() {
               Le terrain, <em className="text-amber-light">connecté.</em>
             </h2>
             <p className="reveal reveal-delay-2 text-white/80 leading-relaxed">
-              Votre technicien sur place remonte directement depuis son téléphone : observations, photos, dépenses, tâches accomplies. Plus de rapports perdus, plus de visites oubliées, plus de retards d&apos;information.
+              Le superviseur de votre exploitation remonte tout depuis son téléphone : rapports de visite, photos géolocalisées, tâches accomplies, même sans réseau. Plus de rapports perdus, plus de visites oubliées, plus de retards d&apos;information.
             </p>
           </div>
         </div>
@@ -179,10 +179,10 @@ export default function NarrativeSection() {
               className="object-cover transition-opacity duration-300"
               style={{ opacity: imgOpacity1 }}
             />
-            {/* Image 2 — technicien (terrain, champs, action) */}
+            {/* Image 2 — superviseur (terrain, champs, action) */}
             <Image
               src="/images/narrative-technicien.jpg"
-              alt="Technicien agricole sur le terrain"
+              alt="Superviseur agricole sur le terrain"
               fill
               sizes="50vh"
               quality={95}
@@ -209,7 +209,7 @@ export default function NarrativeSection() {
             Le promoteur, <em className="text-amber-light">au pilotage.</em>
           </h2>
           <p className="text-lg text-white/80 leading-relaxed">
-            Que vous soyez à Yaoundé, Douala ou en déplacement, Kessel vous donne une vue claire de vos finances, vos tâches et l&apos;avancement réel de votre exploitation — sans avoir besoin de vous y rendre chaque jour.
+            Que vous soyez à Yaoundé, à Douala ou à l&apos;étranger, Kessel vous donne une vue claire de vos finances, de vos tâches et de l&apos;avancement réel de votre exploitation — et signale d&apos;emblée ce qui demande votre attention.
           </p>
         </div>
 
@@ -219,7 +219,7 @@ export default function NarrativeSection() {
           style={{ opacity: opacity2, pointerEvents: opacity2 > 0.5 ? "auto" : "none" }}
         >
           <p className="text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3">
-            Pour vos techniciens
+            Pour votre superviseur
           </p>
           <h2
             className="text-3xl xl:text-4xl font-semibold text-white mb-5 leading-tight"
@@ -228,7 +228,7 @@ export default function NarrativeSection() {
             Le terrain, <em className="text-amber-light">connecté.</em>
           </h2>
           <p className="text-lg text-white/80 leading-relaxed">
-            Votre technicien sur place remonte directement depuis son téléphone : observations, photos, dépenses, tâches accomplies. Plus de rapports perdus, plus de visites oubliées, plus de retards d&apos;information.
+            Le superviseur de votre exploitation remonte tout depuis son téléphone : rapports de visite, photos géolocalisées, tâches accomplies, même sans réseau. Plus de rapports perdus, plus de visites oubliées, plus de retards d&apos;information.
           </p>
         </div>
 

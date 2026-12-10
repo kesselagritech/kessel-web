@@ -197,7 +197,7 @@ export default function HomePage() {
                 Application mobile Kessel
               </h3>
               <p className="text-ink-light leading-relaxed mb-4">
-                L&apos;outil de terrain. Suivez vos finances, planifiez vos tâches, recevez les rapports de vos techniciens — le tout depuis votre téléphone, même sans connexion internet.
+                L&apos;outil de terrain. Suivez vos finances, planifiez vos tâches, recevez les rapports de visite de votre superviseur et faites-vous accompagner par un Superviseur Kessel — depuis votre téléphone, même sans connexion internet.
               </p>
               <p className="text-ink-light leading-relaxed mb-6">
                 Disponible sur iOS et Android, gratuitement. Conçue aujourd&apos;hui pour le Cameroun (zones agro-écologiques, spéculations locales) ; l&apos;ouverture à d&apos;autres pays est prévue.
@@ -209,7 +209,7 @@ export default function HomePage() {
             </div>
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg bg-forest-light">
               <Image
-                src="/images/mockup-app.png"
+                src="/images/mockup-app-2026-12.png"
                 alt="Application mobile Kessel sur smartphone"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -235,10 +235,10 @@ export default function HomePage() {
 
           <div className="reveal reveal-delay-2 grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
+              { value: "37", label: "business plans" },
+              { value: "37", label: "fiches techniques (ITK)" },
+              { value: "13", label: "guides éducatifs" },
               { value: "5", label: "grands types de milieu, du Sahel à la forêt" },
-              { value: "60+", label: "spéculations couvertes" },
-              { value: "78", label: "fiches ITK" },
-              { value: "2", label: "langues (FR · EN)" },
             ].map((stat, i) => (
               <div key={i} className="bg-white p-6 rounded-2xl shadow-sm text-center">
                 <div className="text-3xl font-semibold text-forest-dark mb-1" style={{ fontFamily: "var(--serif)" }}>{stat.value}</div>
