@@ -10,342 +10,342 @@ import AgriPatterns from "@/components/AgriPatterns";
 
 const categories = [
   { id: "all", label: "Toutes" },
-  { id: "vivrier", label: "Cultures vivrieres" },
-  { id: "maraicher", label: "Maraichage" },
+  { id: "vivrier", label: "Cultures vivrières" },
+  { id: "maraicher", label: "Maraîchage" },
   { id: "rente", label: "Cultures de rente" },
   { id: "fruitier", label: "Arboriculture" },
-  { id: "elevage", label: "Elevage" },
+  { id: "elevage", label: "Élevage" },
 ];
 
 const speculations = [
   // ==================== CULTURES VIVRIERES ====================
   { 
-    name: "Mais", famille: "Poacees", cat: "vivrier", 
-    zones: ["Hauts Plateaux", "Savanes Guineennes", "Forets Bimodales"], 
+    name: "Maïs", famille: "Poacées", cat: "vivrier", 
+    zones: ["Hauts Plateaux", "Savanes Guinéennes", "Forêts Bimodales"], 
     cycle: "90-120 jours", rendement: "2-5 t/ha",
-    description: "Cereale de base de l'alimentation camerounaise, cultivee dans presque toutes les regions.",
-    economie: { prixMoyen: "180-220 FCFA/kg", marches: ["Bafoussam", "Yaounde", "Garoua"], debouches: "Alimentation humaine, provenderie, brasserie", exportation: "Marche sous-regional CEMAC" },
-    itk: { preparation: "Labour profond (20-25 cm), hersage, fumure de fond NPK", semis: "Ecartement 80x25 cm, 2-3 graines par poquet", entretien: "2 sarclages, buttage, apport uree", protection: "Foreurs de tige, chenilles legionnaires", recolte: "Sechage sur pied jusqu'a 14% humidite" },
-    specificites: ["Exigeant en eau a la floraison", "Rotation avec legumineuses", "Varietes hybrides plus productives"]
+    description: "Céréale de base de l'alimentation camerounaise, cultivée dans presque toutes les régions.",
+    economie: { prixMoyen: "180-220 FCFA/kg", marches: ["Bafoussam", "Yaoundé", "Garoua"], debouches: "Alimentation humaine, provenderie, brasserie", exportation: "Marché sous-régional CEMAC" },
+    itk: { preparation: "Labour profond (20-25 cm), hersage, fumure de fond NPK", semis: "Écartement 80x25 cm, 2-3 graines par poquet", entretien: "2 sarclages, buttage, apport urée", protection: "Foreurs de tige, chenilles légionnaires", recolte: "Séchage sur pied jusqu'à 14% humidité" },
+    specificites: ["Exigeant en eau à la floraison", "Rotation avec légumineuses", "Variétés hybrides plus productives"]
   },
   { 
-    name: "Manioc", famille: "Euphorbiacees", cat: "vivrier", 
-    zones: ["Forets Bimodales", "Forets Monomodales", "Savanes Guineennes"], 
+    name: "Manioc", famille: "Euphorbiacées", cat: "vivrier", 
+    zones: ["Forêts Bimodales", "Forêts Monomodales", "Savanes Guinéennes"], 
     cycle: "12-18 mois", rendement: "15-30 t/ha",
-    description: "Culture de securite alimentaire, resistante a la secheresse et aux sols pauvres.",
-    economie: { prixMoyen: "100-150 FCFA/kg", marches: ["Douala", "Yaounde", "Kribi"], debouches: "Consommation directe, gari, tapioca, batons", exportation: "Amidon industriel" },
-    itk: { preparation: "Defrichement, labour leger, billonnage", semis: "Boutures 20-25 cm, inclinees a 45deg, 1mx1m", entretien: "Sarclages 4 premiers mois, buttage", protection: "Cochenille farineuse, mosaique", recolte: "Arrachage manuel, recolte echelonnee" },
-    specificites: ["Tolere sols acides et pauvres", "Varietes douces vs ameres", "Association mais/arachide"]
+    description: "Culture de sécurité alimentaire, résistante à la sécheresse et aux sols pauvres.",
+    economie: { prixMoyen: "100-150 FCFA/kg", marches: ["Douala", "Yaoundé", "Kribi"], debouches: "Consommation directe, gari, tapioca, bâtons", exportation: "Amidon industriel" },
+    itk: { preparation: "Défrichement, labour léger, billonnage", semis: "Boutures 20-25 cm, inclinées à 45°, 1mx1m", entretien: "Sarclages 4 premiers mois, buttage", protection: "Cochenille farineuse, mosaïque", recolte: "Arrachage manuel, récolte échelonnée" },
+    specificites: ["Tolère sols acides et pauvres", "Variétés douces vs amères", "Association maïs/arachide"]
   },
   { 
-    name: "Plantain", famille: "Musacees", cat: "vivrier", 
-    zones: ["Forets Bimodales", "Forets Monomodales"], 
+    name: "Plantain", famille: "Musacées", cat: "vivrier", 
+    zones: ["Forêts Bimodales", "Forêts Monomodales"], 
     cycle: "12-15 mois", rendement: "8-15 t/ha",
-    description: "Feculent majeur de la zone forestiere, consomme sous de nombreuses formes.",
-    economie: { prixMoyen: "200-300 FCFA/kg", marches: ["Douala", "Yaounde", "Buea"], debouches: "Consommation directe, chips, farine", exportation: "Marche local" },
-    itk: { preparation: "Trouaison 50x50x50 cm, fumure organique", semis: "Rejets oeilletonnes, 1600 pieds/ha", entretien: "Oeilletonnage, tuteurage, paillage", protection: "Charancon, cercosporiose noire", recolte: "Coupe du regime a maturite" },
-    specificites: ["Sols riches et bien draines", "Sensible au vent", "Replantation tous les 5-7 ans"]
+    description: "Féculent majeur de la zone forestière, consommé sous de nombreuses formes.",
+    economie: { prixMoyen: "200-300 FCFA/kg", marches: ["Douala", "Yaoundé", "Buea"], debouches: "Consommation directe, chips, farine", exportation: "Marché local" },
+    itk: { preparation: "Trouaison 50x50x50 cm, fumure organique", semis: "Rejets œilletonnés, 1600 pieds/ha", entretien: "Œilletonnage, tuteurage, paillage", protection: "Charançon, cercosporiose noire", recolte: "Coupe du régime à maturité" },
+    specificites: ["Sols riches et bien drainés", "Sensible au vent", "Replantation tous les 5-7 ans"]
   },
   { 
-    name: "Macabo", famille: "Aracees", cat: "vivrier", 
-    zones: ["Forets Bimodales", "Forets Monomodales"], 
+    name: "Macabo", famille: "Aracées", cat: "vivrier", 
+    zones: ["Forêts Bimodales", "Forêts Monomodales"], 
     cycle: "10-12 mois", rendement: "8-15 t/ha",
-    description: "Tubercule apprecie pour sa chair violette ou blanche, base de plats traditionnels.",
-    economie: { prixMoyen: "250-400 FCFA/kg", marches: ["Yaounde", "Douala", "Ebolowa"], debouches: "Consommation directe, transformation", exportation: "Diaspora" },
-    itk: { preparation: "Labour, billonnage, fumure organique", semis: "Fragments de tubercules, 1mx0.8m", entretien: "Sarclages, buttage, cendres", protection: "Pourriture en sol mal draine", recolte: "Arrachage a maturite" },
-    specificites: ["Sols riches en matiere organique", "Ombre partielle possible", "Conservation delicate"]
+    description: "Tubercule apprécié pour sa chair violette ou blanche, base de plats traditionnels.",
+    economie: { prixMoyen: "250-400 FCFA/kg", marches: ["Yaoundé", "Douala", "Ebolowa"], debouches: "Consommation directe, transformation", exportation: "Diaspora" },
+    itk: { preparation: "Labour, billonnage, fumure organique", semis: "Fragments de tubercules, 1mx0.8m", entretien: "Sarclages, buttage, cendres", protection: "Pourriture en sol mal drainé", recolte: "Arrachage à maturité" },
+    specificites: ["Sols riches en matière organique", "Ombre partielle possible", "Conservation délicate"]
   },
   { 
-    name: "Arachide", famille: "Fabacees", cat: "vivrier", 
-    zones: ["Soudano-Sahelienne", "Savanes Guineennes", "Forets Bimodales"], 
+    name: "Arachide", famille: "Fabacées", cat: "vivrier", 
+    zones: ["Soudano-Sahélienne", "Savanes Guinéennes", "Forêts Bimodales"], 
     cycle: "90-120 jours", rendement: "1-2 t/ha",
-    description: "Legumineuse oleagineuse majeure, source de proteines et d'huile.",
-    economie: { prixMoyen: "400-600 FCFA/kg", marches: ["Garoua", "Maroua", "Ngaoundere"], debouches: "Huilerie, pate d'arachide", exportation: "Huile, tourteaux" },
-    itk: { preparation: "Labour leger, hersage fin, chaulage", semis: "En ligne 40x15 cm, 2 graines/poquet", entretien: "Sarclage-buttage, pas d'azote", protection: "Aflatoxines, rosette", recolte: "Arrachage au jaunissement" },
-    specificites: ["Ameliore la fertilite (azote)", "Sensible exces d'eau", "Rotation avec cereales"]
+    description: "Légumineuse oléagineuse majeure, source de protéines et d'huile.",
+    economie: { prixMoyen: "400-600 FCFA/kg", marches: ["Garoua", "Maroua", "Ngaoundéré"], debouches: "Huilerie, pâte d'arachide", exportation: "Huile, tourteaux" },
+    itk: { preparation: "Labour léger, hersage fin, chaulage", semis: "En ligne 40x15 cm, 2 graines/poquet", entretien: "Sarclage-buttage, pas d'azote", protection: "Aflatoxines, rosette", recolte: "Arrachage au jaunissement" },
+    specificites: ["Améliore la fertilité (azote)", "Sensible excès d'eau", "Rotation avec céréales"]
   },
   { 
-    name: "Igname", famille: "Dioscoreacees", cat: "vivrier", 
-    zones: ["Savanes Guineennes", "Forets Bimodales"], 
+    name: "Igname", famille: "Dioscoréacées", cat: "vivrier", 
+    zones: ["Savanes Guinéennes", "Forêts Bimodales"], 
     cycle: "8-12 mois", rendement: "10-25 t/ha",
-    description: "Tubercule noble, tres prise dans le Nord et l'Ouest du Cameroun.",
-    economie: { prixMoyen: "300-500 FCFA/kg", marches: ["Garoua", "Bamenda", "Yaounde"], debouches: "Consommation directe, pile, frites", exportation: "Demande diaspora" },
-    itk: { preparation: "Buttes de 40-50 cm, fumure organique", semis: "Semenceaux 200-300g, 1mx1m", entretien: "Tuteurage, sarclages", protection: "Anthracnose, nematodes", recolte: "Arrachage manuel a maturite" },
+    description: "Tubercule noble, très prisé dans le Nord et l'Ouest du Cameroun.",
+    economie: { prixMoyen: "300-500 FCFA/kg", marches: ["Garoua", "Bamenda", "Yaoundé"], debouches: "Consommation directe, pilé, frites", exportation: "Demande diaspora" },
+    itk: { preparation: "Buttes de 40-50 cm, fumure organique", semis: "Semenceaux 200-300g, 1mx1m", entretien: "Tuteurage, sarclages", protection: "Anthracnose, nématodes", recolte: "Arrachage manuel à maturité" },
     specificites: ["Sols profonds et meubles", "Tuteurage obligatoire", "Conservation 2-3 mois possible"]
   },
   { 
-    name: "Haricot", famille: "Fabacees", cat: "vivrier", 
-    zones: ["Hauts Plateaux", "Savanes Guineennes", "Soudano-Sahelienne"], 
+    name: "Haricot", famille: "Fabacées", cat: "vivrier", 
+    zones: ["Hauts Plateaux", "Savanes Guinéennes", "Soudano-Sahélienne"], 
     cycle: "70-90 jours", rendement: "0.8-1.5 t/ha",
-    description: "Legumineuse a grains, source majeure de proteines vegetales.",
-    economie: { prixMoyen: "600-900 FCFA/kg", marches: ["Bafoussam", "Foumban", "Maroua"], debouches: "Consommation directe, conserverie", exportation: "Marche sous-regional" },
-    itk: { preparation: "Labour leger, planches", semis: "En ligne 40x20 cm, 2 graines/poquet", entretien: "Sarclages, pas d'azote", protection: "Anthracnose, bruches", recolte: "Recolte gousses seches" },
-    specificites: ["Fixation azote atmospherique", "Sensible humidite excessive", "Stockage avec insecticide"]
+    description: "Légumineuse à grains, source majeure de protéines végétales.",
+    economie: { prixMoyen: "600-900 FCFA/kg", marches: ["Bafoussam", "Foumban", "Maroua"], debouches: "Consommation directe, conserverie", exportation: "Marché sous-régional" },
+    itk: { preparation: "Labour léger, planches", semis: "En ligne 40x20 cm, 2 graines/poquet", entretien: "Sarclages, pas d'azote", protection: "Anthracnose, bruches", recolte: "Récolte gousses sèches" },
+    specificites: ["Fixation azote atmosphérique", "Sensible humidité excessive", "Stockage avec insecticide"]
   },
   { 
-    name: "Sorgho", famille: "Poacees", cat: "vivrier", 
-    zones: ["Soudano-Sahelienne", "Savanes Guineennes"], 
+    name: "Sorgho", famille: "Poacées", cat: "vivrier", 
+    zones: ["Soudano-Sahélienne", "Savanes Guinéennes"], 
     cycle: "90-150 jours", rendement: "1-3 t/ha",
-    description: "Cereale rustique du Nord, tolerante a la secheresse.",
-    economie: { prixMoyen: "150-200 FCFA/kg", marches: ["Maroua", "Garoua", "Kousseri"], debouches: "Alimentation, bouillie, biere locale (bil-bil)", exportation: "Local" },
-    itk: { preparation: "Labour leger, semis direct", semis: "A la volee ou en ligne 60x20 cm", entretien: "1-2 sarclages", protection: "Striga, mineuse des tiges", recolte: "Coupe des panicules a maturite" },
-    specificites: ["Tres tolerant secheresse", "Adapte sols pauvres", "Base alimentation Grand Nord"]
+    description: "Céréale rustique du Nord, tolérante à la sécheresse.",
+    economie: { prixMoyen: "150-200 FCFA/kg", marches: ["Maroua", "Garoua", "Kousseri"], debouches: "Alimentation, bouillie, bière locale (bil-bil)", exportation: "Local" },
+    itk: { preparation: "Labour léger, semis direct", semis: "À la volée ou en ligne 60x20 cm", entretien: "1-2 sarclages", protection: "Striga, mineuse des tiges", recolte: "Coupe des panicules à maturité" },
+    specificites: ["Très tolérant sécheresse", "Adapté sols pauvres", "Base alimentation Grand Nord"]
   },
   { 
-    name: "Mil", famille: "Poacees", cat: "vivrier", 
-    zones: ["Soudano-Sahelienne"], 
+    name: "Mil", famille: "Poacées", cat: "vivrier", 
+    zones: ["Soudano-Sahélienne"], 
     cycle: "75-120 jours", rendement: "0.5-1.5 t/ha",
-    description: "Cereale traditionnelle de l'Extreme-Nord, tres rustique.",
-    economie: { prixMoyen: "180-250 FCFA/kg", marches: ["Maroua", "Kousseri", "Mokolo"], debouches: "Bouillie, couscous, biere", exportation: "Local" },
-    itk: { preparation: "Semis direct apres premiere pluie", semis: "A la volee ou poquets 50x50 cm", entretien: "Sarclage-demariage", protection: "Oiseaux, mildiou", recolte: "Coupe chandelles" },
-    specificites: ["Le plus tolerant a la secheresse", "Sols sableux", "Culture de subsistance"]
+    description: "Céréale traditionnelle de l'Extrême-Nord, très rustique.",
+    economie: { prixMoyen: "180-250 FCFA/kg", marches: ["Maroua", "Kousseri", "Mokolo"], debouches: "Bouillie, couscous, bière", exportation: "Local" },
+    itk: { preparation: "Semis direct après première pluie", semis: "À la volée ou poquets 50x50 cm", entretien: "Sarclage-démariage", protection: "Oiseaux, mildiou", recolte: "Coupe chandelles" },
+    specificites: ["Le plus tolérant à la sécheresse", "Sols sableux", "Culture de subsistance"]
   },
   { 
-    name: "Riz", famille: "Poacees", cat: "vivrier", 
-    zones: ["Forets Monomodales", "Savanes Guineennes", "Soudano-Sahelienne"], 
+    name: "Riz", famille: "Poacées", cat: "vivrier", 
+    zones: ["Forêts Monomodales", "Savanes Guinéennes", "Soudano-Sahélienne"], 
     cycle: "120-150 jours", rendement: "2-5 t/ha",
-    description: "Cereale en forte demande, cultivee en pluvial et irrigue.",
-    economie: { prixMoyen: "350-500 FCFA/kg", marches: ["Yaounde", "Douala", "Garoua"], debouches: "Consommation directe", exportation: "Forte importation a substituer" },
-    itk: { preparation: "Planage, amenagement hydraulique (irrigue)", semis: "Pepiniere puis repiquage ou semis direct", entretien: "Desherbage, gestion eau", protection: "Pyriculariose, foreurs", recolte: "Moisson a maturite, battage" },
-    specificites: ["Irrigue plus productif que pluvial", "Forte demande nationale", "Politique d'autosuffisance"]
+    description: "Céréale en forte demande, cultivée en pluvial et irrigué.",
+    economie: { prixMoyen: "350-500 FCFA/kg", marches: ["Yaoundé", "Douala", "Garoua"], debouches: "Consommation directe", exportation: "Forte importation à substituer" },
+    itk: { preparation: "Planage, aménagement hydraulique (irrigué)", semis: "Pépinière puis repiquage ou semis direct", entretien: "Désherbage, gestion eau", protection: "Pyriculariose, foreurs", recolte: "Moisson à maturité, battage" },
+    specificites: ["Irrigué plus productif que pluvial", "Forte demande nationale", "Politique d'autosuffisance"]
   },
   // ==================== MARAICHAGE ====================
   { 
-    name: "Tomate", famille: "Solanacees", cat: "maraicher", 
+    name: "Tomate", famille: "Solanacées", cat: "maraicher", 
     zones: ["Toutes zones"], 
     cycle: "90-120 jours", rendement: "20-40 t/ha",
-    description: "Legume-fruit le plus cultive au Cameroun, base de la cuisine locale.",
-    economie: { prixMoyen: "200-500 FCFA/kg", marches: ["Tous marches urbains"], debouches: "Frais, concentre", exportation: "Transformation" },
-    itk: { preparation: "Pepiniere 3 semaines, planches surelevees", semis: "Repiquage 50x40 cm, tuteurage", entretien: "Ebourgeonnage, irrigation", protection: "Mildiou, Tuta absoluta", recolte: "Echelonnee tous les 3-4 jours" },
-    specificites: ["Tres sensible maladies fongiques", "Goutte-a-goutte ideal", "Prix tres volatil"]
+    description: "Légume-fruit le plus cultivé au Cameroun, base de la cuisine locale.",
+    economie: { prixMoyen: "200-500 FCFA/kg", marches: ["Tous marchés urbains"], debouches: "Frais, concentré", exportation: "Transformation" },
+    itk: { preparation: "Pépinière 3 semaines, planches surélevées", semis: "Repiquage 50x40 cm, tuteurage", entretien: "Ébourgeonnage, irrigation", protection: "Mildiou, Tuta absoluta", recolte: "Échelonnée tous les 3-4 jours" },
+    specificites: ["Très sensible maladies fongiques", "Goutte-à-goutte idéal", "Prix très volatil"]
   },
   { 
-    name: "Piment", famille: "Solanacees", cat: "maraicher", 
+    name: "Piment", famille: "Solanacées", cat: "maraicher", 
     zones: ["Toutes zones"], 
     cycle: "90-150 jours", rendement: "5-15 t/ha",
     description: "Condiment incontournable de la cuisine camerounaise.",
-    economie: { prixMoyen: "500-1500 FCFA/kg", marches: ["Tous marches"], debouches: "Frais, seche, poudre", exportation: "Demande regionale" },
-    itk: { preparation: "Pepiniere, planches drainees", semis: "Repiquage 50x40 cm", entretien: "Sarclages, tuteurage", protection: "Anthracnose, pucerons", recolte: "Cueillette echelonnee" },
-    specificites: ["Plusieurs varietes locales", "Sechage au soleil", "Bonne conservation"]
+    economie: { prixMoyen: "500-1500 FCFA/kg", marches: ["Tous marchés"], debouches: "Frais, séché, poudre", exportation: "Demande régionale" },
+    itk: { preparation: "Pépinière, planches drainées", semis: "Repiquage 50x40 cm", entretien: "Sarclages, tuteurage", protection: "Anthracnose, pucerons", recolte: "Cueillette échelonnée" },
+    specificites: ["Plusieurs variétés locales", "Séchage au soleil", "Bonne conservation"]
   },
   { 
-    name: "Oignon", famille: "Alliacees", cat: "maraicher", 
-    zones: ["Soudano-Sahelienne", "Hauts Plateaux"], 
+    name: "Oignon", famille: "Alliacées", cat: "maraicher", 
+    zones: ["Soudano-Sahélienne", "Hauts Plateaux"], 
     cycle: "120-150 jours", rendement: "15-30 t/ha",
-    description: "Legume bulbe tres demande, production concentree au Nord.",
-    economie: { prixMoyen: "300-600 FCFA/kg", marches: ["Maroua", "Garoua", "Yaounde"], debouches: "Frais, seche", exportation: "Tchad, RCA, Gabon" },
-    itk: { preparation: "Pepiniere, planches bien nivelees", semis: "Repiquage 15x10 cm", entretien: "Irrigation reguliere, desherbage", protection: "Thrips, mildiou", recolte: "Arrachage a verse des feuilles" },
-    specificites: ["Saison seche ideale", "Stockage 3-6 mois", "Forte demande nationale"]
+    description: "Légume bulbe très demandé, production concentrée au Nord.",
+    economie: { prixMoyen: "300-600 FCFA/kg", marches: ["Maroua", "Garoua", "Yaoundé"], debouches: "Frais, séché", exportation: "Tchad, RCA, Gabon" },
+    itk: { preparation: "Pépinière, planches bien nivelées", semis: "Repiquage 15x10 cm", entretien: "Irrigation régulière, désherbage", protection: "Thrips, mildiou", recolte: "Arrachage à verse des feuilles" },
+    specificites: ["Saison sèche idéale", "Stockage 3-6 mois", "Forte demande nationale"]
   },
   { 
-    name: "Chou", famille: "Brassicacees", cat: "maraicher", 
-    zones: ["Hauts Plateaux", "Forets Bimodales"], 
+    name: "Chou", famille: "Brassicacées", cat: "maraicher", 
+    zones: ["Hauts Plateaux", "Forêts Bimodales"], 
     cycle: "90-120 jours", rendement: "25-40 t/ha",
-    description: "Legume feuille tres populaire dans l'Ouest et les grandes villes.",
-    economie: { prixMoyen: "150-300 FCFA/kg", marches: ["Bafoussam", "Yaounde", "Douala"], debouches: "Frais", exportation: "Local" },
-    itk: { preparation: "Pepiniere, planches fumees", semis: "Repiquage 60x50 cm", entretien: "Arrosages, buttage", protection: "Chenilles, pucerons", recolte: "Coupe pomme ferme" },
-    specificites: ["Prefere climat frais", "Ouest = zone ideale", "Sensible chaleur"]
+    description: "Légume feuille très populaire dans l'Ouest et les grandes villes.",
+    economie: { prixMoyen: "150-300 FCFA/kg", marches: ["Bafoussam", "Yaoundé", "Douala"], debouches: "Frais", exportation: "Local" },
+    itk: { preparation: "Pépinière, planches fumées", semis: "Repiquage 60x50 cm", entretien: "Arrosages, buttage", protection: "Chenilles, pucerons", recolte: "Coupe pomme ferme" },
+    specificites: ["Préfère climat frais", "Ouest = zone idéale", "Sensible chaleur"]
   },
   { 
-    name: "Carotte", famille: "Apiacees", cat: "maraicher", 
+    name: "Carotte", famille: "Apiacées", cat: "maraicher", 
     zones: ["Hauts Plateaux"], 
     cycle: "90-120 jours", rendement: "20-35 t/ha",
-    description: "Legume racine cultive principalement dans l'Ouest.",
-    economie: { prixMoyen: "300-500 FCFA/kg", marches: ["Bafoussam", "Yaounde", "Douala"], debouches: "Frais, jus", exportation: "Local" },
-    itk: { preparation: "Sol meuble profond, planches", semis: "Semis direct en ligne", entretien: "Eclaircissage, desherbage", protection: "Mouche de la carotte", recolte: "Arrachage a maturite" },
+    description: "Légume racine cultivé principalement dans l'Ouest.",
+    economie: { prixMoyen: "300-500 FCFA/kg", marches: ["Bafoussam", "Yaoundé", "Douala"], debouches: "Frais, jus", exportation: "Local" },
+    itk: { preparation: "Sol meuble profond, planches", semis: "Semis direct en ligne", entretien: "Éclaircissage, désherbage", protection: "Mouche de la carotte", recolte: "Arrachage à maturité" },
     specificites: ["Sol sans cailloux", "Climat frais", "Demande urbaine croissante"]
   },
   { 
-    name: "Gombo", famille: "Malvacees", cat: "maraicher", 
+    name: "Gombo", famille: "Malvacées", cat: "maraicher", 
     zones: ["Toutes zones"], 
     cycle: "60-90 jours", rendement: "8-15 t/ha",
-    description: "Legume fruit mucilagineux, ingredient cle des sauces.",
-    economie: { prixMoyen: "400-700 FCFA/kg", marches: ["Tous marches"], debouches: "Frais, seche", exportation: "Regional" },
+    description: "Légume fruit mucilagineux, ingrédient clé des sauces.",
+    economie: { prixMoyen: "400-700 FCFA/kg", marches: ["Tous marchés"], debouches: "Frais, séché", exportation: "Régional" },
     itk: { preparation: "Labour, fumure organique", semis: "Poquets 60x40 cm", entretien: "Sarclages", protection: "Jassides, chenilles", recolte: "Cueillette tous les 2 jours" },
-    specificites: ["Croissance rapide", "Recolte frequente", "Sechage possible"]
+    specificites: ["Croissance rapide", "Récolte fréquente", "Séchage possible"]
   },
   { 
-    name: "Laitue", famille: "Asteracees", cat: "maraicher", 
-    zones: ["Hauts Plateaux", "Forets Bimodales"], 
+    name: "Laitue", famille: "Astéracées", cat: "maraicher", 
+    zones: ["Hauts Plateaux", "Forêts Bimodales"], 
     cycle: "45-60 jours", rendement: "15-25 t/ha",
-    description: "Salade verte prisee en milieu urbain.",
-    economie: { prixMoyen: "200-400 FCFA/pied", marches: ["Yaounde", "Douala", "Bafoussam"], debouches: "Frais, restauration", exportation: "Local" },
-    itk: { preparation: "Pepiniere courte, planches ombragees", semis: "Repiquage 25x25 cm", entretien: "Arrosages frequents", protection: "Pucerons, limaces", recolte: "Coupe pomme formee" },
-    specificites: ["Cycle tres court", "Demande hotels/restaurants", "Sensible chaleur"]
+    description: "Salade verte prisée en milieu urbain.",
+    economie: { prixMoyen: "200-400 FCFA/pied", marches: ["Yaoundé", "Douala", "Bafoussam"], debouches: "Frais, restauration", exportation: "Local" },
+    itk: { preparation: "Pépinière courte, planches ombragées", semis: "Repiquage 25x25 cm", entretien: "Arrosages fréquents", protection: "Pucerons, limaces", recolte: "Coupe pomme formée" },
+    specificites: ["Cycle très court", "Demande hôtels/restaurants", "Sensible chaleur"]
   },
   { 
-    name: "Concombre", famille: "Cucurbitacees", cat: "maraicher", 
+    name: "Concombre", famille: "Cucurbitacées", cat: "maraicher", 
     zones: ["Toutes zones"], 
     cycle: "50-70 jours", rendement: "20-35 t/ha",
-    description: "Legume fruit rafraichissant, demande urbaine croissante.",
-    economie: { prixMoyen: "200-400 FCFA/kg", marches: ["Yaounde", "Douala"], debouches: "Frais, salade", exportation: "Local" },
-    itk: { preparation: "Poquets enrichis, paillage", semis: "3-4 graines par poquet, 1mx0.5m", entretien: "Palissage possible, irrigation", protection: "Oidium, pucerons", recolte: "Cueillette fruits jeunes" },
+    description: "Légume fruit rafraîchissant, demande urbaine croissante.",
+    economie: { prixMoyen: "200-400 FCFA/kg", marches: ["Yaoundé", "Douala"], debouches: "Frais, salade", exportation: "Local" },
+    itk: { preparation: "Poquets enrichis, paillage", semis: "3-4 graines par poquet, 1mx0.5m", entretien: "Palissage possible, irrigation", protection: "Oïdium, pucerons", recolte: "Cueillette fruits jeunes" },
     specificites: ["Croissance rapide", "Irrigation indispensable", "Tuteurage augmente rendement"]
   },
   { 
-    name: "Pastèque", famille: "Cucurbitacees", cat: "maraicher", 
-    zones: ["Soudano-Sahelienne", "Savanes Guineennes"], 
+    name: "Pastèque", famille: "Cucurbitacées", cat: "maraicher", 
+    zones: ["Soudano-Sahélienne", "Savanes Guinéennes"], 
     cycle: "80-100 jours", rendement: "25-40 t/ha",
-    description: "Fruit d'eau populaire en saison seche.",
-    economie: { prixMoyen: "100-200 FCFA/kg", marches: ["Maroua", "Garoua", "Yaounde"], debouches: "Frais", exportation: "Local" },
-    itk: { preparation: "Poquets espaces 2mx2m, fumure", semis: "3-4 graines par poquet", entretien: "Paillage, 1-2 sarclages", protection: "Anthracnose, pucerons", recolte: "Son mat au tapotement" },
-    specificites: ["Forte chaleur toleree", "Gros fruits = transport delicat", "Saison seche ideale"]
+    description: "Fruit d'eau populaire en saison sèche.",
+    economie: { prixMoyen: "100-200 FCFA/kg", marches: ["Maroua", "Garoua", "Yaoundé"], debouches: "Frais", exportation: "Local" },
+    itk: { preparation: "Poquets espacés 2mx2m, fumure", semis: "3-4 graines par poquet", entretien: "Paillage, 1-2 sarclages", protection: "Anthracnose, pucerons", recolte: "Son mat au tapotement" },
+    specificites: ["Forte chaleur tolérée", "Gros fruits = transport délicat", "Saison sèche idéale"]
   },
   { 
-    name: "Poivron", famille: "Solanacees", cat: "maraicher", 
-    zones: ["Hauts Plateaux", "Forets Bimodales"], 
+    name: "Poivron", famille: "Solanacées", cat: "maraicher", 
+    zones: ["Hauts Plateaux", "Forêts Bimodales"], 
     cycle: "90-120 jours", rendement: "15-25 t/ha",
     description: "Piment doux, demande croissante en milieu urbain.",
-    economie: { prixMoyen: "600-1000 FCFA/kg", marches: ["Yaounde", "Douala", "Bafoussam"], debouches: "Frais, restauration", exportation: "Local" },
-    itk: { preparation: "Pepiniere, planches paillees", semis: "Repiquage 50x40 cm", entretien: "Tuteurage, irrigation", protection: "Pucerons, acariens", recolte: "Cueillette fruits colores" },
-    specificites: ["Prix eleve", "Marche de niche", "Climat tempere prefere"]
+    economie: { prixMoyen: "600-1000 FCFA/kg", marches: ["Yaoundé", "Douala", "Bafoussam"], debouches: "Frais, restauration", exportation: "Local" },
+    itk: { preparation: "Pépinière, planches paillées", semis: "Repiquage 50x40 cm", entretien: "Tuteurage, irrigation", protection: "Pucerons, acariens", recolte: "Cueillette fruits colorés" },
+    specificites: ["Prix élevé", "Marché de niche", "Climat tempéré préféré"]
   },
   { 
-    name: "Aubergine", famille: "Solanacees", cat: "maraicher", 
+    name: "Aubergine", famille: "Solanacées", cat: "maraicher", 
     zones: ["Toutes zones"], 
     cycle: "90-120 jours", rendement: "20-35 t/ha",
-    description: "Legume fruit violet ou blanc, ingredient des sauces.",
-    economie: { prixMoyen: "200-400 FCFA/kg", marches: ["Tous marches"], debouches: "Frais", exportation: "Local" },
-    itk: { preparation: "Pepiniere, planches fumees", semis: "Repiquage 60x50 cm", entretien: "Tuteurage leger", protection: "Acariens, fletrissement", recolte: "Cueillette fruits brillants" },
-    specificites: ["Variete locale = petite ronde", "Assez rustique", "Production etalee"]
+    description: "Légume fruit violet ou blanc, ingrédient des sauces.",
+    economie: { prixMoyen: "200-400 FCFA/kg", marches: ["Tous marchés"], debouches: "Frais", exportation: "Local" },
+    itk: { preparation: "Pépinière, planches fumées", semis: "Repiquage 60x50 cm", entretien: "Tuteurage léger", protection: "Acariens, flétrissement", recolte: "Cueillette fruits brillants" },
+    specificites: ["Variété locale = petite ronde", "Assez rustique", "Production étalée"]
   },
   { 
-    name: "Morelle noire", famille: "Solanacees", cat: "maraicher", 
+    name: "Morelle noire", famille: "Solanacées", cat: "maraicher", 
     zones: ["Toutes zones"], 
     cycle: "45-60 jours", rendement: "5-10 t/ha",
-    description: "Legume feuille traditionnel (zom, ndole).",
-    economie: { prixMoyen: "300-600 FCFA/botte", marches: ["Tous marches"], debouches: "Frais", exportation: "Local" },
-    itk: { preparation: "Planches ombragees", semis: "Semis direct ou repiquage", entretien: "Arrosages frequents", protection: "Peu de ravageurs", recolte: "Cueillette feuilles" },
-    specificites: ["Tres populaire", "Cycle court", "Culture facile"]
+    description: "Légume feuille traditionnel (zom, ndolè).",
+    economie: { prixMoyen: "300-600 FCFA/botte", marches: ["Tous marchés"], debouches: "Frais", exportation: "Local" },
+    itk: { preparation: "Planches ombragées", semis: "Semis direct ou repiquage", entretien: "Arrosages fréquents", protection: "Peu de ravageurs", recolte: "Cueillette feuilles" },
+    specificites: ["Très populaire", "Cycle court", "Culture facile"]
   },
 
   // ==================== CULTURES DE RENTE ====================
   { 
-    name: "Cacao", famille: "Malvacees", cat: "rente", 
-    zones: ["Forets Bimodales", "Forets Monomodales"], 
-    cycle: "3-5 ans (entree prod.)", rendement: "400-800 kg/ha",
-    description: "Culture d'exportation majeure, pilier de l'economie rurale du Sud.",
-    economie: { prixMoyen: "1200-1800 FCFA/kg", marches: ["Yaounde", "Douala"], debouches: "Export feves, transformation locale", exportation: "Europe, Asie - 5e producteur mondial" },
-    itk: { preparation: "Defrichement partiel, ombrage provisoire", semis: "Pepiniere 6 mois, plantation 3mx3m", entretien: "Taille, desherbage, ombrage", protection: "Pourriture brune, mirides, swollen shoot", recolte: "Cabossage, fermentation 6 jours, sechage" },
-    specificites: ["Ombrage obligatoire jeunes plants", "Certification qualite = premium", "Renouvellement vergers vieillissants"]
+    name: "Cacao", famille: "Malvacées", cat: "rente", 
+    zones: ["Forêts Bimodales", "Forêts Monomodales"], 
+    cycle: "3-5 ans (entrée prod.)", rendement: "400-800 kg/ha",
+    description: "Culture d'exportation majeure, pilier de l'économie rurale du Sud.",
+    economie: { prixMoyen: "1200-1800 FCFA/kg", marches: ["Yaoundé", "Douala"], debouches: "Export fèves, transformation locale", exportation: "Europe, Asie - 5e producteur mondial" },
+    itk: { preparation: "Défrichement partiel, ombrage provisoire", semis: "Pépinière 6 mois, plantation 3mx3m", entretien: "Taille, désherbage, ombrage", protection: "Pourriture brune, mirides, swollen shoot", recolte: "Cabossage, fermentation 6 jours, séchage" },
+    specificites: ["Ombrage obligatoire jeunes plants", "Certification qualité = premium", "Renouvellement vergers vieillissants"]
   },
   { 
-    name: "Cafe Arabica", famille: "Rubiacees", cat: "rente", 
+    name: "Café Arabica", famille: "Rubiacées", cat: "rente", 
     zones: ["Hauts Plateaux"], 
-    cycle: "3-4 ans (entree prod.)", rendement: "500-1500 kg/ha",
-    description: "Cafe d'altitude de l'Ouest, qualite reconnue.",
-    economie: { prixMoyen: "1500-2500 FCFA/kg", marches: ["Bafoussam", "Dschang"], debouches: "Export, torrefaction locale", exportation: "Europe, marche specialty" },
-    itk: { preparation: "Trouaison, ombrage leger", semis: "Pepiniere 1 an, plantation 2.5mx2.5m", entretien: "Taille, egourmandage, paillage", protection: "Scolytes, rouille", recolte: "Cueillette selective cerises mures" },
-    specificites: ["Altitude >1000m", "Qualite = prix premium", "Main d'oeuvre intensive recolte"]
+    cycle: "3-4 ans (entrée prod.)", rendement: "500-1500 kg/ha",
+    description: "Café d'altitude de l'Ouest, qualité reconnue.",
+    economie: { prixMoyen: "1500-2500 FCFA/kg", marches: ["Bafoussam", "Dschang"], debouches: "Export, torréfaction locale", exportation: "Europe, marché specialty" },
+    itk: { preparation: "Trouaison, ombrage léger", semis: "Pépinière 1 an, plantation 2.5mx2.5m", entretien: "Taille, égourmandage, paillage", protection: "Scolytes, rouille", recolte: "Cueillette sélective cerises mûres" },
+    specificites: ["Altitude >1000m", "Qualité = prix premium", "Main-d'œuvre intensive récolte"]
   },
   { 
-    name: "Cafe Robusta", famille: "Rubiacees", cat: "rente", 
-    zones: ["Forets Bimodales", "Forets Monomodales"], 
-    cycle: "2-3 ans (entree prod.)", rendement: "800-2000 kg/ha",
-    description: "Cafe de basse altitude, plus rustique que l'Arabica.",
-    economie: { prixMoyen: "800-1200 FCFA/kg", marches: ["Yaounde", "Douala"], debouches: "Export, instant coffee", exportation: "Marche mondial" },
-    itk: { preparation: "Defrichement, trouaison", semis: "Boutures ou graines, 3mx3m", entretien: "Recepage, egourmandage", protection: "Scolytes, trachéomycose", recolte: "Cueillette ou gaulage" },
-    specificites: ["Plus productif qu'Arabica", "Tolerant basse altitude", "Prix inferieur"]
+    name: "Café Robusta", famille: "Rubiacées", cat: "rente", 
+    zones: ["Forêts Bimodales", "Forêts Monomodales"], 
+    cycle: "2-3 ans (entrée prod.)", rendement: "800-2000 kg/ha",
+    description: "Café de basse altitude, plus rustique que l'Arabica.",
+    economie: { prixMoyen: "800-1200 FCFA/kg", marches: ["Yaoundé", "Douala"], debouches: "Export, instant coffee", exportation: "Marché mondial" },
+    itk: { preparation: "Défrichement, trouaison", semis: "Boutures ou graines, 3mx3m", entretien: "Recépage, égourmandage", protection: "Scolytes, trachéomycose", recolte: "Cueillette ou gaulage" },
+    specificites: ["Plus productif qu'Arabica", "Tolérant basse altitude", "Prix inférieur"]
   },
   { 
-    name: "Palmier a huile", famille: "Arecacees", cat: "rente", 
-    zones: ["Forets Bimodales", "Forets Monomodales"], 
-    cycle: "3-4 ans (entree prod.)", rendement: "15-25 t regimes/ha",
-    description: "Oleagineux majeur, huile rouge traditionnelle et industrielle.",
-    economie: { prixMoyen: "60-100 FCFA/kg regimes", marches: ["Douala", "Kribi", "Edea"], debouches: "Huile rouge, huile raffinee, savonnerie", exportation: "Deficit national = importation" },
-    itk: { preparation: "Defrichement, piquetage 9mx9m", semis: "Plants selectionnes de pepiniere agreee", entretien: "Fauchage, elagage, fertilisation", protection: "Fusariose, rats", recolte: "Coupe regimes murs (oranges)" },
-    specificites: ["Culture perenne 25-30 ans", "Varietes ameliorees = meilleur rendement", "Forte demande nationale"]
+    name: "Palmier à huile", famille: "Arécacées", cat: "rente", 
+    zones: ["Forêts Bimodales", "Forêts Monomodales"], 
+    cycle: "3-4 ans (entrée prod.)", rendement: "15-25 t régimes/ha",
+    description: "Oléagineux majeur, huile rouge traditionnelle et industrielle.",
+    economie: { prixMoyen: "60-100 FCFA/kg régimes", marches: ["Douala", "Kribi", "Édéa"], debouches: "Huile rouge, huile raffinée, savonnerie", exportation: "Déficit national = importation" },
+    itk: { preparation: "Défrichement, piquetage 9mx9m", semis: "Plants sélectionnés de pépinière agréée", entretien: "Fauchage, élagage, fertilisation", protection: "Fusariose, rats", recolte: "Coupe régimes mûrs (oranges)" },
+    specificites: ["Culture pérenne 25-30 ans", "Variétés améliorées = meilleur rendement", "Forte demande nationale"]
   },
   { 
-    name: "Hevea", famille: "Euphorbiacees", cat: "rente", 
-    zones: ["Forets Monomodales", "Forets Bimodales"], 
-    cycle: "6-7 ans (entree prod.)", rendement: "1.5-2.5 t caoutchouc/ha",
-    description: "Arbre a latex, base de l'industrie du caoutchouc.",
+    name: "Hévéa", famille: "Euphorbiacées", cat: "rente", 
+    zones: ["Forêts Monomodales", "Forêts Bimodales"], 
+    cycle: "6-7 ans (entrée prod.)", rendement: "1.5-2.5 t caoutchouc/ha",
+    description: "Arbre à latex, base de l'industrie du caoutchouc.",
     economie: { prixMoyen: "400-700 FCFA/kg latex", marches: ["Douala"], debouches: "Export latex, transformation locale", exportation: "Asie, Europe" },
-    itk: { preparation: "Defrichement, lignes a 6mx3m", semis: "Plants greffes de pepiniere", entretien: "Desherbage, fertilisation", protection: "Fomes, phytophtora", recolte: "Saignee quotidienne des panneaux" },
-    specificites: ["Saigneur = metier specialise", "Culture industrielle surtout", "Cycle tres long"]
+    itk: { preparation: "Défrichement, lignes à 6mx3m", semis: "Plants greffés de pépinière", entretien: "Désherbage, fertilisation", protection: "Fomes, phytophtora", recolte: "Saignée quotidienne des panneaux" },
+    specificites: ["Saigneur = métier spécialisé", "Culture industrielle surtout", "Cycle très long"]
   },
   { 
-    name: "Coton", famille: "Malvacees", cat: "rente", 
-    zones: ["Soudano-Sahelienne", "Savanes Guineennes"], 
+    name: "Coton", famille: "Malvacées", cat: "rente", 
+    zones: ["Soudano-Sahélienne", "Savanes Guinéennes"], 
     cycle: "150-180 jours", rendement: "1-2 t/ha",
     description: "Culture de rente du Grand Nord, fibre textile.",
     economie: { prixMoyen: "250-300 FCFA/kg", marches: ["SODECOTON"], debouches: "Fibre textile, huile, tourteaux", exportation: "Fibre vers Asie" },
-    itk: { preparation: "Labour profond, fumure NPK", semis: "Semis en ligne apres premieres pluies", entretien: "Sarclages, ecimage", protection: "Chenilles carpophages (6-8 traitements)", recolte: "Recolte manuelle capsules ouvertes" },
-    specificites: ["Culture encadree SODECOTON", "Intrants a credit", "Forte pression phytosanitaire"]
+    itk: { preparation: "Labour profond, fumure NPK", semis: "Semis en ligne après premières pluies", entretien: "Sarclages, écimage", protection: "Chenilles carpophages (6-8 traitements)", recolte: "Récolte manuelle capsules ouvertes" },
+    specificites: ["Culture encadrée SODECOTON", "Intrants à crédit", "Forte pression phytosanitaire"]
   },
   // ==================== ARBORICULTURE ====================
   { 
-    name: "Avocat", famille: "Lauracees", cat: "fruitier", 
-    zones: ["Hauts Plateaux", "Forets Bimodales"], 
-    cycle: "4-6 ans (entree prod.)", rendement: "8-15 t/ha",
-    description: "Fruit oleagineux en forte demande locale et export.",
-    economie: { prixMoyen: "500-1000 FCFA/kg", marches: ["Bafoussam", "Yaounde", "Douala"], debouches: "Frais, huile, export", exportation: "Europe (Hass)" },
-    itk: { preparation: "Trouaison 60x60x60 cm, fumure fond", semis: "Plants greffes, 8mx8m", entretien: "Taille formation, paillage", protection: "Anthracnose, phytophthora", recolte: "Cueillette fruits murs" },
-    specificites: ["Variete Hass = export", "Altitude 1000-2000m ideale", "Marche en expansion"]
+    name: "Avocat", famille: "Lauracées", cat: "fruitier", 
+    zones: ["Hauts Plateaux", "Forêts Bimodales"], 
+    cycle: "4-6 ans (entrée prod.)", rendement: "8-15 t/ha",
+    description: "Fruit oléagineux en forte demande locale et export.",
+    economie: { prixMoyen: "500-1000 FCFA/kg", marches: ["Bafoussam", "Yaoundé", "Douala"], debouches: "Frais, huile, export", exportation: "Europe (Hass)" },
+    itk: { preparation: "Trouaison 60x60x60 cm, fumure fond", semis: "Plants greffés, 8mx8m", entretien: "Taille formation, paillage", protection: "Anthracnose, phytophthora", recolte: "Cueillette fruits mûrs" },
+    specificites: ["Variété Hass = export", "Altitude 1000-2000m idéale", "Marché en expansion"]
   },
   { 
-    name: "Mangue", famille: "Anacardiacees", cat: "fruitier", 
-    zones: ["Soudano-Sahelienne", "Savanes Guineennes"], 
-    cycle: "4-5 ans (entree prod.)", rendement: "10-20 t/ha",
+    name: "Mangue", famille: "Anacardiacées", cat: "fruitier", 
+    zones: ["Soudano-Sahélienne", "Savanes Guinéennes"], 
+    cycle: "4-5 ans (entrée prod.)", rendement: "10-20 t/ha",
     description: "Fruit tropical majeur du Nord Cameroun.",
-    economie: { prixMoyen: "200-400 FCFA/kg", marches: ["Garoua", "Maroua", "Yaounde"], debouches: "Frais, sechee, jus", exportation: "Potentiel sous-exploite" },
-    itk: { preparation: "Trouaison, plantation saison pluies", semis: "Plants greffes (varietes ameliorees)", entretien: "Taille, desherbage cuvette", protection: "Mouche des fruits, anthracnose", recolte: "Cueillette manuelle" },
-    specificites: ["Saison courte = glut de production", "Sechage solaire = valeur ajoutee", "Varietes Kent/Amelie = export"]
+    economie: { prixMoyen: "200-400 FCFA/kg", marches: ["Garoua", "Maroua", "Yaoundé"], debouches: "Frais, séchée, jus", exportation: "Potentiel sous-exploité" },
+    itk: { preparation: "Trouaison, plantation saison pluies", semis: "Plants greffés (variétés améliorées)", entretien: "Taille, désherbage cuvette", protection: "Mouche des fruits, anthracnose", recolte: "Cueillette manuelle" },
+    specificites: ["Saison courte = glut de production", "Séchage solaire = valeur ajoutée", "Variétés Kent/Amélie = export"]
   },
   { 
-    name: "Papaye", famille: "Caricacees", cat: "fruitier", 
+    name: "Papaye", famille: "Caricacées", cat: "fruitier", 
     zones: ["Toutes zones"], 
-    cycle: "9-12 mois (entree prod.)", rendement: "30-60 t/ha",
-    description: "Fruit tropical a croissance rapide, tres productif.",
-    economie: { prixMoyen: "150-300 FCFA/kg", marches: ["Tous marches"], debouches: "Frais, papaine (latex)", exportation: "Local principalement" },
-    itk: { preparation: "Sol bien draine, trous 40x40x40", semis: "Graines ou plants, 2.5mx2.5m", entretien: "Fertilisation reguliere, irrigation", protection: "Viroses (PRSV), cochenilles", recolte: "Cueillette fruits virant jaune" },
-    specificites: ["Entree production rapide", "Sensible froid et exces eau", "Duree vie 3-4 ans"]
+    cycle: "9-12 mois (entrée prod.)", rendement: "30-60 t/ha",
+    description: "Fruit tropical à croissance rapide, très productif.",
+    economie: { prixMoyen: "150-300 FCFA/kg", marches: ["Tous marchés"], debouches: "Frais, papaïne (latex)", exportation: "Local principalement" },
+    itk: { preparation: "Sol bien drainé, trous 40x40x40", semis: "Graines ou plants, 2.5mx2.5m", entretien: "Fertilisation régulière, irrigation", protection: "Viroses (PRSV), cochenilles", recolte: "Cueillette fruits virant jaune" },
+    specificites: ["Entrée production rapide", "Sensible froid et excès eau", "Durée vie 3-4 ans"]
   },
   { 
-    name: "Agrumes", famille: "Rutacees", cat: "fruitier", 
+    name: "Agrumes", famille: "Rutacées", cat: "fruitier", 
     zones: ["Toutes zones"], 
-    cycle: "3-5 ans (entree prod.)", rendement: "15-30 t/ha",
+    cycle: "3-5 ans (entrée prod.)", rendement: "15-30 t/ha",
     description: "Oranges, mandarines, citrons - demande nationale forte.",
-    economie: { prixMoyen: "300-600 FCFA/kg", marches: ["Tous marches"], debouches: "Frais, jus", exportation: "Local" },
-    itk: { preparation: "Trouaison 60x60x60, drainage", semis: "Plants greffes sur porte-greffe adapte", entretien: "Taille, fertilisation, irrigation", protection: "Greening, cochenilles, mouche", recolte: "Cueillette fruits colores" },
-    specificites: ["Porte-greffe = cle reussite", "Irrigation saison seche", "Vergers en expansion"]
+    economie: { prixMoyen: "300-600 FCFA/kg", marches: ["Tous marchés"], debouches: "Frais, jus", exportation: "Local" },
+    itk: { preparation: "Trouaison 60x60x60, drainage", semis: "Plants greffés sur porte-greffe adapté", entretien: "Taille, fertilisation, irrigation", protection: "Greening, cochenilles, mouche", recolte: "Cueillette fruits colorés" },
+    specificites: ["Porte-greffe = clé réussite", "Irrigation saison sèche", "Vergers en expansion"]
   },
   { 
-    name: "Ananas", famille: "Bromeliacees", cat: "fruitier", 
-    zones: ["Forets Monomodales", "Forets Bimodales"], 
+    name: "Ananas", famille: "Broméliacées", cat: "fruitier", 
+    zones: ["Forêts Monomodales", "Forêts Bimodales"], 
     cycle: "14-18 mois", rendement: "40-60 t/ha",
     description: "Fruit export majeur, production industrielle et paysanne.",
-    economie: { prixMoyen: "200-400 FCFA/kg", marches: ["Douala", "Yaounde"], debouches: "Frais, jus, conserve, export", exportation: "Europe - produit phare" },
-    itk: { preparation: "Labour profond, billons", semis: "Rejets ou couronnes, densite 50000/ha", entretien: "Desherbage, TIF (induction florale)", protection: "Symphyles, cochenilles", recolte: "Cueillette fruit colore a la base" },
-    specificites: ["Traitement induction florale", "Main d'oeuvre intensive", "Certification GlobalGAP = export"]
+    economie: { prixMoyen: "200-400 FCFA/kg", marches: ["Douala", "Yaoundé"], debouches: "Frais, jus, conserve, export", exportation: "Europe - produit phare" },
+    itk: { preparation: "Labour profond, billons", semis: "Rejets ou couronnes, densité 50000/ha", entretien: "Désherbage, TIF (induction florale)", protection: "Symphyles, cochenilles", recolte: "Cueillette fruit coloré à la base" },
+    specificites: ["Traitement induction florale", "Main-d'œuvre intensive", "Certification GlobalGAP = export"]
   },
   { 
-    name: "Banane dessert", famille: "Musacees", cat: "fruitier", 
-    zones: ["Forets Monomodales", "Forets Bimodales"], 
+    name: "Banane dessert", famille: "Musacées", cat: "fruitier", 
+    zones: ["Forêts Monomodales", "Forêts Bimodales"], 
     cycle: "9-12 mois", rendement: "30-50 t/ha",
     description: "Fruit d'exportation majeur, plantations industrielles.",
-    economie: { prixMoyen: "200-350 FCFA/kg", marches: ["Douala", "Export"], debouches: "Export frais, marche local", exportation: "Europe - 1er produit agricole export" },
-    itk: { preparation: "Defrichement, drainage, trouaison", semis: "Vitroplants ou rejets, 1600-2000/ha", entretien: "Effeuillage, haubanage, gainage", protection: "Cercosporiose (traitements aeriens)", recolte: "Coupe regimes verts, murisseries" },
-    specificites: ["Culture industrielle surtout", "Certification exigeante", "Chaine du froid indispensable"]
+    economie: { prixMoyen: "200-350 FCFA/kg", marches: ["Douala", "Export"], debouches: "Export frais, marché local", exportation: "Europe - 1er produit agricole export" },
+    itk: { preparation: "Défrichement, drainage, trouaison", semis: "Vitroplants ou rejets, 1600-2000/ha", entretien: "Effeuillage, haubanage, gainage", protection: "Cercosporiose (traitements aériens)", recolte: "Coupe régimes verts, mûrisseries" },
+    specificites: ["Culture industrielle surtout", "Certification exigeante", "Chaîne du froid indispensable"]
   },
   { 
-    name: "Safou", famille: "Burseracees", cat: "fruitier", 
-    zones: ["Forets Bimodales", "Forets Monomodales"], 
-    cycle: "5-7 ans (entree prod.)", rendement: "50-150 kg/arbre",
-    description: "Fruit oleagineux traditionnel, tres prise localement.",
-    economie: { prixMoyen: "500-1000 FCFA/kg", marches: ["Yaounde", "Douala", "Ebolowa"], debouches: "Frais (bouilli/grille)", exportation: "Diaspora (demande forte)" },
-    itk: { preparation: "Trouaison, ombrage initial", semis: "Semis direct ou plants, 10mx10m", entretien: "Peu exigeant une fois etabli", protection: "Peu de ravageurs", recolte: "Cueillette ou ramassage" },
-    specificites: ["Arbre forestier traditionnel", "Saisonnalite courte (2-3 mois)", "Potentiel export diaspora"]
+    name: "Safou", famille: "Burséracées", cat: "fruitier", 
+    zones: ["Forêts Bimodales", "Forêts Monomodales"], 
+    cycle: "5-7 ans (entrée prod.)", rendement: "50-150 kg/arbre",
+    description: "Fruit oléagineux traditionnel, très prisé localement.",
+    economie: { prixMoyen: "500-1000 FCFA/kg", marches: ["Yaoundé", "Douala", "Ebolowa"], debouches: "Frais (bouilli/grillé)", exportation: "Diaspora (demande forte)" },
+    itk: { preparation: "Trouaison, ombrage initial", semis: "Semis direct ou plants, 10mx10m", entretien: "Peu exigeant une fois établi", protection: "Peu de ravageurs", recolte: "Cueillette ou ramassage" },
+    specificites: ["Arbre forestier traditionnel", "Saisonnalité courte (2-3 mois)", "Potentiel export diaspora"]
   },
   { 
-    name: "Cola", famille: "Malvacees", cat: "fruitier", 
-    zones: ["Forets Bimodales", "Forets Monomodales"], 
-    cycle: "6-8 ans (entree prod.)", rendement: "200-500 kg/ha",
+    name: "Cola", famille: "Malvacées", cat: "fruitier", 
+    zones: ["Forêts Bimodales", "Forêts Monomodales"], 
+    cycle: "6-8 ans (entrée prod.)", rendement: "200-500 kg/ha",
     description: "Noix stimulante, valeur culturelle et commerciale.",
-    economie: { prixMoyen: "2000-4000 FCFA/kg", marches: ["Foumban", "Yaounde", "Nord"], debouches: "Consommation traditionnelle, ceremonies", exportation: "Nigeria, Niger, Mali" },
-    itk: { preparation: "Ombrage forestier ou cacaoyere", semis: "Graines fraiches, 8mx8m", entretien: "Tres peu exigeant", protection: "Charançons de stockage", recolte: "Ramassage cabosses, extraction noix" },
-    specificites: ["Culture associee cacao", "Stockage = perte de poids", "Commerce transfrontalier"]
+    economie: { prixMoyen: "2000-4000 FCFA/kg", marches: ["Foumban", "Yaoundé", "Nord"], debouches: "Consommation traditionnelle, cérémonies", exportation: "Nigeria, Niger, Mali" },
+    itk: { preparation: "Ombrage forestier ou cacaoyère", semis: "Graines fraîches, 8mx8m", entretien: "Très peu exigeant", protection: "Charançons de stockage", recolte: "Ramassage cabosses, extraction noix" },
+    specificites: ["Culture associée cacao", "Stockage = perte de poids", "Commerce transfrontalier"]
   },
 
   // ==================== ELEVAGE ====================
@@ -353,73 +353,73 @@ const speculations = [
     name: "Poulet de chair", famille: "Aviculture", cat: "elevage", 
     zones: ["Toutes zones"], 
     cycle: "45-60 jours", rendement: "2-2.5 kg/sujet",
-    description: "Elevage a cycle court, forte demande urbaine.",
-    economie: { prixMoyen: "2500-3500 FCFA/kg vif", marches: ["Tous marches urbains"], debouches: "Vif, abattu, rotisseries", exportation: "Local (concurrence import)" },
-    itk: { preparation: "Batiment ventile, litiere", semis: "Poussins 1 jour de couvoir agree", entretien: "Aliment starter/croissance, eau propre", protection: "Newcastle, Gumboro, coccidiose", recolte: "Vente a 45-60 jours, 2-2.5 kg" },
-    specificites: ["Aliment = 70% du cout", "Vaccination stricte", "Marges serrees"]
+    description: "Élevage à cycle court, forte demande urbaine.",
+    economie: { prixMoyen: "2500-3500 FCFA/kg vif", marches: ["Tous marchés urbains"], debouches: "Vif, abattu, rôtisseries", exportation: "Local (concurrence import)" },
+    itk: { preparation: "Bâtiment ventilé, litière", semis: "Poussins 1 jour de couvoir agréé", entretien: "Aliment starter/croissance, eau propre", protection: "Newcastle, Gumboro, coccidiose", recolte: "Vente à 45-60 jours, 2-2.5 kg" },
+    specificites: ["Aliment = 70% du coût", "Vaccination stricte", "Marges serrées"]
   },
   { 
     name: "Poule pondeuse", famille: "Aviculture", cat: "elevage", 
     zones: ["Toutes zones"], 
     cycle: "18 mois production", rendement: "280-320 oeufs/poule",
     description: "Production d'oeufs de consommation, demande constante.",
-    economie: { prixMoyen: "80-120 FCFA/oeuf", marches: ["Tous marches"], debouches: "Oeufs frais, boulangerie", exportation: "Local" },
-    itk: { preparation: "Batiment avec pondoirs, cages ou sol", semis: "Poulettes 18 semaines vaccinees", entretien: "Aliment pondeuse, eclairage", protection: "Newcastle, bronchite, parasites", recolte: "Ramassage quotidien oeufs" },
-    specificites: ["Entree ponte = 5-6 mois", "Reforme a 18 mois", "Aliment pondeuse specifique"]
+    economie: { prixMoyen: "80-120 FCFA/œuf", marches: ["Tous marchés"], debouches: "Œufs frais, boulangerie", exportation: "Local" },
+    itk: { preparation: "Bâtiment avec pondoirs, cages ou sol", semis: "Poulettes 18 semaines vaccinées", entretien: "Aliment pondeuse, éclairage", protection: "Newcastle, bronchite, parasites", recolte: "Ramassage quotidien oeufs" },
+    specificites: ["Entrée ponte = 5-6 mois", "Réforme à 18 mois", "Aliment pondeuse spécifique"]
   },
   { 
     name: "Porc", famille: "Porciculture", cat: "elevage", 
-    zones: ["Hauts Plateaux", "Forets Bimodales"], 
+    zones: ["Hauts Plateaux", "Forêts Bimodales"], 
     cycle: "6-8 mois", rendement: "80-120 kg/sujet",
-    description: "Elevage a forte valeur ajoutee, demande Ouest et grandes villes.",
-    economie: { prixMoyen: "1800-2500 FCFA/kg vif", marches: ["Bafoussam", "Yaounde", "Douala"], debouches: "Vif, charcuterie", exportation: "Local" },
-    itk: { preparation: "Porcherie cimentee, fosses", semis: "Porcelets sevres de race amelioree", entretien: "Alimentation equilibree, eau", protection: "PPA, gale, vers", recolte: "Vente a 80-120 kg (6-8 mois)" },
-    specificites: ["Interdit dans zones musulmanes", "Alimentation = cle rentabilite", "PPA = risque majeur"]
+    description: "Élevage à forte valeur ajoutée, demande Ouest et grandes villes.",
+    economie: { prixMoyen: "1800-2500 FCFA/kg vif", marches: ["Bafoussam", "Yaoundé", "Douala"], debouches: "Vif, charcuterie", exportation: "Local" },
+    itk: { preparation: "Porcherie cimentée, fosses", semis: "Porcelets sevrés de race améliorée", entretien: "Alimentation équilibrée, eau", protection: "PPA, gale, vers", recolte: "Vente à 80-120 kg (6-8 mois)" },
+    specificites: ["Interdit dans zones musulmanes", "Alimentation = clé rentabilité", "PPA = risque majeur"]
   },
   { 
     name: "Tilapia", famille: "Pisciculture", cat: "elevage", 
     zones: ["Toutes zones"], 
     cycle: "6-8 mois", rendement: "3-10 t/ha/an",
-    description: "Poisson d'elevage le plus repandu au Cameroun.",
-    economie: { prixMoyen: "1500-2500 FCFA/kg", marches: ["Tous marches"], debouches: "Frais, fume", exportation: "Local" },
-    itk: { preparation: "Etang 400-1000 m2, arrivee eau", semis: "Alevins mono-sexes males, 2-3/m2", entretien: "Alimentation, fertilisation etang", protection: "Predateurs, qualite eau", recolte: "Vidange ou filet a 250-400g" },
-    specificites: ["Mono-sexe = meilleure croissance", "Aliment flottant recommande", "Polyculture possible"]
+    description: "Poisson d'élevage le plus répandu au Cameroun.",
+    economie: { prixMoyen: "1500-2500 FCFA/kg", marches: ["Tous marchés"], debouches: "Frais, fumé", exportation: "Local" },
+    itk: { preparation: "Étang 400-1000 m2, arrivée eau", semis: "Alevins mono-sexes mâles, 2-3/m2", entretien: "Alimentation, fertilisation étang", protection: "Prédateurs, qualité eau", recolte: "Vidange ou filet à 250-400g" },
+    specificites: ["Mono-sexe = meilleure croissance", "Aliment flottant recommandé", "Polyculture possible"]
   },
   { 
     name: "Poisson-chat (Clarias)", famille: "Pisciculture", cat: "elevage", 
     zones: ["Toutes zones"], 
     cycle: "6-10 mois", rendement: "5-20 t/ha/an",
-    description: "Silure africain, chair appreciee, elevage intensif possible.",
-    economie: { prixMoyen: "2000-3000 FCFA/kg", marches: ["Yaounde", "Douala"], debouches: "Frais, fume, braise", exportation: "Local" },
-    itk: { preparation: "Bassins beton ou baches", semis: "Alevins de 5-10g, 20-50/m2 (intensif)", entretien: "Alimentation intensive, tri par taille", protection: "Cannibalisme, qualite eau", recolte: "Peche a 500g-1kg+" },
-    specificites: ["Supporte haute densite", "Respire air atmospherique", "Carnivore = aliment proteique"]
+    description: "Silure africain, chair appréciée, élevage intensif possible.",
+    economie: { prixMoyen: "2000-3000 FCFA/kg", marches: ["Yaoundé", "Douala"], debouches: "Frais, fumé, braisé", exportation: "Local" },
+    itk: { preparation: "Bassins béton ou bâches", semis: "Alevins de 5-10g, 20-50/m2 (intensif)", entretien: "Alimentation intensive, tri par taille", protection: "Cannibalisme, qualité eau", recolte: "Pêche à 500g-1kg+" },
+    specificites: ["Supporte haute densité", "Respire air atmosphérique", "Carnivore = aliment protéique"]
   },
   { 
-    name: "Bovin viande", famille: "Elevage bovin", cat: "elevage", 
-    zones: ["Soudano-Sahelienne", "Hauts Plateaux", "Savanes Guineennes"], 
+    name: "Bovin viande", famille: "Élevage bovin", cat: "elevage", 
+    zones: ["Soudano-Sahélienne", "Hauts Plateaux", "Savanes Guinéennes"], 
     cycle: "3-4 ans", rendement: "150-250 kg carcasse",
-    description: "Elevage extensif traditionnel, source de viande rouge.",
-    economie: { prixMoyen: "2500-3500 FCFA/kg vif", marches: ["Tous marches"], debouches: "Boucherie, export betail", exportation: "Nigeria, Gabon" },
-    itk: { preparation: "Paturages, points d'eau", semis: "Achats jeunes ou naissage", entretien: "Paturage, complements saison seche", protection: "Trypanosomose, fievre aphteuse", recolte: "Vente 3-4 ans, 300-400 kg vif" },
-    specificites: ["Elevage extensif dominant", "Transhumance Nord", "Embouche = valeur ajoutee"]
+    description: "Élevage extensif traditionnel, source de viande rouge.",
+    economie: { prixMoyen: "2500-3500 FCFA/kg vif", marches: ["Tous marchés"], debouches: "Boucherie, export bétail", exportation: "Nigeria, Gabon" },
+    itk: { preparation: "Pâturages, points d'eau", semis: "Achats jeunes ou naissage", entretien: "Pâturage, compléments saison sèche", protection: "Trypanosomose, fièvre aphteuse", recolte: "Vente 3-4 ans, 300-400 kg vif" },
+    specificites: ["Élevage extensif dominant", "Transhumance Nord", "Embouche = valeur ajoutée"]
   },
   { 
-    name: "Caprin", famille: "Elevage caprin", cat: "elevage", 
-    zones: ["Soudano-Sahelienne", "Savanes Guineennes"], 
+    name: "Caprin", famille: "Élevage caprin", cat: "elevage", 
+    zones: ["Soudano-Sahélienne", "Savanes Guinéennes"], 
     cycle: "12-18 mois", rendement: "12-20 kg carcasse",
-    description: "Petit ruminant rustique, eleve pour viande et ceremonies.",
-    economie: { prixMoyen: "2500-4000 FCFA/kg vif", marches: ["Marches Nord", "Yaounde (fetes)"], debouches: "Vif (ceremonies), boucherie", exportation: "Local" },
-    itk: { preparation: "Abri simple, paturage", semis: "Achat ou naissage local", entretien: "Paturage, complements", protection: "Parasites, PPR", recolte: "Vente selon besoins" },
-    specificites: ["Tres rustique", "Demande fetes religieuses", "Peu exigeant"]
+    description: "Petit ruminant rustique, élevé pour viande et cérémonies.",
+    economie: { prixMoyen: "2500-4000 FCFA/kg vif", marches: ["Marchés Nord", "Yaoundé (fêtes)"], debouches: "Vif (cérémonies), boucherie", exportation: "Local" },
+    itk: { preparation: "Abri simple, pâturage", semis: "Achat ou naissage local", entretien: "Pâturage, compléments", protection: "Parasites, PPR", recolte: "Vente selon besoins" },
+    specificites: ["Très rustique", "Demande fêtes religieuses", "Peu exigeant"]
   },
   { 
     name: "Lapin", famille: "Cuniculture", cat: "elevage", 
     zones: ["Toutes zones"], 
     cycle: "3-4 mois", rendement: "2-2.5 kg/sujet",
-    description: "Elevage familial, viande maigre dietetique.",
-    economie: { prixMoyen: "3000-4500 FCFA/kg", marches: ["Yaounde", "Douala"], debouches: "Restauration, particuliers", exportation: "Local - marche niche" },
-    itk: { preparation: "Clapiers surelevés, hygiene", semis: "Reproducteurs de race", entretien: "Fourrage + aliment compose", protection: "Coccidiose, gale", recolte: "Vente a 2.5-3 mois" },
-    specificites: ["Reproduction rapide", "Aliment local possible", "Marche limite"]
+    description: "Élevage familial, viande maigre diététique.",
+    economie: { prixMoyen: "3000-4500 FCFA/kg", marches: ["Yaoundé", "Douala"], debouches: "Restauration, particuliers", exportation: "Local - marché niche" },
+    itk: { preparation: "Clapiers surélevés, hygiène", semis: "Reproducteurs de race", entretien: "Fourrage + aliment composé", protection: "Coccidiose, gale", recolte: "Vente à 2.5-3 mois" },
+    specificites: ["Reproduction rapide", "Aliment local possible", "Marché limité"]
   },
 ];
 
@@ -449,12 +449,12 @@ function SpeculationModal({ spec, onClose }: { spec: typeof speculations[0]; onC
           <div>
             <h3 className="text-lg font-semibold text-forest-dark mb-3 flex items-center gap-2">
               <svg className="w-5 h-5 text-amber-dark" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-              Economie locale
+              Économie locale
             </h3>
             <div className="bg-amber-light/30 rounded-xl p-4 space-y-2">
               <p><span className="font-medium">Prix moyen :</span> <span className="text-amber-dark font-semibold">{spec.economie.prixMoyen}</span></p>
-              <p><span className="font-medium">Marches :</span> {spec.economie.marches.join(", ")}</p>
-              <p><span className="font-medium">Debouches :</span> {spec.economie.debouches}</p>
+              <p><span className="font-medium">Marchés :</span> {spec.economie.marches.join(", ")}</p>
+              <p><span className="font-medium">Débouchés :</span> {spec.economie.debouches}</p>
               <p><span className="font-medium">Export :</span> {spec.economie.exportation}</p>
             </div>
           </div>
@@ -466,17 +466,17 @@ function SpeculationModal({ spec, onClose }: { spec: typeof speculations[0]; onC
               Itineraire technique
             </h3>
             <div className="bg-forest-light rounded-xl p-4 space-y-3 text-sm">
-              <p><span className="font-semibold text-forest-dark">Preparation :</span> {spec.itk.preparation}</p>
+              <p><span className="font-semibold text-forest-dark">Préparation :</span> {spec.itk.preparation}</p>
               <p><span className="font-semibold text-forest-dark">Semis/Plantation :</span> {spec.itk.semis}</p>
               <p><span className="font-semibold text-forest-dark">Entretien :</span> {spec.itk.entretien}</p>
               <p><span className="font-semibold text-forest-dark">Protection :</span> {spec.itk.protection}</p>
-              <p><span className="font-semibold text-forest-dark">Recolte :</span> {spec.itk.recolte}</p>
+              <p><span className="font-semibold text-forest-dark">Récolte :</span> {spec.itk.recolte}</p>
             </div>
           </div>
 
           {/* Specificites */}
           <div>
-            <h3 className="text-lg font-semibold text-forest-dark mb-3">Specificites</h3>
+            <h3 className="text-lg font-semibold text-forest-dark mb-3">Spécificités</h3>
             <ul className="space-y-2">
               {spec.specificites.map((s, i) => (
                 <li key={i} className="flex items-start gap-2">
@@ -489,7 +489,7 @@ function SpeculationModal({ spec, onClose }: { spec: typeof speculations[0]; onC
 
           {/* Zones */}
           <div>
-            <h4 className="text-sm font-semibold text-forest-dark mb-2">Zones adaptees</h4>
+            <h4 className="text-sm font-semibold text-forest-dark mb-2">Zones adaptées</h4>
             <div className="flex flex-wrap gap-2">
               {spec.zones.map((zone, i) => (
                 <span key={i} className="bg-forest-light text-forest-dark px-3 py-1.5 rounded-full text-sm">{zone}</span>
@@ -500,9 +500,9 @@ function SpeculationModal({ spec, onClose }: { spec: typeof speculations[0]; onC
 
         {/* Footer */}
         <div className="border-t border-neutral-mid p-4 bg-neutral flex justify-between items-center">
-          <p className="text-ink-light text-sm">Fiche ITK complete dans l'application</p>
-          <Link href="/#telecharger" className="bg-amber-dark hover:bg-forest text-white font-semibold px-6 py-2 rounded-xl transition-colors">
-            Telecharger Kessel
+          <p className="text-ink-light text-sm">Fiche ITK complète dans l'application</p>
+          <Link href="/application#telecharger" className="bg-amber-dark hover:bg-forest text-white font-semibold px-6 py-2 rounded-xl transition-colors">
+            Télécharger Kessel
           </Link>
         </div>
       </div>
@@ -537,7 +537,7 @@ export default function SpeculationsPage() {
             {speculations.length}+ speculations<br /><em className="text-amber-light">supportees.</em>
           </h1>
           <p className="reveal reveal-delay-2 text-lg text-white/70 max-w-3xl mx-auto">
-            Cliquez sur une speculation pour decouvrir son economie locale, son itineraire technique et ses specificites.
+            Cliquez sur une spéculation pour découvrir son économie locale, son itinéraire technique et ses spécificités.
           </p>
         </div>
       </section>
@@ -593,7 +593,7 @@ export default function SpeculationsPage() {
                     spec.cat === "fruitier" ? "bg-pink-100 text-pink-700" :
                     "bg-blue-100 text-blue-700"
                   )}>
-                    {spec.cat === "vivrier" ? "Vivrier" : spec.cat === "maraicher" ? "Maraichage" : spec.cat === "rente" ? "Rente" : spec.cat === "fruitier" ? "Fruitier" : "Elevage"}
+                    {spec.cat === "vivrier" ? "Vivrier" : spec.cat === "maraicher" ? "Maraîchage" : spec.cat === "rente" ? "Rente" : spec.cat === "fruitier" ? "Fruitier" : "Élevage"}
                   </span>
                 </div>
                 <div className="space-y-2 text-sm">
@@ -608,7 +608,7 @@ export default function SpeculationsPage() {
                 </div>
                 <div className="mt-3 pt-3 border-t border-neutral-mid flex items-center justify-between">
                   <span className="text-xs text-ink-light">{spec.zones.length} zone(s)</span>
-                  <span className="text-forest text-sm font-medium group-hover:underline">Voir details</span>
+                  <span className="text-forest text-sm font-medium group-hover:underline">Voir détails</span>
                 </div>
               </button>
             ))}
@@ -616,7 +616,7 @@ export default function SpeculationsPage() {
 
           {filtered.length === 0 && (
             <div className="text-center py-12">
-              <p className="text-ink-light">Aucune speculation trouvee.</p>
+              <p className="text-ink-light">Aucune spéculation trouvée.</p>
             </div>
           )}
         </div>
@@ -631,14 +631,14 @@ export default function SpeculationsPage() {
             Votre culture n'est pas<br /><em className="text-amber-light">dans la liste ?</em>
           </h2>
           <p className="reveal reveal-delay-1 text-lg text-white/70 mb-10">
-            Nous enrichissons regulierement notre catalogue. Contactez-nous pour suggerer une nouvelle speculation.
+            Nous enrichissons régulièrement notre catalogue. Contactez-nous pour suggérer une nouvelle spéculation.
           </p>
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/#telecharger" className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
-              Telecharger l'app
+            <Link href="/application#telecharger" className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
+              Télécharger l'app
             </Link>
             <a href="https://wa.me/237659374501" className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 rounded-xl transition-colors">
-              Suggerer une culture
+              Suggérer une culture
             </a>
           </div>
         </div>

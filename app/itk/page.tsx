@@ -83,7 +83,7 @@ export default function ITKPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
               { value: "78", label: "Fiches ITK" },
-              { value: "60+", label: "Spéculations" },
+              { value: "52", label: "Spéculations" },
               { value: "5", label: "Zones couvertes" },
               { value: "2", label: "Langues (FR/EN)" },
             ].map((stat, i) => (
@@ -224,7 +224,7 @@ export default function ITKPage() {
             Téléchargez Kessel et bénéficiez de 78 itinéraires techniques détaillés, adaptés à votre zone agro-écologique.
           </p>
           <div className="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/#telecharger" className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
+            <Link href="/application#telecharger" className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-light text-forest-dark font-semibold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5">
               Télécharger l'app
             </Link>
             <Link href="/zones" className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 rounded-xl transition-colors">

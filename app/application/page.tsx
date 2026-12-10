@@ -125,7 +125,7 @@ export default function ApplicationPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="reveal relative w-full max-w-4xl mx-auto aspect-[16/9] rounded-2xl overflow-hidden mb-16 shadow-lg">
             <Image
-              src="/images/desk-flatlay.jpg"
+              src="/images/desk-flatlay-2026-12.jpg"
               alt="Outil de gestion agricole Kessel sur un bureau"
               fill
               sizes="(max-width: 1024px) 100vw, 896px"
