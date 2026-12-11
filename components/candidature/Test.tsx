@@ -2,6 +2,8 @@
 
 // components/candidature/Test.tsx — [candidatures-superviseurs v1]
 // Test des juniors : 20 questions, chrono tenu par le serveur, une seule tentative.
+// [test-senior v1] Aussi le test de sélection des seniors : avant l'étude de cas (épreuve), ou en rattrapage
+// après l'entretien. Composition lue sur le serveur (qcm_etat) : spécialité, bases de la filière, gestion de projet.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -12,10 +14,12 @@ import { chargerMaCandidature, messageErreur, notifierKessel, type Candidature }
 import { Bouton, Carte, Chargement, Encart, TitreSection } from "./ui";
 
 type Question = { id: string; enonce: string; choix: string[] };
+type Composition = { specialite: number; bases: number; gestion: number; total: number; duree: number };
 
 export default function Test() {
   const router = useRouter();
   const [cand, setCand] = useState<Candidature | null>(null);
+  const [compo, setCompo] = useState<Composition | null>(null);
   const [chargement, setChargement] = useState(true);
   const [questions, setQuestions] = useState<Question[] | null>(null);
   const [fin, setFin] = useState<number | null>(null);
@@ -30,6 +34,10 @@ export default function Test() {
     (async () => {
       const c = await chargerMaCandidature();
       setCand(c);
+      if (c) {
+        const etat = await supabase.rpc("qcm_etat", { p_candidature: c.id });
+        setCompo(((etat.data as { composition?: Composition } | null)?.composition) ?? null);
+      }
       setChargement(false);
     })();
   }, []);
@@ -80,7 +88,11 @@ export default function Test() {
 
   if (chargement) return <Chargement />;
 
-  if (!cand || cand.type !== "junior" || cand.statut !== "epreuve") {
+  const ouvert = !!cand && (cand.type === "junior"
+    ? cand.statut === "epreuve"
+    : !!cand.qcm_ouvert_at && (cand.statut === "epreuve" || cand.statut === "entretien"));
+
+  if (!cand || !ouvert) {
     return (
       <Carte className="text-center">
         <p className="text-sm text-ink-mid mb-4">Le test n&apos;est pas ouvert pour votre candidature.</p>
@@ -94,11 +106,14 @@ export default function Test() {
       <Carte>
         <TitreSection sous="Lisez ces consignes avant de commencer.">Votre test</TitreSection>
         <ul className="text-sm text-ink-mid space-y-2 mb-6 list-disc pl-5">
-          <li>20 questions à choix multiples : 12 sur votre spécialité principale, 8 sur les bases de votre filière.</li>
-          <li>30 minutes à partir du clic sur « Commencer ». Le chronomètre continue même si vous fermez la page.</li>
+          <li>{detailQuestions(compo, cand.type === "senior")}</li>
+          <li>{compo?.duree ?? 30} minutes à partir du clic sur « Commencer ». Le chronomètre continue même si vous fermez la page.</li>
           <li>Une seule tentative. À la fin du temps, vos réponses sont envoyées automatiquement.</li>
           <li>Une connexion stable est préférable. Si la page se ferme, revenez ici : vous retrouverez vos questions.</li>
         </ul>
+        {cand.type === "senior" && cand.statut === "epreuve" && (
+          <div className="mb-4"><Encart>Si votre résultat atteint le niveau requis, votre étude de cas s&apos;ouvre aussitôt après l&apos;envoi de vos réponses : vous aurez alors 72 heures pour la rendre.</Encart></div>
+        )}
         {erreur && <div className="mb-4"><Encart ton="alerte">{erreur}</Encart></div>}
         <Bouton variante="ambre" onClick={ouvrir}>Commencer le test</Bouton>
       </Carte>
@@ -143,4 +158,13 @@ export default function Test() {
       </Carte>
     </div>
   );
+}
+
+// Phrase de composition du test, d'après les réglages du serveur
+function detailQuestions(k: Composition | null, senior: boolean): string {
+  if (!k) return "20 questions à choix multiples.";
+  const parts = [`${k.specialite} sur votre spécialité principale`, `${k.bases} sur les bases de votre filière`];
+  if (senior && k.gestion > 0) parts.push(`${k.gestion} sur la conduite d'un projet agricole (budget, planning, équipe, suivi)`);
+  const fin = parts.length > 2 ? `${parts.slice(0, -1).join(", ")} et ${parts.at(-1)}` : parts.join(", ");
+  return `${k.total} questions à choix multiples : ${fin}.`;
 }

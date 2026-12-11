@@ -4,6 +4,8 @@
 // Fil de traitement vu par le candidat, et action à mener à l'étape en cours.
 // [candidatures-messages v1] Le texte de chaque étape vient de la base (candidature_messages_types,
 // recopié dans candidature_evenements au changement d'étape) : même texte que l'e-mail, modifiable sans code.
+// [test-senior v1] Senior : l'épreuve commence par le test de sélection ; l'étude de cas s'ouvre s'il est réussi.
+// Rattrapage : test ouvert par Kessel après l'entretien (qcm_ouvert_at pendant l'étape « entretien »).
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -26,6 +28,7 @@ export default function MaCandidature() {
   const [pin, setPin] = useState<string | null>(null);
   const [pinLu, setPinLu] = useState(false);
   const [testFini, setTestFini] = useState(false);
+  const [testInfo, setTestInfo] = useState<{ total: number; duree: number } | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -35,9 +38,13 @@ export default function MaCandidature() {
         const { data } = await supabase.from("candidature_evenements")
           .select("statut,message,created_at").eq("candidature_id", c.id).order("created_at");
         setEvts((data as Evenement[]) ?? []);
-        if (c.type === "junior" && c.statut === "epreuve") {
+        const testSenior = c.type === "senior" && !!c.qcm_ouvert_at
+          && ((c.statut === "epreuve" && !c.etude_cas_ouverte_at) || c.statut === "entretien");
+        if ((c.type === "junior" && c.statut === "epreuve") || testSenior) {
           const etat = await supabase.rpc("qcm_etat", { p_candidature: c.id });
-          setTestFini(!!(etat.data as { termine?: boolean } | null)?.termine);
+          const e = etat.data as { termine?: boolean; composition?: { total: number; duree: number } } | null;
+          setTestFini(!!e?.termine);
+          setTestInfo(e?.composition ?? null);
         }
       }
       setChargement(false);
@@ -95,7 +102,7 @@ export default function MaCandidature() {
                   {faite ? <CheckCircle2 size={20} className="text-forest" /> : enCours ? <Clock size={20} className="text-amber-dark" /> : <Circle size={20} className="text-neutral-mid" />}
                 </span>
                 <p className={`text-sm font-semibold ${faite || enCours ? "text-forest-dark" : "text-ink-light"}`}>
-                  {e.statut === "epreuve" ? (cand.type === "senior" ? "Étude de cas" : "Test en ligne") : e.titre}
+                  {e.statut === "epreuve" ? (cand.type === "senior" ? "Test et étude de cas" : "Test en ligne") : e.titre}
                 </p>
                 {d && <p className="text-xs text-ink-light">{formatDate(d)}</p>}
               </li>
@@ -154,10 +161,34 @@ export default function MaCandidature() {
                 Ouvrir l&apos;étude de cas <ArrowRight size={16} />
               </Link>
             </>
+          ) : cand.qcm_ouvert_at && testFini ? (
+            <p className="text-sm text-ink-mid">Test rendu : vos réponses sont enregistrées. Kessel vous informe de la suite ici et par e-mail.</p>
+          ) : cand.qcm_ouvert_at ? (
+            <>
+              <TitreSection sous={`${testInfo?.total ?? 20} questions, ${testInfo?.duree ?? 30} minutes, une seule tentative. Le chronomètre démarre quand vous cliquez. S'il est réussi, votre étude de cas s'ouvre aussitôt.`}>Votre test de sélection est ouvert</TitreSection>
+              <Link href="/superviseurs/ma-candidature/test" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-dark text-white text-sm font-semibold">
+                Accéder au test <ArrowRight size={16} />
+              </Link>
+            </>
           ) : (
-            <p className="text-sm text-ink-mid">Votre étude de cas sera ouverte très prochainement.</p>
+            <p className="text-sm text-ink-mid">Votre épreuve sera ouverte très prochainement.</p>
           )}
         </Carte>
+      )}
+
+      {cand.statut === "entretien" && cand.type === "senior" && cand.qcm_ouvert_at && (
+        testFini ? (
+          <Encart titre="Test rendu">
+            <p>Vos réponses sont enregistrées. Kessel examine vos résultats et vous informe de la décision ici et par e-mail.</p>
+          </Encart>
+        ) : (
+          <Carte>
+            <TitreSection sous={`${testInfo?.total ?? 20} questions, ${testInfo?.duree ?? 30} minutes, une seule tentative. Le chronomètre démarre quand vous cliquez.`}>Votre test de sélection est ouvert</TitreSection>
+            <Link href="/superviseurs/ma-candidature/test" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-dark text-white text-sm font-semibold">
+              Accéder au test <ArrowRight size={16} />
+            </Link>
+          </Carte>
+        )
       )}
 
       {cand.statut === "admise" && (

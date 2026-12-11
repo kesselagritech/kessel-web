@@ -9,7 +9,7 @@ import { createServiceClient, getUserFromRequest } from "@/lib/supabase-server";
 const FENETRE_MS = 5 * 60 * 1000;
 const SUJETS: Record<string, string> = {
   envoyee: "Nouvelle candidature",
-  test: "Test junior rendu",
+  test: "Test de sélection rendu",
   etude_cas: "Étude de cas rendue",
   etude_relance: "Réponse à la relance de l'étude de cas",
   finalisation: "Pièces de finalisation reçues",

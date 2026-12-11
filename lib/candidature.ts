@@ -56,6 +56,7 @@ export type Candidature = {
   etude_cas_relance_type: "detailler" | "ajuster" | null;
   etude_cas_relance_at: string | null;
   etude_cas_relance_envoyee_at: string | null;
+  qcm_ouvert_at?: string | null; // [test-senior v1] test de sélection du senior ouvert (épreuve, ou rattrapage après l'entretien)
   motif_refus_code: string | null;
   motif_refus_texte: string | null;
   message_candidat: string | null;
@@ -77,7 +78,7 @@ export const COLONNES =
   "experiences,realisations,references_pro,filiere,specialite_principale_id,specialite_autre," +
   "speculations_maitrisees,rythmes_suivi,projets_simultanes,activite_actuelle,employeur_interdit,jours_dispo," +
   "delai_reponse,honoraires_descente,honoraires_mois,echelonnement,liens_declares,motivation," +
-  "etude_cas_ouverte_at,etude_cas_envoyee_at,etude_cas_relance_type,etude_cas_relance_at,etude_cas_relance_envoyee_at,motif_refus_code,motif_refus_texte,message_candidat," +
+  "etude_cas_ouverte_at,etude_cas_envoyee_at,etude_cas_relance_type,etude_cas_relance_at,etude_cas_relance_envoyee_at,qcm_ouvert_at,motif_refus_code,motif_refus_texte,message_candidat," +
   "finalisation_limite,maniera_argent,mobile_money,submitted_at,decided_at,validated_at,compte_supprime_at,created_at,updated_at";
 
 // Champs que le candidat peut modifier pendant le brouillon (doit refléter le GRANT UPDATE en base)

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const ETAPES = [
   { t: "Dossier en ligne", d: "Depuis votre compte Kessel, enregistrable en brouillon." },
   { t: "Vérification", d: "Diplômes, références et réalisations, sous 7 jours." },
-  { t: "Épreuve", d: "Étude de cas (senior) ou test en ligne (junior)." },
+  { t: "Épreuve", d: "Test en ligne, puis étude de cas (senior) ; test en ligne (junior)." },
   { t: "Entretien", d: "Un échange avec l'équipe Kessel." },
   { t: "Décision", d: "Affichée sur votre page de candidature, motif compris." },
   { t: "Finalisation", d: "Contrat accepté en ligne et pièces envoyées sous 30 jours." },
@@ -56,7 +56,7 @@ export default function SuperviseursPage() {
               </p>
               <ul className="text-sm text-ink-mid space-y-1.5 mb-6">
                 <li>• Expérience de terrain, 3 réalisations vérifiables, 3 références</li>
-                <li>• Épreuve : une étude de cas à rendre en 72 heures</li>
+                <li>• Épreuve : un test en ligne de 20 questions (30 minutes), puis, s&apos;il est réussi, une étude de cas à rendre en 72 heures</li>
                 <li>• Comptez 30 à 40 minutes pour le dossier</li>
               </ul>
               <Link href="/superviseurs/candidater/senior" className="mt-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-forest text-white text-sm font-semibold hover:bg-forest-dark">
